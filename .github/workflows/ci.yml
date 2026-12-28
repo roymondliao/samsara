@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -38,10 +40,13 @@ jobs:
         shell: bash
         run: |
           source .venv/bin/activate
-          uv run pytest -m "not requires_codex"
+          uv run playwright install --with-deps chromium
+          uv run pytest
 
       - name: Run pre-commit
         shell: bash
+        env:
+          SKIP: gitleaks
         run: |
           source .venv/bin/activate
           uv run pre-commit run --all-files
@@ -50,4 +55,4 @@ jobs:
         shell: bash
         run: |
           source .venv/bin/activate
-          uv run samsara-cli release check-version
+          uv run -m tools.release.commands check-version

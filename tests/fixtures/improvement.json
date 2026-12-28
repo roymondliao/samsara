@@ -1,0 +1,25 @@
+{
+  "failure_candidate": {
+    "task_id": "t2",
+    "kind": "failure_candidate",
+    "source_ref": "evt-note-1",
+    "mechanically_preventable": false,
+    "note_content": "Confirm lock scope covers temp file peak before atomic replace."
+  },
+  "method_defect": {
+    "task_id": "t2",
+    "kind": "method_defect",
+    "source_ref": "evt-method-1",
+    "observation": "Check passed on final value 99 MB despite intermediate peak 102 MB.",
+    "cause_hypothesis": "Review checklist lacked explicit intermediate-peak verification step.",
+    "evidence_refs": [
+      "tests/fixtures/observations.json#/traces/A"
+    ]
+  },
+  "rsi_log": {
+    "task_id": "t2",
+    "kind": "rsi_log",
+    "source_ref": "evt-rsi-2",
+    "summary": "Previous RSI rejection log must stay out of Notes"
+  }
+}

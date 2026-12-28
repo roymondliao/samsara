@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Compare observations — v1 request",
+  "description": "Send the integer literal 1 for v. Structural acceptance does not establish comparability.",
+  "type": "object",
+  "required": ["v", "input"],
+  "properties": {
+    "v": {
+      "type": "integer",
+      "const": 1
+    },
+    "input": {
+      "type": "object",
+      "required": ["baseline", "candidate", "traces"],
+      "properties": {
+        "baseline": { "$ref": "#/$defs/observation" },
+        "candidate": { "$ref": "#/$defs/observation" },
+        "traces": {
+          "type": "object",
+          "description": "Trace IDs map to raw series. The tool checks referenced samples and recomputes the statistic before using the observation."
+        },
+        "allowed_changes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "observation": {
+      "type": "object",
+      "properties": {
+        "source": { "type": "string" },
+        "snapshot": { "type": "string" },
+        "metric": { "type": "string" },
+        "unit": { "type": "string" },
+        "conditions": { "$ref": "#/$defs/conditions" },
+        "value": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "conditions": {
+      "type": "object",
+      "description": "Name the collection method and, for a series, the statistic (max, min or last). Project-specific conditions are allowed.",
+      "properties": {
+        "method": { "type": "string" },
+        "statistic": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,4 +1,5 @@
 notebooks/
+temp/
 .DS_Store
 .terraform/
 .terraform.lock.hcl
@@ -13,13 +14,18 @@ node_modules/
 tests/iac-samples/
 tests/container-samples/
 
+# Local agent settings and secret scan reports
+/.claude/settings.local.json
+/gitleaks-report.json
+
 # Codex
 .agents/
+!/.agents/
+/.agents/*
+!/.agents/plugins/
+/.agents/plugins/*
+!/.agents/plugins/marketplace.json
 .codex/
-!tests/fixtures/expected/codex/.agents/
-!tests/fixtures/expected/codex/.agents/**
-!tests/fixtures/expected/codex/.codex/
-!tests/fixtures/expected/codex/.codex/**
 
 # For Packer
 mcp_label_structure.pkrvars.hcl
@@ -185,6 +191,9 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+!.env.example
+!.env.sample
 .envrc
 .venv
 env/
@@ -261,11 +270,3 @@ output/
 changes/*/artifacts/
 changes/*/experiment/
 .samsara/*
-# Exception: systemic-scars.yaml is a small, manually-curated, cross-feature
-# registry (analogous to a committed template, not generated runtime state
-# like codebase-map.yaml) — it must survive across clones for the registry
-# mechanism (scar-schema.yaml Rule 9) to mean anything. A parent-directory
-# ignore (bare ".samsara") cannot be re-included by a negation pattern (git
-# does not descend into an excluded directory), so the directory itself is
-# NOT excluded — only its contents are, with this one named exception.
-!.samsara/systemic-scars.yaml

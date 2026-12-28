@@ -1,0 +1,22 @@
+# Establish the project baseline
+
+Use for unclear intent, conflicting requirements or missing project context. Skip for a well-defined tool request. Build one [Base](../principles/project-alignment.md) from the request and authorized evidence.
+
+**Clarify.** Identify the user, reason, goal, limits and acceptance examples. Resolve upstream questions first. When two interpretations fit, [contrast them](../principles/presentation.md) on the same input and check the original source.
+
+**Investigate.** Reuse the glossary, feature map, requirements, architecture and decisions. Inspect code, README, behavior and history. Missing docs alone do not imply a blank project. Mark origin as existing when evidence survives, none only when absence is confirmed, otherwise unknown. Record candidate assumptions with tests. Preserve conflicts and their effect on the decision.
+
+When the user supplies a rule or an example, [expand scenarios](../references/scenario-expansion.md) if it leaves a material choice open or the user asks for missed cases. Show a distinguishing example and keep confirmed behavior separate from proposed policy.
+
+| Context | Add only what is missing |
+|---|---|
+| Kickoff | Audience, purpose, example outcomes, initial responsibilities and decisions actually made |
+| Feature | Behaviors added, changed or removed and affected contracts |
+| Bug | Trigger, expected and observed results, impact and cause. Stay in investigation if unreproduced |
+| Performance | Fixed conditions, bottleneck, measurement cost and before/after |
+| Refactor | Structural burden, expected benefit, observable behavior to preserve |
+| Migration | Start, end, compatibility, conversion, cutover and recovery |
+| Integration | Interface versions, error behavior, permissions and compatibility |
+| Small edit | Minimal diff, impact and verification |
+
+Combine relevant rows. When the user is away continue reversible checks within scope. Leave changes to public promises or goals pending for their owner. Reopen Clarify when new evidence invalidates the goal. [Return](../principles/handoff.md) the shared Base, conflicts, next decision and evidence locations.

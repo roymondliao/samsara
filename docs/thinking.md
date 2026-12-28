@@ -200,7 +200,7 @@
 
 ### 誠實標記：思想層 ≠ 執行層
 
-本章是思想層。它的機制落點——planning 的 structure spec、implementer 的全局結構 context、iteration 的 structural rot signal——在寫下本章的當下尚未存在。doc-presence ≠ runtime obedience：寫在這裡不等於被執行，這個斷層在機制落地之前一直是開放的傷口。
+文件寫下了約束，仍需用實際行為確認它是否生效。驗證方式見 [C5 實作指引](./v2/components/02-skill-verification.md)。
 
 ---
 

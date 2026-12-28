@@ -1,0 +1,11 @@
+{
+  "rsi": {"mode": "suggest"},
+  "reasoning_tree": {
+    "default_profile": "general",
+    "profiles": {
+      "easy": {"max_depth": 3, "max_alternatives": 2, "max_nodes": 12},
+      "general": {"max_depth": 5, "max_alternatives": 3, "max_nodes": 40},
+      "complex": {"max_depth": 8, "max_alternatives": 4, "max_nodes": 80}
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# Test one improvement in isolation
+
+Use only with a sourced method defect or explicitly authorized feedback. Follow the [RSI inbox](../references/rsi.md) to list, capture or exclusively claim one observation. Without a claim, stop at a read-only assessment. Keep the claim through worker completion, verification and recovery. Leave production sources, installed caches and original sessions untouched.
+
+Only a [trusted host caller](../references/runtime.md#host-only-operations) can run proposals, decisions, trials or recovery. Without it, stop at a text-only proposal. Use `evaluation-prepare` and `evaluation-match` for local data checks only. Neither transmits data nor authorizes a trial.
+
+1. Validate the worker's draft or form one hypothesis yourself. Use [propose](../scripts/rsi/candidates/propose.py) with the claimed observation plus `cause_hypothesis`, verified baseline, history, budget, diff, falsifier, cost target and checks. Reconfirm authorization for feedback. Use a separate isolated journal outside HOME for the trial. Read the saved candidate back. Rejected trials and summaries cannot seed fresh evidence.
+   For a verification method defect, reproduce the original miss and test the candidate on a different instance of the same failure. Check that it still accepts valid behavior. Keep project-specific fixes local.
+2. Freeze the rubric, required claims, cost ceiling and adoption rule before testing. Check known good and bad controls and a negative control for over-triggering. Use [evidence checks](../principles/evidence.md), blind residual judgments and retain every failure. Match [external results](../scripts/evaluation/exchange.py) to the exact snapshot with their limitations. A change to its own policy is disqualifying.
+3. Call [decide](../scripts/rsi/decisions/apply.py) with independent inputs. Record rejections and reasons. Missing evidence, authority, storage or version information means pending. Do not weaken a criterion after seeing results.
+4. For an authorized isolated trial only, supply a dedicated temporary source copy, separate journal and current verification callback. Recheck under lock. Record intent through [quota](../scripts/rsi/storage/quota.py) and [retention](../scripts/rsi/retention/policy.py) before applying the exact reviewed edits. Reload and verify both effective version and behavior before saving the conclusion.
+5. On interruption follow [resume](resume.md) and [conflict rules](../principles/write-conflicts.md). Reconcile existing effects before retry. If the host is stale, behavior regresses or the conclusion cannot be saved, disable the candidate and recover only its changes. Recheck the restored version. Preserve concurrent user edits and report unresolved collisions.
+
+Return the decision, actual evidence, gaps and recovery status. [Release the claim](../references/rsi.md) after reconciling all effects. Isolated success grants no permission for permanent adoption.

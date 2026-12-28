@@ -1,0 +1,87 @@
+{
+  "now": "2026-12-26T10:05:00+00:00",
+  "request": {
+    "operation_id": "op-2",
+    "snapshot": "dabb8f7+diff:sha256-0000",
+    "action": "edit",
+    "role": "worker",
+    "model": "big",
+    "effort": "high",
+    "tools": [
+      "read",
+      "write"
+    ],
+    "writes": [
+      "src/b"
+    ],
+    "budget": 5,
+    "evidence": "pytest tests/b passes",
+    "fallbacks": [
+      {
+        "model": "small",
+        "effort": "medium"
+      }
+    ]
+  },
+  "capabilities": {
+    "source": "host-double:list_models",
+    "host_version": "double-1.0",
+    "queried_at": "2026-12-26T10:00:00+00:00",
+    "candidates": [
+      {
+        "model": "big",
+        "effort": "high",
+        "tools": [
+          "read",
+          "write"
+        ]
+      },
+      {
+        "model": "small",
+        "effort": "medium",
+        "tools": [
+          "read",
+          "write"
+        ]
+      }
+    ],
+    "unknown": []
+  },
+  "grants": {
+    "source": "user",
+    "actions": [
+      "edit"
+    ],
+    "tools": [
+      "read",
+      "write"
+    ],
+    "paths": [
+      "src/b",
+      "tests/b"
+    ],
+    "budget": 10
+  },
+  "active": [
+    {
+      "operation_id": "op-1",
+      "writes": [
+        "src/a/x.py"
+      ]
+    }
+  ],
+  "conflict": {
+    "operation_id": "op-3",
+    "writes": [
+      "src/a"
+    ],
+    "active": [
+      {
+        "operation_id": "op-1",
+        "writes": [
+          "src/a/x.py"
+        ]
+      }
+    ]
+  }
+}

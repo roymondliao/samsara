@@ -1,0 +1,10 @@
+{
+  "id": "example-finish-check",
+  "time": "2026-10-27T08:00:00Z",
+  "reason": "使用者指出未執行測試卻宣稱完成。假設完成步驟缺少結果檢查。",
+  "change": "skills/finish/SKILL.md：完成前核對實際測試結果。Diff：git:<原版>..<候選版>。",
+  "evidence": [
+    "Human 原文：「修改程式後沒有執行測試。」來源：example-session 訊息 12；工具紀錄尚待核對。"
+  ],
+  "result": "待驗證：先核對工具紀錄，再檢查漏測及工具不可用案例。尚未採用。"
+}

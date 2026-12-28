@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="document-id" content="samsara-v2-design-discussion">
+  <meta name="document-revision" content="2026-12-26.1">
+  <meta name="description" content="Samsara V2 設計討論：以 Principles、Playbooks、Skills 為基礎，討論專案理解、記憶、協作、驗證與能力演進。每節可留下回饋。">
+  <title>Samsara V2｜設計討論與回饋</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="discussion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到討論內容</a>
+  <aside class="sidebar">
+    <a class="brand" href="#top">samsara<span>V2 / DESIGN NOTEBOOK</span></a>
+    <div class="nav-caption">討論章節</div>
+    <nav aria-label="討論章節"><a href="#summary"><span>00</span>討論總整理<i data-count="summary">0</i></a><a href="#direction"><span>01</span>理念與三層方法<i data-count="direction">0</i></a><a href="#project"><span>02</span>專案理解與工作基準<i data-count="project">0</i></a><a href="#composition"><span>03</span>原則、手冊與技能的組合<i data-count="composition">0</i></a><a href="#memory"><span>04</span>記憶與 Context 分配<i data-count="memory">0</i></a><a href="#improvement"><span>05</span>持續改善與結構化 Judge<i data-count="improvement">0</i></a><a href="#evaluation"><span>06</span>獨立評估的責任邊界<i data-count="evaluation">0</i></a><a href="#deliberation"><span>07</span>先理解，再選做法<i data-count="deliberation">0</i></a><a href="#agents"><span>08</span>模型選擇與多 Agent 協作<i data-count="agents">0</i></a><a href="#reasoning"><span>09</span>回推樹：生長、剪枝與設定<i data-count="reasoning">0</i></a><a href="#review"><span>10</span>以任務目的審查 Commit<i data-count="review">0</i></a><a href="#architecture"><span>11</span>責任邊界與生命週期<i data-count="architecture">0</i></a><a href="#integration"><span>12</span>整體工作流程與待決事項<i data-count="integration">0</i></a><a href="#failure"><span>13</span>失敗經驗的累積<i data-count="failure">0</i></a><a href="#session-flow"><span>14</span>一個 Session 怎麼進行<i data-count="session-flow">0</i></a></nav>
+    <div class="side-note">本輪把待答問題放回各節。<br>右側留言欄可邊讀邊留言。</div>
+  </aside>
+
+  <main id="main">
+    <header class="hero" id="top">
+      <p class="eyebrow">WORKING TOGETHER / 2026.12.26</p>
+      <h1>Samsara V2<br>設計整合</h1>
+      <p class="intro">從<a href="#shared-understanding">六項協作原則</a>到<a href="#skill-verification">如何信任 Skill 的驗證結果</a>。先前的 8 個問題仍保留在各自的章節。</p>
+      <div class="meta"><span>設計基線 v0.22</span><span>內容版本 2026-12-26.1</span><span>15 個討論章節</span></div>
+    </header>
+
+    <section id="current-changes" class="change-overview" aria-labelledby="changes-title"><div class="changes-top"><h2 id="changes-title">前版問題索引</h2><span>v0.19 相較 v0.18 · 問題放回各章節</span></div><p>紅底區塊是待你回答的問題，橙色表示修改，藍色表示新增。v0.19 沒有新增決定：每題列出背景、選項與建議，答案由你決定。</p><ol class="change-links"><li><a href="#ask-list"><span class="revision-badge modified">修改</span><strong>00 · 問題索引</strong><span>集中的問題清單改成索引。</span></a></li><li><a href="#ask-profile"><span class="revision-badge added">新增</span><strong>01 · 問題 1</strong><span>Profile 更新候選何時產生、何時給你確認？</span></a></li><li><a href="#ask-entry"><span class="revision-badge added">新增</span><strong>03 · 問題 2</strong><span>Samsara 的入口怎麼啟動？</span></a></li><li><a href="#ask-judge"><span class="revision-badge added">新增</span><strong>05 · 問題 3</strong><span>Judge 先用在哪個案例，選模型用什麼門檻？</span></a></li><li><a href="#ask-rsi"><span class="revision-badge added">新增</span><strong>05 · 問題 4</strong><span>RSI 日誌的格式、清理順序與採用依據？</span></a></li><li><a href="#ask-tags"><span class="revision-badge added">新增</span><strong>09 · 問題 5</strong><span>回推樹的節點要不要保留機器標記？</span></a></li><li><a href="#ask-retire"><span class="revision-badge added">新增</span><strong>12 · 問題 6</strong><span>Harness 退役的門檻、採用權限與復原？</span></a></li><li><a href="#ask-failure-placement"><span class="revision-badge added">新增</span><strong>13 · 問題 7</strong><span>失敗經驗的提煉放在哪裡？</span></a></li><li><a href="#ask-session-end"><span class="revision-badge added">新增</span><strong>14 · 問題 8</strong><span>Session 結束的整理用什麼形式實作？</span></a></li></ol><p class="changes-note">v0.18 的高亮已移除。歷史留言保留。</p></section>
+
+
+    <section class="discussion-guide" aria-labelledby="guide-title">
+      <div><p class="eyebrow">HOW WE DISCUSS</p><h2 id="guide-title">閱讀 → 留言 → 修訂 → 再確認</h2><p>右側留言欄會跟著閱讀位置切換章節。選取內文可引用該段落，再留下問題、提案、異議或支持理由。AI 後續可讀取 <code>feedback.json</code>，對照原文修訂並回覆。留言被標記為「已處理」只代表該討論已回應，不代表整體設計已定案。</p></div>
+      <ol><li>每則留言保留章節及當時的文件版本。</li><li>留言類型與內容可編輯，回覆也可更正。修改前的紀錄會保留。</li><li>提交成功才算寫入專案檔案。頁面會顯示結果。</li></ol>
+    </section>
+
+<div class="callout"><strong>閱讀方式</strong><p>既有基線繼續適用。記憶最小格式與原生 Plugin 方向已確認。RSI 精簡格式與清理細節以提案標示，外部評估策略移出討論範圍。第 13 節的失敗經驗是新提案。需要你回答的問題放在各自的章節，以紅底標示；第 00 節有索引。需要細節時，展開來源與設定說明。<a href="#integration">第 12 節</a>串接完整工作流程。右側留言欄可直接留言，最新留言排在前面。</p></div>
+
+    <div class="toolbar" aria-label="回饋控制">
+      <label for="author">留言署名<input id="author" maxlength="80" value="Human" autocomplete="nickname"></label>
+      <div class="toolbar-actions"><button id="refresh" type="button" disabled>重新讀取</button><button id="export" type="button" disabled>匯出回饋 JSON</button><button id="print" type="button" hidden>列印文件</button></div>
+      <p id="connection" role="status" aria-live="polite">正在確認留言儲存連線…</p>
+      <p id="feedback-summary">留言尚未載入。</p>
+      <div id="offline-help" hidden><p>直接開啟 HTML 可以閱讀。留言功能請從專案根目錄執行：</p><pre><code>bash docs/v2/html/start.sh</code></pre><p>再開啟終端機印出的本機網址。留言保存於 <code>docs/v2/html/feedback.json</code>，AI 能在工作區直接讀取。</p></div>
+      <noscript><p class="notice">JavaScript 已停用，文件仍可閱讀。啟用 JavaScript 並使用本機服務後，即可留言。</p></noscript>
+    </div>
+
+<section class="topic" id="summary" data-section="summary" aria-labelledby="summary-title"><div class="section-heading"><span>00</span><div><p class="eyebrow">SAMSARA V2 / DESIGN</p><h2 id="summary-title">討論總整理</h2></div><span class="state">整理到 v0.17</span></div>
+<div id="update-summary">
+<p class="lead">本節整理到 v0.17 為止的討論。只摘要各節已寫下的內容，不新增決定。細節、例子與來源見各節。一個 session 如何串起這些內容，見<a href="#session-flow">第 14 節</a>的流程圖。</p>
+<div class="table-wrap"><table><caption>狀態標記</caption><thead><tr><th>標記</th><th>意思</th></tr></thead><tbody>
+<tr><td><span class="summary-status">基線</span></td><td>已寫入 <code>docs/v2/07-design-baseline.md</code>。基線不代表程式已實作，也不代表效果已驗證。</td></tr>
+<tr><td><span class="summary-status mixed">部分已定</span></td><td>部分內容已由你確認，其餘仍是提案。</td></tr>
+<tr><td><span class="summary-status proposal">提案</span></td><td>頁面上已寫，但還沒由你確認。</td></tr>
+</tbody></table></div>
+
+<h3>方法：理解、選做法與回推</h3>
+<div class="table-wrap"><table class="summary-table"><caption>第 01、02、03、07、09 節</caption><thead><tr><th>節</th><th>狀態</th><th>目前內容</th><th>待決</th></tr></thead><tbody>
+<tr><td><a href="#direction">01</a> 理念與三層方法</td><td><span class="summary-status proposal">提案</span></td><td><ul>
+<li>Principle 定判準，Playbook 排步驟，Skill 做方法。Skill 可以調用其他 skill。</li>
+<li>規範優先順序：專案規範先於全域規範。衝突時列出影響，與使用者確認。</li>
+<li>個人理念只從使用者指定的 session 或專案提煉。候選保留來源與反例，確認後才生效。</li>
+<li>Profile 更新只採使用者本人的陳述。Agent 摘要、只有 subagent 的對話、轉貼內容都不算。推測出的候選先給差異，再請使用者確認。</li>
+</ul></td><td>Profile 收尾的觸發與確認方式。 <a href="#ask-profile">問題 1 →</a></td></tr>
+<tr><td><a href="#project">02</a> 專案理解與工作基準</td><td><span class="summary-status">基線</span></td><td><ul>
+<li>Greenfield 先談目的與範圍，再建立需求文件、System Design 與 ADR。</li>
+<li>Brownfield 先讀文件，再對照程式、執行行為與 git 歷史。</li>
+<li>使用者不在線時，以假設推進可逆的調查。會改變目標、公開契約或不可逆的決策先保留。</li>
+</ul></td><td>無。</td></tr>
+<tr><td><a href="#composition">03</a> 原則、手冊與技能的組合</td><td><span class="summary-status proposal">提案</span></td><td><ul>
+<li>三層不是固定的查找順序。入口同時提供原則索引、playbook 路由與直接觸發 skill（參考 pstack 的 poteto-mode）。</li>
+<li>適用範圍分通用、領域、專案三種，可以組合。</li>
+<li>參考 pstack 的每個流程，都記為沿用、調整後採用或不採用，並記錄版本與理由。</li>
+</ul></td><td>Samsara 入口的具體指令。 <a href="#ask-entry">問題 2 →</a></td></tr>
+<tr><td><a href="#deliberation">07</a> 先理解，再選做法</td><td><span class="summary-status">基線</span></td><td><ul>
+<li>順序：檢視需求 → 刪除 → 簡化 → 加速 → 自動化。不要求每個任務產生五份文件。</li>
+<li>異議分三個時機：提案前查前提；選擇時保留替代做法與拒絕理由；完成後比較預期與結果。</li>
+<li>第 13 節提案在這裡加兩點：提出方案前查相關的失敗經驗；選擇方案時寫下假設與驗證方式。</li>
+</ul></td><td>無。第 13 節的兩點隨第 13 節確認。</td></tr>
+<tr><td><a href="#reasoning">09</a> 回推樹</td><td><span class="summary-status mixed">部分已定</span></td><td><ul>
+<li>已定：從 End 回推到有證據的 Origin。AND 是必要條件，OR 是替代方案。</li>
+<li>已定：profile 名稱為 easy、general、complex，預設 general。深度、寬度、節點上限為 3/2/12、5/3/40、8/4/80，可調整。</li>
+<li>提案：取消強制五選一的節點 tags，只保留必要條件、依據、待查問題與選擇理由。</li>
+</ul></td><td>是否需要少量機器標記，用途是什麼。 <a href="#ask-tags">問題 5 →</a></td></tr>
+</tbody></table></div>
+
+<h3>記憶、改善與失敗經驗</h3>
+<div class="table-wrap"><table class="summary-table"><caption>第 04、05、13 節</caption><thead><tr><th>節</th><th>狀態</th><th>目前內容</th><th>待決</th></tr></thead><tbody>
+<tr><td><a href="#memory">04</a> 記憶與 Context 分配</td><td><span class="summary-status mixed">部分已定</span></td><td><ul>
+<li>已定：四層記憶。Profile 與長期記憶在啟動時載入；專案記憶按需讀取；Note 在 session 結束時整理，不預設載入。</li>
+<li>已定：精簡定額。Profile 100 條／4,000 字元；長期記憶 24 條／12,000；每個專案 30 條／12,000；Note 16 條／6,000。到 80% 提示整理，滿額先合併，仍不足就拒寫。</li>
+<li>已定：欄位為 id、scope、content、created_at、updated_at。Note 另加 observation_count 與 project_ref。</li>
+<li>已定：400k 是壓縮的觸發值，不是模型容量。專案閒置不是刪除理由。</li>
+<li>提案：配額為常駐 5%、動態 10%、對話 80%、緩衝 5%。動態需要 15% 時，對話降為 75%。</li>
+</ul></td><td>Session 結束的整理要以 skill、hook 或 playbook 步驟實作（v0.17 提出）。 <a href="#ask-session-end">問題 8 →</a></td></tr>
+<tr><td><a href="#improvement">05</a> 持續改善與結構化 Judge</td><td><span class="summary-status mixed">部分已定</span></td><td><ul>
+<li>已定：<code>~/.samsara/logs</code> 總量上限 100 MB，自動清理。</li>
+<li>提案：Judge 輸入 state＋questions，只回傳 answers。Choice 可回 insufficient；score 與 predicate 可回 null。版本與用量由程式記錄。</li>
+<li>提案：參考 RRSI 的改善約束。有新證據才提出，一次一個可驗證的假設，檢查效果與代價，證據不足就不採用。</li>
+<li>提案：日誌六欄位（id、time、reason、change、evidence、result），一個候選一個檔案。由舊到新清理，採用與不採用同一順序。</li>
+<li>日誌只記錄對 Samsara 方法的修改候選，不會轉成 Note。</li>
+</ul></td><td>Judge 的第一個案例與選型驗證（<a href="#ask-judge">問題 3</a>）；日誌格式、清理順序與採用依據（<a href="#ask-rsi">問題 4</a>）。</td></tr>
+<tr><td><a href="#failure">13</a> 失敗經驗的累積</td><td><span class="summary-status mixed">部分已定</span></td><td><ul>
+<li>提案：失敗是行動前的假設被驗證推翻。判斷需要假設、驗證、結果、證據四項。</li>
+<li>提案：測試失敗是實作錯誤。使用者更正與交付後才發現的錯誤，追溯到對齊或規劃漏掉的步驟。</li>
+<li>提案：Note 的來源是任務的假設紀錄與使用者更正，不包含 RSI 日誌。</li>
+<li>已定：由判斷 subagent 依證據判斷，沿用第 05 節的 Judge 介面。成功不另外儲存。提煉在每次 session 結束時自動執行。</li>
+<li>已定：不參考 V1 的任何內容。</li>
+</ul></td><td>提煉放在哪裡：併入第 04 節的整理（建議），或新增 skill。 <a href="#ask-failure-placement">問題 7 →</a></td></tr>
+</tbody></table></div>
+
+<h3>執行、驗證與架構</h3>
+<div class="table-wrap"><table class="summary-table"><caption>第 06、08、10、11、12 節</caption><thead><tr><th>節</th><th>狀態</th><th>目前內容</th><th>待決</th></tr></thead><tbody>
+<tr><td><a href="#evaluation">06</a> 獨立評估的責任邊界</td><td><span class="summary-status">基線</span></td><td><ul>
+<li>正式評估由外部系統負責，包括 benchmark、隱藏答案與評分。</li>
+<li>Samsara 負責當次任務的驗證，提供受測版本，再依外部結果與授權決定是否採用 RSI 修改。</li>
+</ul></td><td>無。交接 API 在整合時確認。</td></tr>
+<tr><td><a href="#agents">08</a> 模型選擇與多 Agent 協作</td><td><span class="summary-status">基線</span></td><td><ul>
+<li>宿主查詢 → main agent 選擇 → 程式檢查 → 宿主派工。</li>
+<li>Decision subagent 是選配，不遞迴選擇分配者。記錄請求值與實際值，查不到就記為 unknown。</li>
+<li>派工要交代責任、輸入、可寫範圍與完成證據。</li>
+</ul></td><td>無。</td></tr>
+<tr><td><a href="#review">10</a> 以任務目的審查 Commit</td><td><span class="summary-status">基線</span></td><td><ul>
+<li>從任務目的開始，以 git diff 為準。Commit message 只是線索。</li>
+<li>分 commit 與 PR／整合兩個尺度。結論為符合、不符合或無法判定。</li>
+</ul></td><td>無。</td></tr>
+<tr><td><a href="#architecture">11</a> 責任邊界與生命週期</td><td><span class="summary-status">基線</span></td><td><ul>
+<li>先找穩定的責任與 lifecycle，不以現有檔名限制方案。</li>
+<li>以原生 Plugin 支援 Claude Code 與 Codex，淘汰 samsara-cli。</li>
+<li>pi 暫緩。Samsara 自行驗證，Drydock 僅供 Docker 隔離研究參考。</li>
+</ul></td><td>無。最低版本與接點在實作時驗證。</td></tr>
+<tr><td><a href="#integration">12</a> 整體工作流程與待決事項</td><td><span class="summary-status mixed">部分已定</span></td><td><ul>
+<li>已定：啟動脈絡 → 理解 → 回推與選方法 → 派工與執行 → 審查與驗證 → 回顧與記憶。新證據可以返回前面的步驟。</li>
+<li>提案：Harness 退役。先比較新舊模型搭配原 harness；出現回歸，才用隔離輸出測試停用候選。來源檔不刪。</li>
+</ul></td><td>退役的試驗門檻、採用權限與復原流程。 <a href="#ask-retire">問題 6 →</a></td></tr>
+</tbody></table></div>
+
+<div id="ask-list" class="revision-block revision-modified" data-change-version="2026-11-11.1" role="region" aria-labelledby="ask-list-label"><div class="revision-heading"><strong id="ask-list-label" class="revision-badge">修改 · v0.19</strong><p>原本把 8 個問題集中列在這裡。現在問題放回各自的章節，旁邊就是相關內容；這裡只留索引。</p></div>
+<h3>需要你回答的問題</h3>
+<p>每一題都在所屬章節裡，以紅底區塊加「待你回答」標籤標示。區塊內有背景、選項、建議與回答方式，答案留在該節的留言欄。按章節順序排列；第 13、14 節的問題 7、8 和最近的討論最相關，可以先回答。</p>
+<ol class="ask-index"><li><a href="#ask-profile"><span class="ask-index-sec">第 01 節</span>問題 1：Profile 更新候選何時產生、何時給你確認？</a></li><li><a href="#ask-entry"><span class="ask-index-sec">第 03 節</span>問題 2：Samsara 的入口怎麼啟動？</a></li><li><a href="#ask-judge"><span class="ask-index-sec">第 05 節</span>問題 3：Judge 先用在哪個案例，選模型用什麼門檻？</a></li><li><a href="#ask-rsi"><span class="ask-index-sec">第 05 節</span>問題 4：RSI 日誌的格式、清理順序與採用依據？</a></li><li><a href="#ask-tags"><span class="ask-index-sec">第 09 節</span>問題 5：回推樹的節點要不要保留機器標記？</a></li><li><a href="#ask-retire"><span class="ask-index-sec">第 12 節</span>問題 6：Harness 退役的門檻、採用權限與復原？</a></li><li><a href="#ask-failure-placement"><span class="ask-index-sec">第 13 節</span>問題 7：失敗經驗的提煉放在哪裡？</a></li><li><a href="#ask-session-end"><span class="ask-index-sec">第 14 節</span>問題 8：Session 結束的整理用什麼形式實作？</a></li></ol>
+<div class="revision-footer"><a href="#ask-profile">下一處更新：問題 1 →</a></div></div>
+<h3>實作時再驗證的事項</h3>
+<ul>
+<li>第 06 節：外部評估的交接 API。</li>
+<li>第 11 節：兩個宿主的最低版本、manifest 與必要接點。</li>
+<li>第 04 節：宿主實際的 token 占用、Note 去重與來源識別。</li>
+</ul>
+</div>
+<div class="discussion" data-for="summary"></div></section>
+
+
+<section class="topic" id="direction" data-section="direction" aria-labelledby="direction-title"><div class="section-heading"><span>01</span><div><p class="eyebrow">SAMSARA V2 / DESIGN</p><h2 id="direction-title">理念與三層方法</h2></div><span class="state">本輪討論</span></div>
+
+<p class="lead">Samsara 用開發者理念與專案目標指導任務。Principle 定義判準。Playbook 安排步驟。Skill 提供可獨立調用的工具。</p>
+<h3 id="shared-understanding">六項協作原則 · v0.20</h3>
+<p><strong>換個人或 Agent 接手，能用同一套詞預測同一個案例的結果嗎？</strong></p>
+<ol>
+  <li>用產品原則決定取捨，用系統不變條件排除不可行的方案。</li>
+  <li>遮住註解仍能看懂程式邏輯與寫法。需要解釋流程時，先改寫程式。</li>
+  <li>對齊名詞、功能邊界與決策理由。文件要讓沒參與討論的人也能接手。</li>
+  <li><strong>Agent as a Human, Human as a Agent</strong>。雙方都能提案、質疑、驗證和交接，保留各自的授權範圍。</li>
+  <li>Agent 先自己走一遍流程，試著找出反例，區分預測與實測。</li>
+  <li>把最容易誤解的步驟畫出來。先呈現影響決定的差異，再提供細節。</li>
+</ol>
+<figure class="diagram">
+  <figcaption>紙上推演 · 日誌已用 96 MB，上限 100 MB。兩筆各需 3 MB，無可清理資料。</figcaption>
+  <ol class="steps"><li><b>各自檢查</b><span>兩筆都讀到 96 MB</span></li><li><b>都以為能寫</b><span>各自預測 99 MB</span></li><li><b>超限</b><span>合計 102 MB</span></li></ol>
+  <ol class="steps"><li><b>共用預留</b><span>第一筆先占用 3 MB 配額</span></li><li><b>只剩 1 MB</b><span>拒絕第二筆</span></li><li><b>維持上限內</b><span>一般工作繼續</span></li></ol>
+</figure>
+<details><summary>為什麼先給圖例，再放詳細說明？</summary>
+<p>讀者可以在看懂差異後停下來。<a href="https://doi.org/10.1016/j.neuron.2024.11.008">Zheng 與 Meister 的研究</a>估計人類行為的資訊速率約為 10 bits/s。這個估計無法直接換算成閱讀字數或模型的 tokens/s。</p></details>
+<h3>原則、操作手冊與技能</h3>
+<div class="table-wrap"><table><caption>三種責任，固定用詞</caption><thead><tr><th>名稱</th><th>定義</th><th>例子</th></tr></thead><tbody><tr><td>Principle｜原則</td><td>說明適用情境、注意事項與品質判準。</td><td>尊重套件的生命週期。</td></tr><tr><td>Playbook｜操作手冊</td><td>說明順序、分支、切換條件與完成標準。</td><td>重現 bug → 找原因 → 修復 → 驗證。</td></tr><tr><td>Skill｜技能</td><td>給定輸入，執行一項操作並交付可重用的結果。</td><td>比較兩組觀測值。</td></tr></tbody></table></div>
+<p>原則貫穿工作流程。它不是只在開工前讀一次的檢查表。Skill 可以調用其他 skill，因此不一定是不可再拆的最小單位。</p>
+<figure class="diagram"><figcaption>規範如何生效</figcaption><ol class="steps"><li><b>專案規範</b><span>優先處理本專案已明定的要求。</span></li><li><b>全域規範</b><span>補足專案未規定的部分。</span></li><li><b>衝突處理</b><span>列出影響，與使用者確認。</span></li></ol></figure>
+<p>這個優先順序適用於 Samsara 管理的規範。它不改變宿主權限。個人偏好與正確性或公開契約衝突時，agent 不得靜默忽略契約。</p>
+<h3>從歷史對話提煉個人理念</h3>
+<p>使用者可指定一段或多段 session，也可指定一個或多個專案的全部對話。Agent 只掃描這份範圍清單。範圍可以跨專案，但不得自行擴大。</p>
+<figure class="diagram"><figcaption>提煉與採用</figcaption><ol class="steps"><li><b>指定來源</b><span>記錄專案、對話與時間範圍。</span></li><li><b>提煉候選</b><span>保留來源、適用條件與反例。</span></li><li><b>使用者編輯</b><span>改寫、合併、刪除或限定範圍。</span></li><li><b>確認生效</b><span>保存版本，後續可修訂或撤回。</span></li></ol></figure>
+<p>反覆出現的行為是候選證據，不自動等於理念。使用者明確指定的理念可以直接確認。Agent 不必等待它在多段對話中重複出現。</p>
+<details class="reference"><summary>pstack automate-me 如何處理</summary><div><p>pstack 先找既有個人 mode。更新時，它只補查上次編輯後的對話。來源限定為當前 workspace 指定的 transcripts。</p><p>它分片調查歷史，再交叉核對偏好。接著詢問使用者、分群、用 create-skill 撰寫，並用 unslop 修稿。使用者可以反覆編輯。</p><p>個人 mode 預設需明確啟用。原流程最後用 worktree 與 PR 交付。Samsara 採用提煉方法，並將掃描範圍改為使用者明確指定的單一或多個專案。</p><p class="sources"><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/automate-me/SKILL.md">automate-me 原始碼</a></p></div></details>
+<h3>Profile 如何隨使用者改變？</h3>
+<p>在 session 收尾或使用者主動要求時，檢查上次整理後的使用者訊息。只從使用者本人表達的偏好與理念提出更新候選。</p>
+<figure class="diagram"><figcaption>Profile 的持續更新提案</figcaption><ol class="steps"><li><b>篩選來源</b><span>保留有真人對話的指定 session。</span></li><li><b>辨認變更</b><span>新增、更正、撤回或限定適用範圍。</span></li><li><b>對照舊版</b><span>呈現原文、候選文字與來源。</span></li><li><b>確認後生效</b><span>保存新版本，舊條目停止生效。</span></li></ol></figure>
+<div class="table-wrap"><table><caption>哪些內容可作為使用者偏好的證據</caption><thead><tr><th>內容</th><th>用途</th></tr></thead><tbody><tr><td>使用者本人的明確陳述或更正</td><td>可提出新增或取代候選。保留訊息來源。</td></tr><tr><td>Agent 的建議、摘要或自述</td><td>只能協助理解上下文，不能當作使用者已認同。</td></tr><tr><td>只有 agent／subagent 自行執行的對話</td><td>不納入 Profile 提煉。</td></tr><tr><td>引用他人、轉貼文件、工具輸出</td><td>不自動視為使用者本人的立場。需確認原始作者與語意。</td></tr></tbody></table></div>
+<p>不能只看訊息的 role 是否寫成 user。轉交給 subagent 的任務也可能包成 user 訊息。提煉程序需能辨認原始作者，無法確認就不採用。</p>
+<p>「這次先略過測試」是本次任務限制，不是永久偏好。「以後文件都用繁體中文」才是跨任務設定候選。若新舊陳述衝突，明確詢問要取代、縮小範圍，還是僅本次例外。</p>
+<p>使用者直接要求修改某條設定時，依授權更新。由系統推測出的候選，先提供差異供使用者確認。沒有新證據就不更新。Profile 仍受 100 條／4,000 字元限制，完整理念可引用獨立原則文件。</p>
+<p>宿主若提供可靠的 session 結束事件，可用它觸發候選整理。若沒有，使用明確收尾命令或下次啟動補查。整理候選不等於自動改寫 Profile。</p>
+<p class="sources">來源界線：固定版本的 <a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/automate-me/SKILL.md">automate-me</a> 支援明確建立或更新個人 mode，並在更新時補查新歷史。它沒有宣告每次 session 結束自動更新 Profile。上面的收尾與來源篩選是 Samsara 提案。</p>
+<div id="ask-profile" class="ask-block" data-change-version="2026-11-11.1" role="region" aria-labelledby="ask-profile-label"><div class="ask-head"><span class="ask-tag">待你回答</span><strong id="ask-profile-label">問題 1：Profile 更新候選何時產生、何時給你確認？</strong><span class="ask-version">新增 · v0.19</span></div>
+<p><strong>背景：</strong>上面已定：Profile 只採你本人的陳述；系統推測的候選先給你看差異，確認後才生效；你直接要求修改時依授權更新。<a href="#failure">第 13 節</a>已決定失敗經驗在 session 結束時自動提煉。Profile 候選何時產生、何時給你確認，還沒決定。</p>
+<div class="ask-part"><p><strong>(a) 觸發：</strong>Profile 更新候選何時整理？</p><ul class="ask-options"><li><b>A</b><span class="ask-rec">建議</span> 和失敗提煉一起，在 session 結束時自動整理。共用同一次 session 讀取，不另外觸發。</li><li><b>B</b> 只在你要求時整理。沒有自動成本，但偏好改變後可能很久沒被整理。</li></ul></div>
+<div class="ask-part"><p><strong>(b) 確認：</strong>整理出的候選何時給你確認？</p><ul class="ask-options"><li><b>A</b> Session 結束時當場列出差異。你可能已經離開，候選會被略過。</li><li><b>B</b><span class="ask-rec">建議</span> 存成待確認清單，下次 session 開始時列出。不打斷收尾；確認前不生效。</li><li><b>C</b> 累積到你主動查看。最不打擾，但候選可能過時。</li></ul></div>
+
+<p class="ask-how">回答方式：在本節的留言欄寫下選項代號，例如「觸發 A、確認 B」。也可以寫其他做法或理由。</p>
+<div class="ask-footer"><a href="#ask-list">問題清單</a> · <a href="#ask-entry">下一題：問題 2 →</a></div></div>
+<div class="discussion" data-for="direction"></div></section>
+<section class="topic" id="project" data-section="project" aria-labelledby="project-title"><div class="section-heading"><span>02</span><div><p class="eyebrow">SAMSARA V2 / DESIGN</p><h2 id="project-title">專案理解與工作基準</h2></div><span class="state">設計基線</span></div>
+
+<p class="lead">Agent 先建立工作基準，再決定做法。基準包括現況、目標、限制與驗收方式。</p>
+<div class="table-wrap"><table><caption>依專案狀態取得背景</caption><thead><tr><th>狀態</th><th>第一步</th><th>需建立或查證的內容</th></tr></thead><tbody><tr><td>Greenfield｜新專案</td><td>先與使用者討論目的與範圍。</td><td>目標／North Star 與需求文件、System Design、ADR。</td></tr><tr><td>Brownfield｜既有專案</td><td>先找文件，再核對實際行為。</td><td>讀 codebase、README、專案文件、git diff 與 commit message。文件缺失時，從證據重建理解。</td></tr></tbody></table></div><div class="table-wrap"><table><caption>三份工作基準的責任</caption><thead><tr><th>文件</th><th>回答的問題</th><th>完成條件</th></tr></thead><tbody><tr><td>需求文件（PRD 類型）</td><td>服務誰？解決什麼問題？North Star（長期成功方向與主要指標）是什麼？</td><td>記錄範圍、限制、量測方式與任務驗收條件。</td></tr><tr><td>System Design｜系統設計</td><td>哪些責任長期存在？資料如何流動？</td><td>說明邊界、依賴、介面與失敗處理。</td></tr><tr><td>ADR｜架構決策紀錄</td><td>為何選這個方案？</td><td>保留選項、理由、代價與失效條件。</td></tr></tbody></table></div>
+<p>文件的細節隨任務規模調整。Greenfield 先確認目的，再逐步補設計與決策。Brownfield 不假定文件一定存在或仍然正確。</p>
+<h3>使用者不在線時，agent 如何前進？</h3>
+<figure class="diagram"><figcaption>以假設推進調查</figcaption><ol class="steps"><li><b>找線索</b><span>讀程式、文件、歷史與執行結果。</span></li><li><b>提出假設</b><span>標明依據、未知與影響。</span></li><li><b>設計查證</b><span>找能支持或推翻假設的證據。</span></li><li><b>更新基準</b><span>保留已確認事實，修正被推翻的假設。</span></li></ol></figure>
+<p>Agent 應主動推論可能缺少的領域知識。它可以先做可逆調查與試驗。推論必須標為假設，不能寫成使用者已確認的需求。</p>
+<p>若未知會改變目標、公開契約或不可逆決策，agent 先保留該決策。它繼續完成不依賴這項決策的工作，並整理使用者回來時需要確認的內容。</p>
+<div class="callout"><strong>例子：接手沒有文件的付款專案</strong><p>程式顯示交易會重試。Agent 可假設它需要防止重複扣款，接著查 idempotency key、資料約束與測試。找到重試程式不代表已證明付款規則。</p></div><p class="sources">參考：<a href="../components/01-method-planning.md">需求釐清與調查設計</a>。pstack 的 how、why、recall 已提供部分調查方法。</p>
+<div class="discussion" data-for="project"></div></section>
+<section class="topic" id="composition" data-section="composition" aria-labelledby="composition-title"><div class="section-heading"><span>03</span><div><p class="eyebrow">SAMSARA V2 / DESIGN</p><h2 id="composition-title">原則、手冊與技能的組合</h2></div><span class="state">本輪討論</span></div>
+
+<p class="lead">本節說明三層能力如何組合。一次任務從啟動到回顧的完整工作流程，見<a href="#integration">第 12 節</a>。</p>
+<h3 id="skill-as-a-tool">Skill as a Tool</h3>
+<p>拿掉原來的工作流程，還能單獨使用這項能力嗎？例如，同一個比較工具可以讓三種任務共用。</p>
+<figure class="diagram"><figcaption>換任務，保留相同的輸入與輸出方式</figcaption>
+<div class="branch-grid thirds">
+<div><b>效能調校</b><p>延遲 120 → 90 ms</p></div>
+<div><b>容量調查</b><p>峰值 102 → 99 MB</p></div>
+<div><b>精簡 Harness</b><p>兩次 token 計數方式不同</p></div>
+</div>
+<div class="diagram-band"><b>共用 Skill · 比較兩組觀測值</b><span>核對單位、條件和來源。可比就回傳差異，否則指出缺少的條件。</span></div>
+<div class="branch-grid thirds">
+<div><b>降低 30 ms</b><p>調校目標由呼叫者判定。</p></div>
+<div><b>降低 3 MB</b><p>呼叫者另查正常寫入是否成功。</p></div>
+<div><b>無法比較</b><p>需用相同方式重新計數。</p></div>
+</div></figure>
+<details><summary>安裝一百個 Skills，如何知道實際付出多少成本？</summary>
+<p>入口保留精簡索引，選中才讀正文，需要時才查領域手冊。用同一個任務比較精簡目錄與擴充目錄，分開記錄宿主注入的描述、實際讀入的正文、回傳內容、選用的工具和任務結果。無法量測的部分保留未知。</p></details>
+<h3>pstack 不是固定的三層查找鏈</h3>
+<p>在 poteto-mode 中，入口同時提供原則索引、任務路由與直接觸發規則。Agent 依任務選 playbook，並讀取當下適用的原則全文。不是必須先從 Principle 找到 Playbook，才能使用 Skill。</p>
+<figure class="diagram"><figcaption>pstack 的調用關係</figcaption><div class="diagram-band"><b>Task → poteto-mode 入口</b><span>理解要求，檢查適用條件。</span></div><div class="branch-grid thirds"><div><b>原則索引</b><p>依情境讀取原則全文，約束整段工作。</p></div><div><b>Playbook 路由</b><p>依任務讀取流程，再調用步驟中的 skills。</p></div><div><b>直接觸發 Skill</b><p>符合明示條件時，直接使用對應方法。</p></div></div><div class="diagram-band secondary"><b>執行與驗證</b><span>任務進展可能觸發新的原則或 skills。Skill 也可調用其他 skill。</span></div></figure>
+<p>例如修 bug：入口選 Bug fix playbook，流程調用 how／why 等調查方法，同時採用適合的驗證與根因原則。不是原則文件作為所有 playbook 的唯一目錄。</p>
+<p>因此三層有責任分工，但不構成唯一的載入順序。Samsara 的整體任務流程仍放在第 12 節。</p>
+<p class="sources">依據：<a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/SKILL.md">poteto-mode 的 Non-negotiables、Principles 與 Playbooks</a>。</p>
+<div class="table-wrap"><table><caption>三種適用範圍可以組合</caption><thead><tr><th>範圍</th><th>提供什麼</th><th>例子</th></tr></thead><tbody><tr><td>通用</td><td>跨專案的方法。</td><td>調查、設計比較、審查。</td></tr><tr><td>領域</td><td>在特定領域成立的知識與方法。</td><td>醫療資料判準、建築計算規範。</td></tr><tr><td>專案</td><td>實際工具、資料與驗收方式。</td><td>本專案的測試命令與部署限制。</td></tr></tbody></table></div>
+<p>先參考 pstack 的流程，再審查差異。每個原則、手冊與技能有三種結果：沿用、調整後採用、不採用。記錄來源版本與理由。</p>
+<figure class="diagram"><figcaption>調整流程的順序</figcaption><ol class="steps"><li><b>選任務</b><span>找最接近的 pstack playbook。</span></li><li><b>讀原步驟</b><span>辨認條件與強制要求。</span></li><li><b>找不適配處</b><span>對照專案、理念與宿主能力。</span></li><li><b>記錄差異</b><span>說明替代保障與驗證方式。</span></li></ol></figure>
+<p>一般可略過的步驟要保留理由。來源明示不可略過的要求，不會因寫下理由就失效。若 Samsara 決定改掉它，必須標明這是設計差異。</p>
+<details class="reference"><summary>pstack 流程對照</summary><div><div class="table-wrap"><table><caption>固定版本 0b8e952</caption><thead><tr><th>Playbook</th><th>主要順序</th><th>分支</th></tr></thead><tbody><tr><td>Feature</td><td>how → architect → 依賴與並行規劃 → 委派 → 驗證 → commits → PR。</td><td>存在多種實作形狀時，來源要求使用 arena。設計有爭議時使用 interrogate。</td></tr><tr><td>Bug fix</td><td>重現 → runtime 證據 → 排除假說 → 修復 → 原介面驗證 → commits → PR。</td><td>跨函式邊界先做 architect。便宜、明確的本地測試可採 tdd。</td></tr><tr><td>figure-it-out</td><td>定義目標 → 設計流程與 baseline → 逐單元試驗 → 決策紀錄 → 整體驗收。</td><td>用於沒有適合手冊或大型跨域工作。</td></tr></tbody></table></div><p class="sources"><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/SKILL.md">入口與路由</a> · <a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/feature.md">Feature</a> · <a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/bug-fix.md">Bug fix</a> · <a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/figure-it-out/SKILL.md">figure-it-out</a></p></div></details>
+<div id="ask-entry" class="ask-block" data-change-version="2026-11-11.1" role="region" aria-labelledby="ask-entry-label"><div class="ask-head"><span class="ask-tag">待你回答</span><strong id="ask-entry-label">問題 2：Samsara 的入口怎麼啟動？</strong><span class="ask-version">新增 · v0.19</span></div>
+<p><strong>背景：</strong>上面說明 pstack 的入口同時提供原則索引、playbook 路由與直接觸發 skill。<a href="#architecture">第 11 節</a>的參考封裝用 SessionStart hook 指向共用入口。<a href="#memory">第 04 節</a>的常駐載入目標是 400k 的 5%，也就是 20k。Samsara 的入口如何啟動、要不要命令，還沒決定。<a href="#session-flow">第 14 節</a>流程圖的「載入常駐脈絡」依這題的答案而定。</p>
+<div class="ask-part"><p><strong>(a) 啟動方式：</strong></p><ul class="ask-options"><li><b>A</b> 常駐：每個 session 開始時由 hook 載入入口，每個任務都經過路由。不用記得下命令；入口全文計入 5% 常駐配額。</li><li><b>B</b> 命令：只有你下命令時才進入 Samsara 流程。不用時沒有成本；忘了下命令，原則與記憶就不會套用。</li><li><b>C</b><span class="ask-rec">建議</span> 兩者並用：常駐只載入精簡入口，即原則索引、路由規則與觸發條件。Playbook 與 skill 依任務按需載入。另提供命令，讓你明確指定流程。</li></ul></div>
+<div class="ask-part"><p><strong>(b) 命令名稱：</strong>選 B 或 C 時，命令叫什麼？</p><ul class="ask-options"><li><b>A</b> 一個命令，例如 <code>/samsara</code>，由入口判斷要用哪個 playbook。</li><li><b>B</b> 依 playbook 分開，例如 <code>/samsara-feature</code>、<code>/samsara-bugfix</code>。</li></ul></div>
+
+<p class="ask-how">回答方式：在本節的留言欄寫下選項代號，例如「啟動 C、命令 A，名稱 /samsara」。也可以寫其他做法或理由。</p>
+<div class="ask-footer"><a href="#ask-list">問題清單</a> · <a href="#ask-judge">下一題：問題 3 →</a></div></div>
+<div class="discussion" data-for="composition"></div></section>
+<section class="topic" id="memory" data-section="memory" aria-labelledby="memory-title"><div class="section-heading"><span>04</span><div><p class="eyebrow">SAMSARA V2 / DESIGN</p><h2 id="memory-title">記憶與 Context 分配</h2></div><span class="state">最小格式已確認</span></div>
+
+<p class="lead">保存記憶與載入 context 是兩件事。保存上限控制資料成長。載入上限控制每次請求的 token 成本。</p>
+<div class="table-wrap"><table><caption>四層記憶與使用時機</caption><thead><tr><th>記憶層</th><th>保存內容</th><th>何時使用</th></tr></thead><tbody><tr><td>Profile｜使用者設定</td><td>使用者已確認的核心事實與設定。最多 100 條、4,000 字元。</td><td>每次啟動載入。</td></tr><tr><td>Long-term memory｜長期記憶</td><td>跨專案可重用的經驗、方法與適用條件。</td><td>每次啟動載入已採用版本的 content。</td></tr><tr><td>Short-term memory｜專案記憶</td><td>本專案的知識、限制、特殊情況與決策。</td><td>處理專案時按需讀取。名稱不代表短期到期。</td></tr><tr><td>Note｜整理與升級紀錄</td><td>追蹤跨專案的相似觀察、反例與升級候選。</td><td>Session 結束時整理。啟動時不預設載入。</td></tr></tbody></table></div>
+<p>Profile 與長期記憶是啟動脈絡的一部分。宿主未必允許修改 system prompt。整合時使用宿主提供的指令或脈絡入口，不宣稱已改寫系統層。</p>
+<h3>400k 是壓縮觸發值，不是模型容量</h3>
+<p>依本輪澄清，400k 是目前設計的 auto-compact 觸發量。上一版把它當成 context 上限，這裡更正。它是設計值，不代表本庫已部署此設定。先採 5% 常駐、10% 動態、80% 對話工作空間、5% 壓縮前緩衝作提案。動態需求增加到 15% 時，對話工作空間降為 75%。</p>
+<figure class="diagram"><figcaption>一般情境：400,000 tokens，合計 100%</figcaption><div class="budget-bar compact-budget" role="img" aria-label="常駐 5%，動態 10%，對話工作空間 80%，壓縮前緩衝 5%"><span class="budget-startup">5%</span><span class="budget-project">10%</span><span class="budget-work">80%</span><span class="budget-reserve">5%</span></div><ul class="budget-legend"><li><i class="budget-startup" aria-hidden="true"></i>常駐 20k</li><li><i class="budget-project" aria-hidden="true"></i>動態 40k</li><li><i class="budget-work" aria-hidden="true"></i>對話工作空間 320k</li><li><i class="budget-reserve" aria-hidden="true"></i>壓縮前緩衝 20k</li></ul></figure>
+<div class="table-wrap"><table><caption>兩個完整配額情境，1k = 1,000 tokens</caption><thead><tr><th>用途</th><th>一般情境</th><th>動態需求較高</th><th>計入內容</th></tr></thead><tbody><tr><td>常駐載入</td><td>20k／5%</td><td>20k／5%</td><td>宿主指令、工具定義、Profile、已採用長期記憶。</td></tr><tr><td>動態載入</td><td>40k／10%</td><td>60k／15%</td><td>按需載入的專案記憶、原則、手冊、技能與查得資料。</td></tr><tr><td>對話工作空間</td><td>320k／80%</td><td>300k／75%</td><td>持續累積的對話與任務工作紀錄。每筆內容只計一次。</td></tr><tr><td>壓縮前緩衝</td><td>20k／5%</td><td>20k／5%</td><td>距離壓縮門檻的預留量，不是輸出配額。</td></tr><tr><td>合計</td><td>400k／100%</td><td>400k／100%</td><td>配額是規劃目標，不是要求填滿。</td></tr></tbody></table></div>
+<p>動態資料送入對話後，實際仍可能留在宿主的 history。按需讀取不會自動釋放 tokens。規劃時只計一次，執行時仍以整個請求的實際 token 數為準。</p>
+<p>5% 常駐是目標，不是能強制壓縮宿主的保證。若工具定義或宿主指令已超出 20k，應回報實際占用，再調整可控內容與配額。不能刪掉必要規範來假裝達標。</p>
+<p>80% 是門檻前的規劃比例。一般情境先把輸入目標控制在 380k，剩餘 20k 作整理緩衝。380k 提醒值仍是提案，400k 是本輪指定的壓縮觸發值。</p>
+<p>以 P 表示宿主用來判斷壓縮的 token 計數。當 P 達到 400k，觸發壓縮。模型實際容量另記為 C，生成預留記為 R。若 C 包含輸入與輸出，還需符合 P＋R ≤ C。不能把 400k 同時當成 C，也不能把壓縮緩衝當作 R。</p>
+<p>宿主的計數範圍、觸發時點與原生壓縮設定需另行核對。若實際可用容量不足以到達 400k，必須提早整理或調低門檻。壓縮後需保留有效規範、當前目標、決策與待查事項，不能只追求字數下降。</p><p class="sources">本庫已檢視的 hooks/hooks.json 會在 compact 事件重新執行啟動 hook，但該檔未定義 400k 門檻。事件回應與門檻控制是不同責任。</p>
+<figure class="diagram"><figcaption>載入與整理</figcaption><ol class="steps"><li><b>啟動</b><span>Profile＋長期記憶</span></li><li><b>執行</b><span>按需加入專案記憶與技能</span></li><li><b>接近上限</b><span>去重、縮小工作集、保留必要證據</span></li><li><b>Session 結束</b><span>整理 Note，提出合併或升級候選</span></li></ol></figure>
+<h3>閒置不等於失效</h3>
+<p>專案三個月沒有活動，不構成刪除理由。重新處理 bug 或漏洞時，agent 先讀回專案記憶，再查證依賴、架構與限制是否改變。</p>
+<div class="table-wrap"><table><caption>以內容狀態決定減法</caption><thead><tr><th>情況</th><th>處理方式</th></tr></thead><tbody><tr><td>專案休眠</td><td>保留資料。停止預設載入。重新啟動時查證。</td></tr><tr><td>內容重複且來源一致</td><td>去重。保留來源與必要引用。</td></tr><tr><td>新證據與舊內容衝突</td><td>先停止預設載入爭議內容，交由 Note 或本輪討論查證。未確認前不當成有效事實。</td></tr><tr><td>內容已被取代或沒有用途</td><td>提出刪除或合併差異。需要時由使用者確認。</td></tr><tr><td>到達保存上限</td><td>先整理。仍不足則拒絕新寫入，保留舊資料並回報。</td></tr></tbody></table></div>
+<p>使用者設定、已採用理念與有效專案限制，不因時間或最近使用率自動刪除。時間只用來提示重查。舊版的時間門檻不作自動清除政策。</p>
+<p>Note 可支持長期記憶、principle、playbook 或 skill 的候選。重複次數不是採用證明。候選仍需適用條件、反例與驗證。</p>
+<h3>已選方案：精簡定額</h3><p>依本輪選擇，採用精簡定額。索引檢索與依階段整理不列為目前方案。先用有界資料與簡單的取用方式，依實際問題再調整。</p><div class="table-wrap"><table><caption>沿用精簡定額的起始上限，尚無實測最佳性證據</caption><thead><tr><th>記憶層</th><th>最多條數</th><th>單筆字元</th><th>保存總字元</th></tr></thead><tbody><tr><td>Profile</td><td>100</td><td>512</td><td>4,000</td></tr><tr><td>Long-term memory</td><td>24</td><td>1,024</td><td>12,000</td></tr><tr><td>每個專案的 memory</td><td>30</td><td>768</td><td>12,000</td></tr><tr><td>Note（global）</td><td>16</td><td>640</td><td>6,000</td></tr></tbody></table></div><p>條數、單筆與總量三個上限同時適用。達任一配額的 80% 時提示整理。滿額後不能直接追加。先去重或提出合併，仍不足就拒寫並保留舊資料。</p><p>計數包含全部欄位及換行。文字先做 Unicode NFC 正規化，再用固定鍵序、無多餘空白的 JSON 計算 code points。保存為 UTF-8 JSONL，每行一筆。字元數不等於 token 數。</p><p>專案休眠不刪除其記憶。跨專案保存總量仍需另定，不能為了符合容量目標自動刪除休眠專案。</p>
+<h3>第一版採用五個共用欄位</h3><div class="table-wrap"><table><caption>一般紀錄：Profile、長期記憶與專案記憶</caption><thead><tr><th>欄位</th><th>責任</th><th>規則</th></tr></thead><tbody><tr><td>id</td><td>識別同一條記憶。</td><td>建立後保持穩定，更新內容不換 ID。</td></tr><tr><td>scope</td><td>限定使用範圍。</td><td>只用 global 或 project。</td></tr><tr><td>content</td><td>描述可用的設定、經驗或操作習慣。</td><td>條件與例外寫在內容中，不另外建立空欄位。</td></tr><tr><td>created_at</td><td>記錄建立時間。</td><td>建立後不變。時間格式統一採 UTC ISO 8601。</td></tr><tr><td>updated_at</td><td>記錄最後一次資料修改。</td><td>初始等於 created_at。內容或 Note 觀察資訊變更時更新；單純讀取不更新。</td></tr></tbody></table></div>
+<p><strong>Status 可先省略。</strong>前提是有效記憶集合只保存已採用內容，Note 保存待整理的觀察。未確認、已失效或有爭議的項目，不混進預設載入集合。這是保存與載入規則，不需要每筆重複寫 confirmed。</p>
+<p>記憶種類與所屬專案由存放集合辨認。例如全域 Profile、全域長期記憶、全域 Note 與「某個 project 的 memory」。因此可先不加 type 或 project 欄位。若未來把不同集合合併匯出，匯出封裝必須保留集合名稱與 project 識別，否則單靠 scope: project 不足以知道是哪個專案。</p>
+<p>Sources、last_used_at、confirmed_by、valid_until、title、tags、phase 與 pinned 不列為每筆必填。需要查證時查原 session 或現有變更紀錄。這個最小格式不保證單筆資料可獨立重建完整來源，不能又宣稱它具備完整稽核鏈。</p>
+<div class="table-wrap"><table><caption>Note 只增加兩個欄位</caption><thead><tr><th>欄位</th><th>用途</th><th>避免誤用</th></tr></thead><tbody><tr><td>observation_count</td><td>同類觀察的獨立出現次數。</td><td>不是讀取次數。重跑同一批 session 不重複增加。</td></tr><tr><td>project_ref</td><td>去重後的 project ID 陣列。</td><td>可有一個或多個專案。專案數不必等於觀察次數。</td></tr></tbody></table></div>
+<p>例如 project_ref 有兩個專案，observation_count 可以是三次。三次觀察不代表三個專案，也不直接證明方法可泛化。無法從來源確認新增觀察時，保留原計數，不猜數字。去重與更新需以一次原子操作保存，避免重試或並行寫入讓計數增加。原子寫入本身不會辨認重複觀察；來源識別與去重方式仍待定，不能只靠這七個欄位保證去重。</p>
+<figure class="diagram"><figcaption>保存格式與模型讀取分開</figcaption><ol class="steps"><li><b>保存</b><span>五個欄位，Note 再加兩個。</span></li><li><b>選取</b><span>依集合、專案與任務找相關內容。</span></li><li><b>載入</b><span>通常只帶集合標題與 content。</span></li></ol></figure>
+<p>ID 與時間主要供程式更新及管理。模型需要指認待修改條目時才附 ID，需要判斷時效時才附日期。不要把完整 JSON 當成每次必須注入的 prompt。</p>
+<h3>Content：把「何時採用」寫進記憶</h3>
+<p>用一句或數句短句回答：<strong>什麼情況 → 採取什麼動作 → 必要的例外。</strong>只寫會改變行為的資訊。一條記憶表達一件事，不把整個工作流程塞成一段。</p><div class="table-wrap"><table><caption>讓內容可重用，不只記錄發生過什麼</caption><thead><tr><th>不夠具體的記憶</th><th>較清楚的 content</th></tr></thead><tbody><tr><td>開發前要思考。</td><td>開始新功能前，先確認需求與驗收條件，再說明系統責任與介面。</td></tr><tr><td>要寫測試。</td><td>修改可觀察行為時，以相關測試檢查新舊行為。純文字更正可用直接檢查。</td></tr><tr><td>套件的 lifecycle 很重要。</td><td>新增資源管理前，先查套件是否已負責建立與釋放。已由套件管理時，使用其機制。</td></tr><tr><td>上次逾時有 bug。</td><td>修改本專案的逾時處理時，確認底層請求已取消，且連線已釋放。</td></tr></tbody></table></div>
+<p>穩定偏好可直接寫「文件使用繁體中文」。一次任務例外則限定在該任務或專案。反覆使用是整理成長期記憶的線索，不是把局部要求升成永久命令的理由。</p>
+<figure class="diagram"><figcaption>從專案經驗到長期習慣</figcaption><ol class="steps"><li><b>專案觀察</b><span>記下情境、做法與結果。</span></li><li><b>Note 整理</b><span>合併相似觀察，找反例與差異。</span></li><li><b>確認可重用</b><span>釐清適用條件，驗證實際用途。</span></li><li><b>長期記憶</b><span>採用精簡規則，保留必要例外。</span></li></ol></figure>
+<p>兩個專案都因重複管理連線出問題，可以提煉「新增管理前先查資源所有權」。不能只依次數直接規定「永遠不准新增管理層」。升級時刪去專案專屬細節，但保留使結論成立的條件。</p>
+<p>採用或修訂長期記憶後，合併重複內容，並整理已完成用途的 Note。若之後出現反例，縮小適用範圍或撤回。Profile 仍只採使用者本人的設定，不能由 agent 自評推測使用者偏好。</p>
+<p>這是借鏡學習與習慣的工程設計，不宣稱重現人腦的記憶機制。第一版先保留可描述、可修正的內容，不增加沒有使用者或程式用途的欄位。</p><h3>精簡格式範例</h3><p>以下是虛構資料，未寫入真實記憶。畫面使用縮排 JSON，保存時每筆轉成一行。</p><details class="reference"><summary>Profile 範例</summary><div><pre><code>{
+  &quot;id&quot;: &quot;profile-language&quot;,
+  &quot;scope&quot;: &quot;global&quot;,
+  &quot;content&quot;: &quot;文件使用繁體中文。&quot;,
+  &quot;created_at&quot;: &quot;2026-10-24T00:00:00Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-10-24T00:00:00Z&quot;
+}</code></pre></div></details><details class="reference"><summary>Long-term memory 範例</summary><div><pre><code>{
+  &quot;id&quot;: &quot;long-resource-owner&quot;,
+  &quot;scope&quot;: &quot;global&quot;,
+  &quot;content&quot;: &quot;新增資源管理前，先查套件是否已負責建立與釋放。已由套件管理時，使用其機制。&quot;,
+  &quot;created_at&quot;: &quot;2026-10-24T00:00:00Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-10-24T00:00:00Z&quot;
+}</code></pre></div></details><details class="reference"><summary>專案 memory 範例</summary><div><pre><code>{
+  &quot;id&quot;: &quot;project-timeout&quot;,
+  &quot;scope&quot;: &quot;project&quot;,
+  &quot;content&quot;: &quot;修改本專案的逾時處理時，確認底層請求已取消，且連線已釋放。&quot;,
+  &quot;created_at&quot;: &quot;2026-10-24T00:00:00Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-10-24T00:00:00Z&quot;
+}</code></pre></div></details><details class="reference"><summary>Note 範例</summary><div><pre><code>{
+  &quot;id&quot;: &quot;note-resource-owner&quot;,
+  &quot;scope&quot;: &quot;global&quot;,
+  &quot;content&quot;: &quot;兩個專案曾因重複管理連線造成釋放錯誤。待比較觸發條件與例外，再判斷是否形成跨專案規則。&quot;,
+  &quot;created_at&quot;: &quot;2026-10-24T00:00:00Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-10-24T00:00:00Z&quot;,
+  &quot;observation_count&quot;: 3,
+  &quot;project_ref&quot;: [
+    &quot;checkout-example&quot;,
+    &quot;report-example&quot;
+  ]
+}</code></pre></div></details><div class="table-wrap"><table><caption>範例的保存字元數，含欄位與換行</caption><thead><tr><th>紀錄</th><th>實際字元</th><th>單筆上限</th></tr></thead><tbody><tr><td>Profile</td><td>137</td><td>512</td></tr><tr><td>Long-term memory</td><td>168</td><td>1024</td></tr><tr><td>專案 memory</td><td>157</td><td>768</td></tr><tr><td>Note</td><td>248</td><td>640</td></tr></tbody></table></div><p>檢查重點：必要欄位完整、scope 合法、ID 更新不變、建立時間不被改寫、Note 計數不因重試膨脹。內容仍需以情境案例檢查是否清楚，JSON 合法不代表記憶有用。</p>
+<div id="update-memory-accepted">
+<h3>第一版記憶格式已確認</h3><p>依本輪確認，採用 id、scope、content、created_at、updated_at；Note 另加 observation_count 與 project_ref。已採用內容與待整理觀察分集合保存，可省略 status。Context 只載入任務需要的內容。</p><p>來源識別、Note 去重、並行更新及宿主配額接點列為實作檢查項。欄位不再列為方向未決，不代表儲存功能已完成。</p>
+</div>
+<div class="discussion" data-for="memory"></div></section>
+<section class="topic" id="improvement" data-section="improvement" aria-labelledby="improvement-title"><div class="section-heading"><span>05</span><div><p class="eyebrow">SAMSARA V2 / DESIGN</p><h2 id="improvement-title">持續改善與結構化 Judge</h2></div><span class="state">精簡提案・100 MB 已定</span></div>
+
+<p class="lead">改善需要比較前後結果。Judge 負責依判準判斷。歸因負責辨認哪個修改改變結果。</p>
+<figure class="diagram"><figcaption>改善迴圈</figcaption><ol class="steps"><li><b>取得觀察</b><span>從 session 與失敗證據找問題。</span></li><li><b>提出候選</b><span>說明預期行為與適用範圍。</span></li><li><b>比較前後</b><span>固定條件，量測結果與成本。</span></li><li><b>採用或撤回</b><span>保留證據與失效條件。</span></li></ol></figure>
+<p>Harness² 的回顧區分 helped、hurt、no observed effect 與 confounded。一次修改多個部分而無法歸因時，保留「無法歸因」。單次成功不證明每個修改都有幫助。</p>
+<h3>先了解 Jev 的輸入</h3>
+<div class="table-wrap"><table><caption>Jev 實際輸入：官方文件查閱於 2026-10-23</caption><thead><tr><th>欄位</th><th>內容</th><th>用途</th></tr></thead><tbody><tr><td>model</td><td>模型名稱或別名。</td><td>選擇可用 Jev 模型。</td></tr><tr><td>state</td><td>字串、JSON object 或 array。</td><td>提供受評內容、事實、背景與例子。</td></tr><tr><td>questions</td><td>以自訂名稱為 key 的問題集合。</td><td>每題指定 type、instructions 與適用的 criteria。</td></tr><tr><td>assets（選用）</td><td>圖片資料與 placeholder 對應。</td><td>圖片可出現在 state 或問題內容。需要支援的模型與圖片功能設定。</td></tr></tbody></table></div>
+<p>State 放被判斷的內容。Questions 放要做的判斷。多題共用同一 state，但各題獨立評估。Instructions 與 criteria 的描述可使用結構化內容。</p>
+<div class="table-wrap"><table><caption>不同問題使用不同判準</caption><thead><tr><th>Type</th><th>輸入 criteria</th><th>輸出</th></tr></thead><tbody><tr><td>choice</td><td>選項名稱對應描述的 object。</td><td>choice、各選項 probabilities、confidence。</td></tr><tr><td>score</td><td>由低至高的描述陣列。</td><td>score、各級 probabilities、confidence。分數可落在兩級之間。</td></tr><tr><td>noul</td><td>選用的 true／false 描述。</td><td>noul：答案為真的機率，介於 0 與 1。</td></tr><tr><td>box</td><td>不使用 criteria。instructions 指出圖片中的目標。</td><td>目標框的四個邊界比例。圖片與 Box 仍屬實驗功能。</td></tr></tbody></table></div><p class="sources"><a href="https://docs.typesafe.ai/api/system-one">API 欄位</a> · <a href="https://docs.typesafe.ai/concepts/state">State</a> · <a href="https://docs.typesafe.ai/primitives/advanced">結構化描述</a> · <a href="https://docs.typesafe.ai/primitives/choice">Choice</a> · <a href="https://docs.typesafe.ai/primitives/score">Score</a> · <a href="https://docs.typesafe.ai/primitives/noul">Noul</a> · <a href="https://docs.typesafe.ai/primitives/box">Box</a></p>
+<p>Choice 與 Score 的 confidence 由機率分布計算。它不是通用 LLM 自行填寫的信心分數。Noul 不另帶 confidence。來源：<a href="https://docs.typesafe.ai/confidence">TypeSafe Confidence</a>。</p>
+<details class="reference"><summary>Jev 請求形狀：自訂案例，未實際呼叫</summary><div><pre><code>{
+  "model": "jev-latest",
+  "state": {
+    "requirement": "A timeout must cancel the request.",
+    "observations": ["The error message appeared."]
+  },
+  "questions": {
+    "cancellation_evidence": {
+      "type": "choice",
+      "instructions": "Do the observations prove cancellation?",
+      "criteria": {
+        "supported": "The observations show cancellation.",
+        "contradicted": "The request continued after timeout.",
+        "insufficient": "Cancellation was not observed."
+      }
+    }
+  }
+}</code></pre><p>這個範例只展示請求結構。正式比較需固定實際模型版本，避免別名更新造成條件改變。</p></div></details>
+<h3>Jev 實際回傳什麼？</h3>
+<div class="table-wrap"><table><caption>原生回應與單題答案</caption><thead><tr><th>層次／題型</th><th>欄位</th></tr></thead><tbody><tr><td>回應頂層</td><td>model、answers、usage。usage 包含 input_tokens 與 output_tokens。</td></tr><tr><td>answers 的 key</td><td>對應請求中的問題名稱。每個答案都有 type。</td></tr><tr><td>choice</td><td>choice、probabilities、confidence。</td></tr><tr><td>score</td><td>score、probabilities、confidence。</td></tr><tr><td>noul</td><td>noul。沒有另外的 confidence。</td></tr><tr><td>box</td><td>box：top、bottom、left、right，以及 confidence。仍屬實驗功能。</td></tr></tbody></table></div>
+<p class="sources">欄位依據：<a href="https://docs.typesafe.ai/api/system-one">System One 回應</a>、<a href="https://docs.typesafe.ai/primitives/choice">Choice</a>、<a href="https://docs.typesafe.ai/primitives/score">Score</a>、<a href="https://docs.typesafe.ai/primitives/noul">Noul</a>、<a href="https://docs.typesafe.ai/primitives/box">Box</a>。查閱於 2026-10-23。</p>
+<h3>Samsara Judge：先保留最小介面</h3>
+<p>上一版把追蹤資料與判斷內容混在一起，確實增加了負擔。判準版本、產物版本與 evidence ids 都不是 Jev 的必填頂層欄位。它們不應成為每次模型輸入的固定要求。</p>
+<div class="table-wrap"><table><caption>模型需要知道什麼</caption><thead><tr><th>資料</th><th>放在哪裡</th><th>何時傳給模型</th></tr></thead><tbody><tr><td>受評內容與判準</td><td>state 與 questions。</td><td>判斷必要內容。</td></tr><tr><td>判準版本、產物版本</td><td>呼叫端的執行紀錄。</td><td>版本差異本身影響判斷時，才附上相關內容。</td></tr><tr><td>Evidence ids</td><td>呼叫端保存來源關聯。</td><td>需要模型指出來源，且資料有可辨認標記時才提供。</td></tr><tr><td>Model、effort、用量</td><td>呼叫設定或宿主回報。</td><td>由程式記錄，不要求模型自行產生。</td></tr></tbody></table></div>
+<figure class="diagram"><figcaption>判斷內容與追蹤紀錄分開</figcaption><ol class="steps"><li><b>呼叫端</b><span>保存版本與來源關聯，準備必要內容。</span></li><li><b>LLM Judge</b><span>接收 state＋questions，回傳 answers。</span></li><li><b>呼叫端檢查</b><span>驗證型別與選項，記錄結果及實際用量。</span></li></ol></figure>
+<p>候選預設輸出只保留 answers。每題的型別由輸入決定，不再重複回傳 status、type、value、reason 與 evidence_ids。</p>
+<pre><code>{
+  "answers": {
+    "cancellation_evidence": "insufficient"
+  }
+}</code></pre>
+<p>這是自訂 LLM 介面，不是 Jev 原生回應。Choice 從事先列出的選項選一個，可包含 insufficient。Score 回傳合法分數或 null。Predicate 回傳 true、false 或 null。Null 表示模型無法判定。</p>
+<p>解析失敗、拒答或截斷是呼叫失敗，不能偽裝成模型已回傳 unknown。呼叫端檢查答案是否完整、選項是否合法、分數是否在範圍內。缺少證據不等於通過。</p>
+<p>只有審查、爭議或人工診斷需要說明時，才要求理由或來源。第一版不要求通用 LLM 自報機率與 confidence。這些欄位若要加入，需另行驗證用途與可靠性。</p>
+<details class="reference"><summary>一致性與採用檢查</summary><div><ol><li>固定模型、effort、prompt、schema、判準與 state。</li><li>用不讀快取的重複呼叫測量判決一致性。</li><li>用獨立參照檢查正確性與 unknown 率。</li><li>另外測試選項順序與等義改寫的影響。</li><li>版本改變時重新評估。</li></ol><p>上一版提出每案例 20 次、至少 19 次一致，以及 0–4 分制最大差 1。這些仍是待驗證門檻。高一致性也可能一致地答錯。</p><p>格式錯誤可重試一次。仍無效就回報呼叫失敗。快取可以重用判決，但快取命中不能充當一致性實驗。</p></div></details><p class="sources">參考：<a href="https://github.com/google-research/harness2/blob/1cfe254e8d25b15f37048c3730134686abe60335/harness2/core/prompts.py">Harness² 回顧 prompts</a>。pstack 已有 reflect、correct、automate-me 與 Eval。V2 整合的是改善、驗證與採用的連結。</p>
+<div id="update-rsi-evidence">
+<div id="ask-judge" class="ask-block" data-change-version="2026-11-11.1" role="region" aria-labelledby="ask-judge-label"><div class="ask-head"><span class="ask-tag">待你回答</span><strong id="ask-judge-label">問題 3：Judge 先用在哪個案例，選模型用什麼門檻？</strong><span class="ask-version">新增 · v0.19</span></div>
+<p><strong>背景：</strong>上面已定 Judge 的最小介面：模型只接收 state＋questions，回傳 answers；追蹤資料留在呼叫端。<a href="#failure">第 13 節</a>已決定判斷 subagent 沿用這個介面。第一個實際案例與選模型的驗證門檻，還沒決定。</p>
+<div class="ask-part"><p><strong>(a) 第一個案例：</strong></p><ul class="ask-options"><li><b>A</b><span class="ask-rec">建議</span> 第 13 節的失敗原因判斷：一個被推翻的假設是否符合三個條件。介面已決定沿用，每次 session 結束有候選時都會用到。</li><li><b>B</b> RSI 候選的採用判斷：候選修改是否達成目的。</li><li><b>C</b> 完成前的證據判斷：例如上面「timeout 是否取消請求」的例子。</li></ul></div>
+<div class="ask-part"><p><strong>(b) 選型門檻：</strong>比較候選模型時，用什麼標準決定可用？上面列出上一版的門檻：每個案例 20 次呼叫至少 19 次一致；0–4 分制最大差 1。這些門檻還沒驗證。</p><ul class="ask-options"><li><b>A</b><span class="ask-rec">建議</span> 沿用作為起始門檻，第一個案例跑完後再調整。</li><li><b>B</b> 先不訂門檻。第一個案例只記錄一致性、正確性與 unknown 率，再依結果訂門檻。</li></ul></div>
+
+<p class="ask-how">回答方式：在本節的留言欄寫下選項代號，例如「案例 A、門檻 A」。也可以寫其他做法或理由。</p>
+<div class="ask-footer"><a href="#ask-list">問題清單</a> · <a href="#ask-rsi">下一題：問題 4 →</a></div></div>
+<h3>先限制修改，再精簡紀錄</h3>
+<p>上一版把執行事件、恢復機制與判斷內容放在一起，超過目前需要。改為一筆候選、一份短紀錄。先回答：<strong>為什麼改、改在哪、證據在哪、最後怎麼決定。</strong></p>
+<h4>RRSI 解決什麼問題？</h4>
+<p>反覆用同一批任務改善 harness，可能只學會迎合那些任務。一次混入太多修改，也難判斷哪一項有效。RRSI 限制候選的提出與採用，降低過擬合、雜訊誤判及無效複雜度；它不保證所有修改都能泛化。<a href="https://arxiv.org/html/2609.24972v3#S3">論文第 3 節</a>。</p>
+<div class="table-wrap"><table><caption>RRSI 的問題與做法：核對論文及固定版本原始碼</caption><thead><tr><th>問題</th><th>為什麼要處理</th><th>RRSI 的做法與來源</th></tr></thead><tbody>
+<tr><td>一輪混入太多改動</td><td>難以歸因，容易迎合少量回饋。</td><td>隨輪次減少可組合的獨立修改數。<a href="https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/rrsi/schedule.py">schedule.py</a></td></tr>
+<tr><td>同一失敗假設反覆重試</td><td>反覆花成本，卻沒有新增證據。</td><td>保留修改、假設、diff、結果與成本差異。給 proposer 的歷史另做精簡。<a href="https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/rrsi/history.py">history.py</a></td></tr>
+<tr><td>把測試答案寫進規則</td><td>已知題變好，未見任務未必受益。</td><td>評估前檢查實際 diff，排除題目專屬邏輯及無作用的結構。<a href="https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/rrsi/critic.py">critic.py</a></td></tr>
+<tr><td>把隨機進步或昂貴堆疊當改善</td><td>小幅退步可能累積；更多 token 不一定值得。</td><td>比較歷來最佳分數與雜訊容忍範圍，再檢查成本及領域限制。雜訊內另看節省成本或結構探索價值，並非一律拒絕。<a href="https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/rrsi/selection.py">selection.py</a></td></tr>
+<tr><td>一直修改同類項目，舊結構只增不減</td><td>探索變窄，無效設計留下來。</td><td>停滯時轉向未探索的責任；無近期收益的部分列為刪減候選，仍需驗證。<a href="https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/rrsi/history.py">history.py</a></td></tr>
+</tbody></table></div>
+<p>原始碼為 <code>be50316</code>，查閱於 2026-10-27。History 並非只存三個欄位：完整紀錄與提供模型的精簡視圖分開。多個修改共用一次候選量測時，也不能把候選收益當成每個修改的獨立貢獻。本輪只查閱來源，未執行論文實驗。</p>
+<figure class="diagram"><figcaption>Samsara 採用的最小改善流程：提案</figcaption><ol class="steps"><li><b>查憑據與舊結論</b><span>有新觀察，才提出新的修改理由。</span></li><li><b>縮小候選</b><span>一次處理一個可驗證假設，列出實際 diff。</span></li><li><b>檢查效果與代價</b><span>檢查是否達成目的，以及增加哪些負擔。</span></li><li><b>採用或保留原版</b><span>寫明結果。沒有充分依據可以不改。</span></li></ol></figure>
+<p>每輪先訂有限的嘗試與工具預算，耗盡就停止。沒有新證據，不反覆重做已被否定的假設。新增欄位、步驟或工具時，指出誰會使用、影響哪個決策。未產生用途的設計先刪減，不靠更多規則補救。</p>
+<p>以上是 Samsara 的精簡提案，不是完整重現 RRSI。跨任務的收益、雜訊與成本門檻交由外部評估提供。日常任務仍檢查實際產物；沒有外部結果時，不宣稱泛化能力已提升。Project 特定需求可以保留在 project，不因 critic 的反過擬合原則而禁止領域知識。</p>
+<h4>日誌只保留六個欄位</h4>
+<div class="table-wrap"><table><caption>每個欄位對應一個實際用途</caption><thead><tr><th>欄位</th><th>讀者需要知道什麼</th></tr></thead><tbody>
+<tr><td>id</td><td>是哪一次候選修改；回饋與結果用同一 ID 對應。</td></tr>
+<tr><td>time</td><td>這筆紀錄最後更新的時間，採 UTC。</td></tr>
+<tr><td>reason</td><td>遇到什麼問題，為什麼認為這樣改有用。假設明寫為假設。</td></tr>
+<tr><td>change</td><td>修改位置與內容摘要，附可查證的 diff／來源版本引用。</td></tr>
+<tr><td>evidence</td><td>回饋或觀察的必要原文與來源定位，不複製完整 session。</td></tr>
+<tr><td>result</td><td>待驗證、採用、不採用或撤回，以及理由。已有測量才附結果或報告引用。</td></tr>
+</tbody></table></div>
+<p>第一版保存為 <code>~/.samsara/logs/rsi/&lt;id&gt;.json</code>。先記候選，完成後更新同一筆結果；這是決策紀錄，不是逐步事件追蹤。原子寫入與並行保護屬儲存實作，不要求 Human 填 event、actor、schema_version 或一串狀態事件。</p>
+<details class="reference"><summary>六欄位範例：虛構資料，未執行修改</summary><div><pre><code>{
+  &quot;id&quot;: &quot;example-finish-check&quot;,
+  &quot;time&quot;: &quot;2026-10-27T08:00:00Z&quot;,
+  &quot;reason&quot;: &quot;使用者指出未執行測試卻宣稱完成。假設完成步驟缺少結果檢查。&quot;,
+  &quot;change&quot;: &quot;skills/finish/SKILL.md：完成前核對實際測試結果。Diff：git:&lt;原版&gt;..&lt;候選版&gt;。&quot;,
+  &quot;evidence&quot;: [
+    &quot;Human 原文：「修改程式後沒有執行測試。」來源：example-session 訊息 12；工具紀錄尚待核對。&quot;
+  ],
+  &quot;result&quot;: &quot;待驗證：先核對工具紀錄，再檢查漏測及工具不可用案例。尚未採用。&quot;
+}</code></pre><p>範例中的 diff 與 session 定位是示意，實際紀錄必須指向可取得的來源。<a download="rsi-log-v2.example.json" href="data:application/json;base64,ewogICJpZCI6ICJleGFtcGxlLWZpbmlzaC1jaGVjayIsCiAgInRpbWUiOiAiMjAyNi0xMC0yN1QwODowMDowMFoiLAogICJyZWFzb24iOiAi5L2/55So6ICF5oyH5Ye65pyq5Z+36KGM5ris6Kmm5Y275a6j56ix5a6M5oiQ44CC5YGH6Kit5a6M5oiQ5q2l6amf57y65bCR57WQ5p6c5qqi5p+l44CCIiwKICAiY2hhbmdlIjogInBsdWdpbnMvc2Ftc2FyYS9za2lsbHMvZmluaXNoL1NLSUxMLm1k77ya5a6M5oiQ5YmN5qC45bCN5a+m6Zqb5ris6Kmm57WQ5p6c44CCRGlmZu+8mmdpdDo85Y6f54mIPi4uPOWAmemBuOeJiD7jgIIiLAogICJldmlkZW5jZSI6IFsKICAgICJIdW1hbiDljp/mlofvvJrjgIzkv67mlLnnqIvlvI/lvozmspLmnInln7fooYzmuKzoqabjgILjgI3kvobmupDvvJpleGFtcGxlLXNlc3Npb24g6KiK5oGvIDEy77yb5bel5YW357SA6YyE5bCa5b6F5qC45bCN44CCIgogIF0sCiAgInJlc3VsdCI6ICLlvoXpqZforYnvvJrlhYjmoLjlsI3lt6XlhbfntIDpjITvvIzlho3mqqLmn6XmvI/muKzlj4rlt6XlhbfkuI3lj6/nlKjmoYjkvovjgILlsJrmnKrmjqHnlKjjgIIiCn0K">下載 JSON 範例</a>。</p></div></details>
+<p>憑據可來自 Human 原始留言、session 的工具紀錄、重現測試、具體審查或外部回饋。Agent 自評只是待查線索。保留必要短引文與版本定位；來源失效時明記無法重查，不能偽裝成已驗證。</p>
+<p>保留 result 是為了避免日後把已否定的修改當成新提案。未來若程式確實需要量測欄位，再依用途新增。模型只讀本次相關紀錄，不把整份 logs 注入 context。</p>
+<p class="question"><strong>本輪提案：</strong>以六欄位決策紀錄取代上一版七欄位事件日誌。先讓人與 Agent 看懂，再依實際用途補欄位。</p>
+
+</div>
+<div id="update-logs-cap">
+<h3>Logs 總量最多 100 MB，自動清理</h3>
+<p><strong>已採用要求：</strong><code>~/.samsara/logs</code> 的總量不得超過 100 MB。此處明定為 <strong>100,000,000 bytes</strong>，包含所有子目錄、附件與暫存寫入。不是每個 project 或每種 log 各有 100 MB。</p>
+<figure class="diagram"><figcaption>寫入前預留空間，避免寫完才超限</figcaption><ol class="steps"><li><b>計算總量</b><span>現有檔案＋本次寫入的峰值。</span></li><li><b>清除舊紀錄</b><span>先清已完成且最舊的紀錄及其專用附件。</span></li><li><b>重新檢查</b><span>有空間才寫入；仍不足就拒寫。</span></li></ol></figure>
+<p>清理規則提案：按完成紀錄的 time 由舊到新刪除，採用與不採用一視同仁，避免只剩成功故事。尚在執行的候選先保留；單筆過大或無可清項目時，不開始新的 RSI 採用。一般專案工作不因此停止。</p>
+<p>啟動與寫入前都檢查容量。並行寫入共用一次容量檢查與空間保留，不能各自判斷都有空間。歷史檔已超限時先清理；若被外部寫入或受保護資料占滿，回報未能恢復上限並暫停新 log 寫入，不宣稱仍符合配額。</p>
+<p>不把舊 log 搬到其他目錄無限保存。清理只刪 logs 內的紀錄，不刪原始 session、Git 版本、Profile 或 memory。正在使用的復原版本須由來源版本管理保留，不能只藏在待清理附件中。</p>
+<p>有限容量意味著早期失敗紀錄也可能被刪除。Agent 只能對保留範圍查重，不能聲稱擁有完整歷史。需要長期保留的教訓仍依記憶整理流程判斷，不自動把全部 log 轉存為 memory。</p>
+<p class="question"><strong>已確認：</strong>100 MB 上限與自動刪除。清理順序及寫入保護是本輪具體提案；尚未操作真實 home logs。</p>
+<div id="ask-rsi" class="ask-block" data-change-version="2026-11-11.1" role="region" aria-labelledby="ask-rsi-label"><div class="ask-head"><span class="ask-tag">待你回答</span><strong id="ask-rsi-label">問題 4：RSI 日誌的格式、清理順序與採用依據？</strong><span class="ask-version">新增 · v0.19</span></div>
+<p><strong>背景：</strong>已確認：logs 總量 100 MB，自動清理。下列三點是提案，還沒確認。</p>
+<div class="ask-part"><p><strong>(a) 格式：</strong>第一版是否採用上面的六個欄位：id、time、reason、change、evidence、result？</p><ul class="ask-options"><li><b>A</b><span class="ask-rec">建議</span> 採用。</li><li><b>B</b> 需要增減欄位。請寫出欄位與用途。</li></ul></div>
+<div class="ask-part"><p><strong>(b) 清理順序：</strong>上面的提案是：完成的紀錄按 time 由舊到新刪除，採用與不採用一視同仁；執行中的候選保留。</p><ul class="ask-options"><li><b>A</b><span class="ask-rec">建議</span> 採用提案。避免只剩成功紀錄。</li><li><b>B</b> 優先保留不採用的紀錄。它能防止重試已被否定的修改，但成功紀錄會先被刪。</li></ul></div>
+<div class="ask-part"><p><strong>(c) 採用依據：</strong>候選從「待驗證」改成「採用」需要什麼？</p><ul class="ask-options"><li><b>A</b><span class="ask-rec">建議</span> 本次任務的實際產物檢查通過，就在本專案採用。宣稱跨專案有效時，需要外部評估結果。這和上面「沒有外部結果時，不宣稱泛化能力已提升」一致。</li><li><b>B</b> 一律要有外部評估結果才採用。</li><li><b>C</b> 每次採用都要你確認。</li></ul></div>
+
+<p class="ask-how">回答方式：在本節的留言欄寫下選項代號，例如「格式 A、清理 A、採用 A」。也可以寫其他做法或理由。</p>
+<div class="ask-footer"><a href="#ask-list">問題清單</a> · <a href="#ask-tags">下一題：問題 5 →</a></div></div>
+
+</div>
+<div class="discussion" data-for="improvement"></div></section>
+<section class="topic" id="evaluation" data-section="evaluation" aria-labelledby="evaluation-title"><div class="section-heading"><span>06</span><div><p class="eyebrow">SAMSARA V2 / DESIGN</p><h2 id="evaluation-title">獨立評估的責任邊界</h2></div><span class="state">外部邊界・已收斂</span></div>
+
+<p class="lead">完整 evaluation system 位於 Samsara 外部。它管理 benchmark、隱藏答案與正式評分。Samsara 是受測對象。</p>
+<figure class="diagram"><figcaption>盲測的資訊邊界</figcaption><div class="boundary-grid"><div><b>外部評估系統</b><p>保存題目版本、參照答案與評分規則。</p><p>控制初始環境、記憶與比較條件。</p></div><div class="boundary-exchange"><span>公開任務與允許的背景 →</span><span>← 產物、執行紀錄與成本</span><strong>隱藏答案不交給受測者</strong></div><div><b>Samsara</b><p>執行任務並提供證據。</p><p>不知道隱藏答案與未公開評分內容。</p></div></div></figure>
+<div class="table-wrap"><table><caption>兩種驗證各有目的</caption><thead><tr><th>用途</th><th>負責者</th><th>可以宣稱什麼</th></tr></thead><tbody><tr><td>日常驗證與回歸</td><td>Samsara 使用測試與操作型 Judge。</td><td>指定案例、版本與條件下的結果。</td></tr><tr><td>正式能力比較</td><td>外部評估系統使用保留案例。</td><td>在其評估設計與限制內的能力差異。</td></tr></tbody></table></div>
+<p>Session 可用來回顧與提出改善候選。將 session 轉成 benchmark 的工作由外部系統負責。原題通過不等於泛化能力提升。</p>
+<p>每個保留案例都要控制初始記憶與工具存取。受測者不得讀取其他保留題、隱藏答案或先前評分回饋。看過答案並據此調整的案例，不再是未見案例。</p>
+<p>公開 benchmark 也可能已被見過。資料的建立者不是盲測的唯一判準。關鍵是受測版本能取得哪些資訊。</p>
+<p>參照不一定是唯一文字答案。外部系統也可提供可執行驗收器或有依據的評分規則。</p>
+<h3 id="skill-verification">Trust through Verifiable Evidence</h3>
+<p><a href="#composition">第 03 節的組合方式</a>也適用於驗證。Lauren Tan 的做法讓共用 API 攔下已知錯誤。Anthropic 的審查經驗提醒我們，檢查者也會漏判和誤報。兩者合用時，還要從 API 以外觀察實際占用量。</p>
+<figure class="diagram"><figcaption>同一個量測 Skill，三種可核對的結論</figcaption>
+<div class="diagram-band"><b>共同 Principle</b><span>宣告範圍不得超出證據。缺少必要觀察就保留未知。</span></div>
+<div class="branch-grid thirds">
+<div><b>修復 Playbook</b><p>修正前後各量一次。原本的超限情境是否已修復？</p></div>
+<div><b>審查 Playbook</b><p>對照基準版和候選版。這次改動是否引入超限？</p></div>
+<div><b>直接調用 Skill</b><p>量一次。這個版本在指定情境的峰值是多少？</p></div>
+</div>
+<div class="diagram-band"><b>共用量測 Skill</b><span>保留受測版本、操作條件、占用量變化與證據位置。</span></div></figure>
+<h3>兩次最後都是 99 MB，哪一次曾超限？</h3>
+<p>沿用<a href="#shared-understanding">第 01 節的日誌案例</a>。以下是推演，假設總量上限為 100 MB。</p>
+<div class="table-wrap"><table><caption>判斷「期間未超限」需要峰值證據</caption>
+<thead><tr><th>觀察</th><th>占用量變化（MB）</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td>一筆拒寫，已量到全程峰值</td><td>96 → 99 → 99</td><td>通過</td></tr>
+<tr><td>兩筆放行，事後清理</td><td>96 → 102 → 99</td><td>不符合</td></tr>
+<tr><td>只留收尾快照</td><td>？ → 99</td><td>未知</td></tr>
+</tbody></table></div>
+<p>Skill 寫明要驗證的承諾、什麼會推翻它、如何觀察，以及證據不足時怎麼判。若檢查放過第二列，先修檢查。若只拿到第三列，補量峰值。</p>
+<p class="sources"><a href="../components/02-skill-verification.md">查看 SKILL.md 寫法、證據與獨立複核條件</a> · <a href="https://xiaohu.ai/en/article/lauren-tan-all-code-is-slop/">Lauren Tan 演講整理</a> · <a href="https://claude.dev/blog/solving-code-review-at-anthropic/">Anthropic 審查實務</a></p>
+<div id="update-acceptance-options">
+<h3>這裡只討論責任與交接</h3>
+<p>你的提醒正確。外部 evaluation system 的三種策略、案例數、重跑次數與統計門檻，不需要在 Samsara 選定。上一版三案撤回為外部系統議題，這裡不再要求選擇。</p>
+<div class="table-wrap"><table><caption>Samsara 要保留的最小邊界</caption><thead><tr><th>工作</th><th>負責者</th><th>Samsara 的動作</th></tr></thead><tbody>
+<tr><td>目前任務是否完成</td><td>Samsara</td><td>依需求檢查產物、實際測試及 diff。無法驗證就說明缺口。</td></tr>
+<tr><td>Harness 能力是否改善</td><td>外部評估系統</td><td>提供受測版本與允許的執行資料，接收結果及適用範圍。</td></tr>
+<tr><td>RSI 候選是否採用</td><td>Samsara 依既有授權與憑據決定</td><td>核對結果對應的候選版本，記錄理由。證據不足時保留原版。</td></tr>
+</tbody></table></div>
+<figure class="diagram"><figcaption>不接管評估器，也不省略當次驗證</figcaption><div class="boundary-grid"><div><b>Samsara 提供</b><p>候選版本、目的、產物與必要執行紀錄。</p></div><div class="boundary-exchange"><span>評估請求 →</span><span>← 結果、依據與適用限制</span></div><div><b>外部評估系統</b><p>管理案例、隱藏答案、比較方式及正式判準。</p></div></div></figure>
+<p>這裡只需要約定：評的是哪個版本、回饋支持什麼結論、資料缺少時怎麼處理。具體 API 在整合時確認，不先建立新協定。未接入外部評估仍可完成任務檢查，但不能把單次通過說成能力提升。</p>
+<p class="question"><strong>本輪收斂：</strong>不再討論外部評估器的建造方案。保留當次驗證、外部結果交接及 RSI 採用責任。</p>
+
+</div>
+<div class="discussion" data-for="evaluation"></div></section>
+<section class="topic" id="deliberation" data-section="deliberation" aria-labelledby="deliberation-title"><div class="section-heading"><span>07</span><div><p class="eyebrow">SAMSARA V2 / DESIGN</p><h2 id="deliberation-title">先理解，再選做法</h2></div><span class="state">設計基線</span></div>
+
+<p class="lead">Agent 不應從第一個想法直接跳到實作。它先確認目的、必要條件與問題範圍。</p>
+<figure class="diagram"><figcaption>從全局理解到執行</figcaption><ol class="steps"><li><b>檢視需求</b><span>這個要求為何存在？</span></li><li><b>刪除多餘工作</b><span>拿掉後還能達標嗎？</span></li><li><b>簡化必要工作</b><span>責任與限制是否清楚？</span></li><li><b>加速</b><span>縮短已確認流程的回饋時間。</span></li><li><b>自動化</b><span>自動執行值得重複的工作。</span></li></ol></figure>
+<p>這個順序來自使用者提出的工作方法。它不要求每個任務產生五份文件。<a href="#reasoning">回推樹</a>將前面三步變成可檢查的推導。</p>
+<div class="table-wrap"><table><caption>異議要指向可檢查的問題</caption><thead><tr><th>時機</th><th>Agent 應做什麼</th></tr></thead><tbody><tr><td>提出方案前</td><td>檢查需求與前提。先查能取得的事實。</td></tr><tr><td>選擇方案時</td><td>保留替代做法與拒絕理由。說明什麼證據會改變選擇。</td></tr><tr><td>完成後</td><td>比較預期與結果。保留反例、反對意見與歸因限制。</td></tr></tbody></table></div>
+<p>異議不是為了增加辯論。它應揭露可能改變決策的證據。沒有實質分歧時，agent 可以直接前進。</p>
+<div class="discussion" data-for="deliberation"></div></section>
+<section class="topic" id="agents" data-section="agents" aria-labelledby="agents-title"><div class="section-heading"><span>08</span><div><p class="eyebrow">SAMSARA V2 / DESIGN</p><h2 id="agents-title">模型選擇與多 Agent 協作</h2></div><span class="state">設計基線</span></div>
+
+<p class="lead">先取得可用能力，再選模型。列出模型與 effort 通常是工具工作，不需要先啟動 subagent。</p>
+<figure class="diagram"><figcaption>能力查詢與派工</figcaption><ol class="steps"><li><b>宿主查詢</b><span>列出 model、effort、工具與限制。</span></li><li><b>Main agent 選擇</b><span>依角色、難度、風險與預算判斷。</span></li><li><b>程式檢查</b><span>確認候選仍可用且符合限制。</span></li><li><b>宿主派工</b><span>記錄請求值與實際生效值。</span></li></ol></figure>
+<p>整合程式先讀取宿主提供的設定、CLI 或 API。Main agent 可直接使用結果。若整理跨宿主資料需要額外調查，可委派唯讀 subagent，但它不能猜測模型名稱。</p>
+<p>清單需帶來源、查詢時間與宿主版本。派工前重新檢查可用性。無法查到的能力標為 unknown。</p>
+<div class="table-wrap"><table><caption>三個角色不要混為一談</caption><thead><tr><th>責任</th><th>預設做法</th><th>選配做法</th></tr></thead><tbody><tr><td>查詢可用能力</td><td>宿主工具或整合程式取得清單。</td><td>Subagent 協助調查文件與整理結果。</td></tr><tr><td>選 model 與 effort</td><td>Main agent 在清單內選擇。</td><td>Decision subagent 依結構化輸入提出建議。</td></tr><tr><td>啟動與管理 agent</td><td>宿主負責派工、執行與停止。</td><td>Samsara 保留決策與結果，不重建宿主 lifecycle。</td></tr></tbody></table></div>
+<p>Decision subagent 自己使用的模型需先由設定指定。不要為選分配者而遞迴啟動分配者。它的建議仍要通過確定性檢查。</p>
+<p>不同模型的 high 不代表相同能力或成本。宿主未回報實際設定時，記為 unknown。若候選不可用，只能選符合既定限制的替代方案。</p>
+<h3>Claude Projects 提供什麼參考？</h3>
+<figure class="diagram"><figcaption>官方文章描述的協作層次</figcaption><div class="diagram-band"><b>Project coordinator｜協調者</b><span>劃分工作、追蹤進度、審查與整合結果。</span></div><div class="branch-grid"><div><b>Thread｜工作執行緒</b><p>獨立的雲端 session、branch 與 repo 副本。</p></div><div><b>Thread｜工作執行緒</b><p>可再用 subagents、loops 與 workflows。</p></div></div><div class="diagram-band secondary"><b>共享專案記憶與檔案庫</b><span>各 thread 累積並使用專案脈絡。</span></div></figure>
+<p>2026-09-17 的官方文章描述了這個 beta 設計。它也說明 coordinator 與 worker threads 可選 model 與 effort。這是協作與持續記憶的參考，不代表每個 Samsara 宿主已具備相同介面。</p>
+<p class="sources"><a href="https://claude.com/resources/articles/projects-redesigned">Claude Projects 官方文章</a>，查閱於 2026-10-23。</p><details class="reference"><summary>宿主設定與 pstack 的既有做法</summary><div><div class="table-wrap"><table><caption>設定入口摘要，來源查閱於 2026-10-22</caption><thead><tr><th>宿主／來源</th><th>設定入口</th><th>限制</th></tr></thead><tbody><tr><td>Claude Code</td><td>Subagent 的 model／effort 與受支援的派工參數。</td><td>需核對版本、環境設定與 fork 模式。</td></tr><tr><td>Codex</td><td>model／model_reasoning_effort、agents 預設與 spawn 設定。</td><td>固定 agent 設定可能優先。實際覆寫能力依宿主工具決定。</td></tr><tr><td>pi</td><td>CLI 的 provider、model、thinking。</td><td>Subagent 的介面需核對實際 extension 或 SDK。</td></tr><tr><td>pstack 0.15.26</td><td>setup-pstack 寫入角色映射，skill 按角色派工。</td><td>未配置時用 skill 預設。auto／inherit-parent 代表沿用父模型。</td></tr></tbody></table></div><p>pstack 可依難度調整 effort。其 small／medium／large／unlimited 起始映射為 medium／high／xhigh／max。這不是金額硬上限。預設模型清單保留在 <a href="../../research/pstack/index.html">pstack 研究</a>與先前留言。</p><p class="sources"><a href="https://code.claude.com/docs/en/sub-agents">Claude Code</a> · <a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">Codex</a> · <a href="https://github.com/earendil-works/pi/tree/main/packages/coding-agent">pi</a> · <a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/setup-pstack/SKILL.md">pstack setup</a></p></div></details>
+<p>派工需明確指定責任、輸入、可寫範圍與完成證據。共享寫入要處理衝突。Agent 失敗或回傳過期產物時，main agent 檢查受影響工作並決定重試或縮小範圍。</p>
+<div class="discussion" data-for="agents"></div></section>
+<section class="topic" id="reasoning" data-section="reasoning" aria-labelledby="reasoning-title"><div class="section-heading"><span>09</span><div><p class="eyebrow">SAMSARA V2 / DESIGN</p><h2 id="reasoning-title">回推樹：生長、剪枝與設定</h2></div><span class="state">基線＋新提案</span></div>
+
+<p class="lead">從完成目標 End 回推必要條件，再連到有證據的現況 Origin。所有問題都使用這個思考方式。問題深淺決定樹的生長。</p>
+<figure class="diagram"><figcaption>例子：安全遷移。先保留全部必要條件，再比較替代方案。</figcaption><div class="diagram-band"><b>End｜完成安全遷移</b><span>資料一致、可切換、可回滾。</span></div><p class="connector">↓ AND：三個條件都必須成立</p><div class="branch-grid thirds"><div><b>資料一致</b><p>查一致性約束與驗證結果。</p></div><div><b>服務切換</b><p>OR：停機切換／分階段切換。</p><p class="rejected">剪除停機方案：違反不中斷服務要求。</p></div><div><b>可回滾</b><p>查可恢復版本與回滾測試。</p></div></div><p class="connector">↓ 每個必要條件都要連回證據</p><div class="diagram-band secondary"><b>Origin｜已查證的現況</b><span>目前 schema、呼叫端、流量與可重現測試。</span></div></figure>
+<p>AND 表示條件必須同時成立。OR 表示可以選擇替代方案。因此，一條完整解法可能是一組子樹，不只是單一線段。</p>
+<h3>生長參數放入 Configuration</h3><p>三個 profile 命名為 <code>easy</code>、<code>general</code>、<code>complex</code>，預設使用 general。名稱描述任務需要的探索規模，不綁定某個模型。這次只改文件中的名稱，尚無需遷移的執行設定。</p>
+<p>設定提供 default values。使用者可以覆寫。以下保留上一版數值作可調起始預設。數值尚無實測最佳性證據。</p>
+<div class="table-wrap"><table><caption>預設提案，可由使用者調整</caption><thead><tr><th>情境</th><th>最大深度</th><th>替代寬度</th><th>總節點上限</th></tr></thead><tbody><tr><td><code>easy</code>｜局部、目標清楚</td><td>3</td><td>2</td><td>12</td></tr><tr><td><code>general</code>｜多條件與實質取捨</td><td>5</td><td>3</td><td>40</td></tr><tr><td><code>complex</code>｜跨邊界或高影響</td><td>8</td><td>4</td><td>80</td></tr></tbody></table></div><details class="reference"><summary>Configuration 示意，尚未實作</summary><div><pre><code>reasoning_tree:
+  default_profile: general
+  profiles:
+    easy:     {max_depth: 3, max_alternatives: 2, max_nodes: 12}
+    general:  {max_depth: 5, max_alternatives: 3, max_nodes: 40}
+    complex:  {max_depth: 8, max_alternatives: 4, max_nodes: 80}</code></pre><p>建議採內建預設 → 全域設定 → 專案設定 → 明確任務覆寫的順序。每次保留實際生效值。Schema 檢查正整數、可用 profile 與宿主資源上限。實作時需驗證優先序與實際生效值。</p></div></details>
+
+<p>End 的深度為 0。總節點包含 End。寬度只限制替代方案，不可用來刪除必要條件。時間與工具預算另行限制。</p>
+<figure class="diagram"><figcaption>生長與剪枝</figcaption><ol class="steps"><li><b>展開必要前提</b><span>只加深阻礙判斷的未知。</span></li><li><b>排除不成立方案</b><span>保留剪枝理由。</span></li><li><b>比較可行解</b><span>先過限制，再比較成本與適合度。</span></li><li><b>選擇並記錄</b><span>保留失效條件與未選理由。</span></li></ol></figure>
+<p>達到上限仍未連回證據時，標為 unknown 或未展開。Agent 縮小範圍，或依設定權限增加預算。不能把未完成分支算成可行解。</p>
+<p>最適合不等於最短。先滿足正確性、契約與必要風險限制，再比較維護、可逆性、速度與 North Star。結論只適用於已探索候選。</p>
+<h3>節點 Tags 解決什麼問題？</h3>
+<p>這五個標籤原本用來區分依據與未定內容，不是「了解 → 假設 → 提案 → 決定」的思考階段。回推方向本身不需要它們。</p>
+<p>你的質疑成立：標籤若不改變下一個動作，就只是額外分類。原清單還混合了兩種維度：fact／assumption／unknown 描述依據狀態，proposal／decision 描述方案是否採用。同一節點可能同時涉及兩者。</p>
+<div class="callout"><strong>精簡提案：不要求每個節點填五選一 Tag。</strong><p>保留會影響判斷的內容：必要條件、支持依據、待查問題，以及分支被選擇或排除的理由。已有清楚敘述時，不再補一份同義標籤。空欄位也不必建立。</p></div>
+<div class="table-wrap"><table><caption>資料要能改變動作，才值得留下</caption><thead><tr><th>節點內容</th><th>若不區分會怎樣？</th><th>最小紀錄與下一步</th></tr></thead><tbody>
+<tr><td>「目前資料庫支援線上建索引」</td><td>把猜測當成現況，錯選遷移方案。</td><td>附版本文件或試驗結果。未查證時寫「待確認」，先查再採用。</td></tr>
+<tr><td>「服務不能中斷」</td><td>不知道這是需求，還是 agent 自加的限制。</td><td>指出使用者要求或契約來源。來源不明就保留問題。</td></tr>
+<tr><td>「採分階段切換」</td><td>下一輪不知道選它的原因，也無法重評。</td><td>保留選擇理由與失效條件。它不是已存在的系統事實。</td></tr>
+</tbody></table></div>
+<p>例如站在已知目標回看路線，仍需分清「橋已驗證可通行」與「假設有橋」。有用的是這個差別及查證動作，不是一定要貼英文 tag。</p>
+<div id="ask-tags" class="ask-block" data-change-version="2026-11-11.1" role="region" aria-labelledby="ask-tags-label"><div class="ask-head"><span class="ask-tag">待你回答</span><strong id="ask-tags-label">問題 5：回推樹的節點要不要保留機器標記？</strong><span class="ask-version">新增 · v0.19</span></div>
+<p><strong>背景：</strong>上面已提案：不要求每個節點填五選一 tag，只保留必要條件、支持依據、待查問題與選擇理由。是否完全不用標記，還沒決定。不論選哪個，未驗證的內容都不能當成已驗證的條件。</p>
+<div class="ask-part"><ul class="ask-options"><li><b>A</b><span class="ask-rec">建議</span> 完全移除固定 tags。依據狀態寫在敘述中，例如「待確認」。欄位最少；程式無法自動找出未驗證的節點。等有自動檢查需要時再加。</li><li><b>B</b> 只保留一個依據狀態標記，例如 verified／unverified。程式能列出未驗證的節點，並阻止它被當成已驗證條件。多一個欄位要維護。</li></ul></div>
+
+<p class="ask-how">回答方式：在本節的留言欄寫下選項代號，例如「A」。也可以寫其他做法或理由。</p>
+<div class="ask-footer"><a href="#ask-list">問題清單</a> · <a href="#ask-retire">下一題：問題 6 →</a></div></div>
+
+<h3>案頭試跑：用回推樹規劃 V1 → V2 翻新</h3><p><strong>已做的試驗：</strong>讀取試跑當時的 V1 入口、hooks、平台配置、converter 與測試來源，建立一棵有界回推樹。這是結構與依據的案頭試跑，沒有執行 V2 或比較模型成效。</p><p>「翻新 V1」是改造任務。Origin 應寫成「目前可查證的 V1 工作區」，End 則是「V2 方法能完成任務，並可替換 V1 的生效方式」。這裡依你的新指示，允許 V1 成為現況與遷移依據，不要求保留其機制。</p>
+<figure class="diagram"><figcaption>從 V2 可交付結果，回推五個同時必要的條件</figcaption><div class="diagram-band"><b>End｜可驗證、可切換的 Samsara V2</b><span>不是只有一份新文件，也不是只把 V1 的名稱改掉。</span></div><p class="connector">↓ AND：五項都需要</p><ol class="steps"><li><b>理解與選方法</b><span>有工作基準與入口契約。</span></li><li><b>有界記憶</b><span>來源、保存與壓縮保全。</span></li><li><b>有效派工</b><span>可用模型與生效設定。</span></li><li><b>獨立驗證</b><span>任務證據與外部評估。</span></li><li><b>可替換執行</b><span>隔離載入、停用與復原。</span></li></ol><p class="connector">↓ 分別連到現況證據，或留下明確缺口</p><div class="diagram-band secondary"><b>Origin｜目前 V1 工作區</b><span>入口、注入、轉換、安裝與測試來源已存在。V2 缺口不能假裝已完成。</span></div></figure>
+<div class="table-wrap"><table><caption>試跑當時的專案快照</caption><thead><tr><th>必要條件</th><th>已找到的現況</th><th>仍缺什麼</th></tr></thead><tbody><tr><td>理解與選方法</td><td>samsara-bootstrap 已有任務路由，V2 已有設計基線。</td><td>V2 選原則／手冊／技能的最小入口契約。</td></tr><tr><td>有界記憶</td><td>SessionStart hook 讀入 bootstrap，並回應 compact。</td><td>Note 去重、400k 觸發接點與壓縮保全。</td></tr><tr><td>有效派工</td><td>Codex 模板有 model／model_reasoning_effort。配置目錄有 Claude Code、Codex。</td><td>動態可用性、生效回報與 pi 接點。</td></tr><tr><td>獨立驗證</td><td>已有 converter／installer 測試來源。</td><td>V2 任務目的審查、代表案例與外部評估材料。</td></tr><tr><td>可替換執行</td><td>Converter 有分階段輸出，installer 有 ownership manifest。</td><td>隔離輸出、不載入證明與實際復原驗證。</td></tr></tbody></table></div><p>以上來源存在只證明目前有這些結構，不代表其測試本輪已執行，也不代表 V2 能直接沿用。</p><div class="table-wrap"><table><caption>切換路徑的第一輪剪枝</caption><thead><tr><th>候選</th><th>本輪判斷</th><th>理由</th></tr></thead><tbody><tr><td>隔離產生試驗輸出，再驗證切換</td><td>暫選，仍有缺口。</td><td>可將新入口與既有環境分開比較。</td></tr><tr><td>一次覆蓋全部 V1</td><td>本輪排除。</td><td>V2 尚無行為證據，回歸難定位。</td></tr><tr><td>V1／V2 永久雙重注入</td><td>本輪排除。</td><td>重複負擔與污染會妨礙歸因。</td></tr></tbody></table></div><p><strong>試跑結果：</strong>使用 general 預算（深度 5、替代寬度 3、節點 40）。實際 26 個節點、最大深度 4、最大替代寬度 3，有 9 個未解葉節點。結構在預算內，但根目標尚未達成。不能把「選出候選路徑」稱為 V2 已驗證。</p><p><strong>下一個最小試驗：</strong>在獨立輸出中測試一個 V2 任務入口及一項候選停用。先證明載入可控制、來源不受影響、結果可追溯，再擴大實作。這是從 End 的「可替換、可驗證」條件回推，不是先決定要重寫哪些檔案。</p><details class="reference"><summary>試跑來源與可重查紀錄</summary><div><p>結構檔：docs/v2/experiments/v1-to-v2-backward-tree.json。紀錄 HEAD、來源內容雜湊、節點依賴、未解問題與剪枝理由。HEAD 不是全部工作區內容，已註明工作區含未提交變更。</p><p>主要來源：skills/samsara-bootstrap/SKILL.md:96、hooks/session-start:11、hooks/hooks.json、samsara_cli/config/templates/codex/agent.toml.j2:10、samsara_cli/converter/engine.py:256、samsara_cli/installer/install.py:513。</p><p>v0.9 試跑當時只驗證來源存在、樹無循環、節點可達、預算及選擇引用有效。它不證明每個必要條件已足夠，也不證明路徑全域最優。</p></div></details>
+
+<div class="discussion" data-for="reasoning"></div></section>
+<section class="topic" id="review" data-section="review" aria-labelledby="review-title"><div class="section-heading"><span>10</span><div><p class="eyebrow">SAMSARA V2 / DESIGN</p><h2 id="review-title">以任務目的審查 Commit</h2></div><span class="state">設計基線</span></div>
+
+<p class="lead">先理解 task、ticket 或 purpose，再檢查 commit 的實際變更。Commit message 是線索，不是符合需求的證明。</p>
+<figure class="diagram"><figcaption>審查的證據鏈</figcaption><ol class="steps"><li><b>目的與驗收</b><span>找到需求或已確認決策。</span></li><li><b>固定版本與 diff</b><span>指定 commit SHA 與比較基準。</span></li><li><b>逐項對照</b><span>找達成、漏項、無關修改與風險。</span></li><li><b>留下結論</b><span>符合／不符合／無法判定。</span></li></ol></figure><div class="table-wrap"><table><caption>兩個審查尺度</caption><thead><tr><th>尺度</th><th>檢查重點</th></tr></thead><tbody><tr><td>Commit</td><td>這次變更是否達成目的？是否引入回歸或安全問題？</td></tr><tr><td>PR／整合</td><td>多個變更組合後，資料流、權限、狀態與相容性是否仍正確？是否形成攻擊鏈？</td></tr></tbody></table></div>
+<p>讀取周邊程式是為了理解影響。說明「這次改了什麼」必須以 git diff 為準。指定版本後的修改，需重新判斷舊結論是否適用。</p>
+<div class="callout"><strong>例子：逾時處理</strong><p>需求要求取消請求並釋放資源。Diff 只新增逾時提示，仍未達成目的。畫面正常不等於底層請求已停止。</p></div><p class="sources"><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/interrogate/SKILL.md">pstack interrogate</a> 可接收 diff。V2 將 commit 目的與整合影響列為兩個審查尺度。</p>
+<div class="discussion" data-for="review"></div></section>
+<section class="topic" id="architecture" data-section="architecture" aria-labelledby="architecture-title"><div class="section-heading"><span>11</span><div><p class="eyebrow">SAMSARA V2 / DESIGN</p><h2 id="architecture-title">責任邊界與生命週期</h2></div><span class="state">Claude Code、Codex</span></div>
+
+<p class="lead">先畫目標架構，再決定檔案修改。改動檔案少，不代表責任邊界合理。</p>
+<div class="table-wrap"><table><caption>設計時的判斷順序</caption><thead><tr><th>準則</th><th>具體動作</th></tr></thead><tbody><tr><td>先找穩定責任</td><td>說明哪些責任會長期存在。檢查資料流、狀態與依賴。</td></tr><tr><td>不以現有檔名限制方案</td><td>從系統、模組與操作流程檢查目標架構。保留真實遷移與相容性限制。</td></tr><tr><td>尊重 lifecycle｜生命週期</td><td>查明誰建立、持有、停止與恢復資源。不要重複接管套件或 service 已管理的責任。</td></tr><tr><td>共用責任先於抽象層</td><td>先確認不同環境共享什麼責任，再把環境差異變成資料。不同的行為契約可能需要不同實作。</td></tr></tbody></table></div>
+<p>新增 wrapper 或抽象層時，說明它集中哪個責任、保護哪個契約。不能只為保護現有檔案結構而增加一層。</p>
+<p>這些準則不是禁止所有 wrapper。比較方案時，也要計算理解成本、維護成本、測試與遷移影響。</p>
+<p class="sources"><a href="../right_sized_implementation.md">責任邊界設計筆記</a> · <a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/architect/references/design-red-flags.md">pstack 架構準則</a></p>
+<div id="update-native-plugins">
+<h3>原生 Plugin 發布，淘汰 samsara-cli</h3>
+<p><strong>已確認方向：</strong>Samsara V2 支援 Claude Code 與 Codex。技能內容維護一份，由宿主原生安裝機制載入。淘汰 samsara-cli 的格式轉換與安裝流程。</p>
+<p>參考 pstack-claude 的共用技能與宿主封裝。這不等於兩個宿主的 manifest、hook、工具名稱及 subagent 行為完全相同。共用內容可以減少轉換工作，宿主接點仍需驗證。</p>
+<figure class="diagram"><figcaption>一份方法內容，兩個原生入口</figcaption><div class="diagram-band"><b>skills/</b><span>原則、操作手冊與技能內容，共用版本。</span></div><div class="branch-grid"><div><b>Claude Code</b><p>原生 plugin manifest、marketplace 與必要 hooks。</p></div><div><b>Codex</b><p>原生 plugin manifest、marketplace 與必要 hooks。</p></div></div><p class="diagram-note">上述為 Samsara 目標配置，尚未建立發布套件。</p></figure>
+<h4>原始碼實際做了什麼？</h4>
+<div class="table-wrap"><table><caption>pstack-claude · 固定版本 356c6e0 · 查閱於 2026-10-24</caption><thead><tr><th>宿主</th><th>原始碼證據</th><th>可參考的責任</th></tr></thead><tbody>
+<tr><td>Claude Code</td><td><a href="https://github.com/michael-denyer/pstack-claude/blob/356c6e0f978df729eb16f227d795f34d221c5aad/plugins/pstack/.claude-plugin/plugin.json">.claude-plugin/plugin.json</a>、<a href="https://github.com/michael-denyer/pstack-claude/blob/356c6e0f978df729eb16f227d795f34d221c5aad/plugins/pstack/hooks/hooks.json">hooks/hooks.json</a></td><td>封裝 plugin，透過 SessionStart 指向共用入口。</td></tr>
+<tr><td>Codex</td><td><a href="https://github.com/michael-denyer/pstack-claude/blob/356c6e0f978df729eb16f227d795f34d221c5aad/plugins/pstack/.codex-plugin/plugin.json">.codex-plugin/plugin.json</a> 指向 ./skills/ 與 codex-hooks.json；另有 <a href="https://github.com/michael-denyer/pstack-claude/blob/356c6e0f978df729eb16f227d795f34d221c5aad/plugins/pstack/skills/poteto-mode/references/codex-tools.md">工具對照</a>。</td><td>共用技能檔案，明確處理工具與 hooks 差異。</td></tr>
+<tr><td>pi</td><td>根目錄 <a href="https://github.com/michael-denyer/pstack-claude/blob/356c6e0f978df729eb16f227d795f34d221c5aad/package.json">package.json</a> 的 pi.skills 指向 plugins/pstack/skills，pi.extensions 指向 <a href="https://github.com/michael-denyer/pstack-claude/blob/356c6e0f978df729eb16f227d795f34d221c5aad/plugins/pstack/pi/index.ts">pi/index.ts</a>。</td><td>原生 package 載入技能。Extension 註冊派工、提問、排程及生命週期處理。</td></tr>
+</tbody></table></div>
+<p>參考專案另有 <a href="https://github.com/michael-denyer/pstack-claude/blob/356c6e0f978df729eb16f227d795f34d221c5aad/tools/generate.mjs">generate.mjs</a> 同步版本與部分內容。它仍維護宿主差異，不是零接點的通用執行器。Samsara 只採用需要的部分，不直接複製 pi 的派工及排程實作。先查宿主已提供的能力，再補缺口。</p>
+<p>Codex 官方目前提供根目錄 plugin.json 的可攜格式，並保留 .codex-plugin/plugin.json 相容入口。這與參考專案的既有封裝不同。實作時依支援的宿主版本選定入口，不預設所有宿主都讀取同一份 manifest。<a href="https://developers.openai.com/plugins/build/plugins">官方封裝規格</a>。</p>
+<h4>目前封裝與驗收範圍</h4>
+<pre><code>skills/                   共用目錄，等待第一個 V2 Skill
+.claude-plugin/           Claude Code 封裝
+.agents/plugins/          Codex marketplace
+.codex-plugin/            Codex manifest</code></pre>
+<p>驗收時逐一檢查各宿主能否發現、執行、更新與移除同一份技能，再檢查單一技能獨立安裝時的引用及授權。安裝成功只能證明安裝這一步。</p>
+<p>舊轉換與安裝程式已移除，V2 直接共用根目錄 skills/。試驗載入使用隔離 plugin 副本或宿主開關。RSI 修改版本化來源，再經宿主載入；不要直接改宿主的安裝快取。</p>
+<p class="question"><strong>實作時確認：</strong>兩種宿主的最低支援版本、manifest 選擇及必要接點。<strong>已定案：</strong>原生封裝取代安裝 CLI。既有使用者環境未變更。</p>
+<p class="sources">來源：<a href="https://github.com/michael-denyer/pstack-claude/blob/356c6e0f978df729eb16f227d795f34d221c5aad/README.md">參考專案安裝說明</a>。本次只靜態查閱來源，未在兩種宿主執行安裝。工具對照是該專案的版本化實作，不視為宿主永久規格。</p>
+
+</div>
+<div id="update-pi-packages">
+<h3>2026-12-26 驗證範圍更新</h3>
+<p>pi 暫緩。當前只驗收 Claude Code 與 Codex。上文的 pi 是參考專案的歷史做法。</p>
+<p>Samsara 自行維護環境檢查、行為案例與判定程式。只參考 Drydock 的 Docker 隔離研究。先驗證乾淨 HOME、全域與專案目錄，再分開檢查宿主發現、實際調用與結果。正式盲測由外部負責。</p>
+</div>
+<div class="discussion" data-for="architecture"></div></section>
+<section class="topic" id="integration" data-section="integration" aria-labelledby="integration-title"><div class="section-heading"><span>12</span><div><p class="eyebrow">SAMSARA V2 / DESIGN</p><h2 id="integration-title">整體工作流程與待決事項</h2></div><span class="state">基線＋新提案</span></div>
+
+<p class="lead">工作流程串接本頁的能力。Main agent 依任務、證據與限制選擇做法。小任務可以縮小深度與產物，不取消必要的理解與驗證。</p>
+<figure class="diagram"><figcaption>一次任務的完整流程</figcaption><ol class="steps"><li><b>載入啟動脈絡</b><span>Profile、長期記憶與可用能力。</span></li><li><b>理解專案與任務</b><span>目標、現況、限制與領域假設。</span></li><li><b>回推與選方法</b><span>依原則選 playbook 與 skills。</span></li><li><b>派工與執行</b><span>選模型、限定責任、取得證據。</span></li><li><b>審查與驗證</b><span>對照任務目的及整合影響。</span></li><li><b>回顧與記憶</b><span>整理 Note，提出改善與升級候選。</span></li></ol></figure>
+<p>新證據可以讓流程返回理解或設計階段。改變目標與重要契約時，需明示影響。已確認的使用者授權仍然有效。</p>
+<div class="table-wrap"><table><caption>責任分工，不預設獨立服務</caption><thead><tr><th>責任</th><th>交付內容</th></tr></thead><tbody><tr><td>工作方法與規劃</td><td>工作基準、回推結果與執行計畫。</td></tr><tr><td>人機互動與決策</td><td>使用者選擇、授權範圍與方向修訂。</td></tr><tr><td>內容與證據追溯</td><td>來源、版本、判決依據與修改紀錄。</td></tr><tr><td>記憶與脈絡管理</td><td>有界保存、按需讀取、整理與失效處理。</td></tr><tr><td>工具與執行能力</td><td>可用能力、實際執行結果與錯誤。</td></tr><tr><td>迭代與執行控制</td><td>依賴、派工、進度、中斷與恢復。</td></tr><tr><td>驗證與評估</td><td>當次驗證、回歸證據與外部評估交接。</td></tr><tr><td>領域能力演進</td><td>改善候選、採用、版本與撤回條件。</td></tr></tbody></table></div><h3 id="harness-retirement">模型升級後的刪除與退役</h3>
+<p><strong>新增需求：</strong>V2 應能移除失去價值或已妨礙模型的 harness 設計。範圍包括 prompt 規則、skill 觸發描述、playbook 步驟、subagent 分工與補償舊模型弱點的流程。</p>
+<h3>官方資料支持哪些判斷？</h3>
+<div class="table-wrap"><table><caption>來源查閱於 2026-10-23</caption><thead><tr><th>來源</th><th>具體觀察或建議</th><th>可推得的設計方向</th></tr></thead><tbody>
+<tr><td><a href="https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra">OpenAI：重新檢視 GPT-6 Astra 的 skills 與 prompts</a></td><td>過廣的觸發描述、每次修改前強制讀大量文件，以及過細的固定步驟，可能浪費 context 或限制 Astra。文章也提醒同一指令對其他模型仍可能有用。</td><td>依模型與任務檢查指令的價值。刪除或縮小適用範圍，不只增加規則。</td></tr>
+<tr><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5">Anthropic：Prompting Claude Opus 5.5</a></td><td>對原本關閉 thinking 的整合，官方要求移除用回覆文字代替 thinking 的指令，並重測舊補償措施。但文件也說一般 Opus 5 prompts 通常仍可沿用。</td><td>有條件地移除舊設計，不能概括成所有舊 prompt 都失效。</td></tr>
+<tr><td><a href="https://platform.claude.com/docs/en/models/opus-5-5/migration-guide">Anthropic：Opus 5.5 migration guide</a></td><td>部分舊 API 設定會被拒絕，例如停用 thinking。這是介面相容性問題。</td><td>先修正必要相容性，再評估可選的流程刪減。不要把 API 修復與 prompt 效益混為一談。</td></tr>
+</tbody></table></div>
+<p>上述來源支持「模型升級時重新檢視 harness」，不證明 Samsara 的某條規則現在就應刪除。以下是回應這個需求的機制提案，尚未實作。</p>
+<h3>先停用載入，保留原始檔</h3><p>可以不刪原始碼就做比較。改變的是試驗中「生效的 harness」，不是 Git 裡的來源。畫面隱藏或請模型忽略不算停用，候選內容必須不再被注入或調用。</p>
+<div class="table-wrap"><table><caption>三種隔離方式</caption><thead><tr><th>做法</th><th>適用情況</th><th>需要證明</th></tr></thead><tbody><tr><td>宿主原生啟用／停用設定</td><td>宿主有能驗證生效的開關。</td><td>內容及其描述確實未載入。不能只相信設定值。</td></tr><tr><td>隔離的試驗輸出目錄（建議起點）</td><td>無通用開關，或想測多個宿主。</td><td>產生一份僅含啟用內容的副本，測試 session 只使用此副本。原始來源不改。</td></tr><tr><td>生成時的段落／步驟開關</td><td>只測一條 prompt 規則或某一步。</td><td>生成內容有穩定的單元邊界與依賴檢查。現有純文字沒有邊界時，不能假裝可安全切除。</td></tr></tbody></table></div><p>V1 converter 的既有行為保留為歷史調查。本輪已決定淘汰 samsara-cli，V2 停用比較改以隔離 plugin 副本或宿主原生開關實作，不要求保留轉換器。</p>
+<figure class="diagram"><figcaption>來源不變，試驗載入可以不同</figcaption><div class="diagram-band"><b>同一份版本化來源</b><span>保存所有原始規則與技能。</span></div><div class="branch-grid"><div><b>完整試驗輸出</b><p>包含原本 harness 的生效內容。</p></div><div><b>候選停用輸出</b><p>排除指定單元與其入口，其他設定相同。</p></div></div><div class="diagram-band secondary"><b>兩個全新、隔離的測試 session</b><span>分別記錄實際載入內容，不沿用已讀過候選的舊對話。</span></div></figure>
+<details class="reference"><summary>停用設定示意：設計提案，尚未實作</summary><div><pre><code>experiment:
+  source_revision: pinned-source
+  disabled_units:
+    - pre-thinking
+  output: isolated-candidate</code></pre><p>pre-thinking 只作具體識別範例，不表示已證明它應刪除。若其他流程要求它，需在試驗輸出重新接線或拒絕建立候選，不能留下失效引用。若必須同步改動引用或流程，需列出完整候選變更組，不能將效果只歸因於一條規則。這不是可直接執行的現有 CLI 格式。</p></div></details>
+<p>檢查範圍包含 bootstrap 文字、skill 名稱與描述、playbook 引用、agent 指令、hooks、工具註冊、全域安裝及恢復的對話。只把 SKILL.md 移到同樣會被掃描的 archive 目錄，未必能阻止載入。</p>
+<h3>依你的兩階段比較前進</h3>
+<div class="table-wrap"><table><caption>第一階段決定是否進入候選停用調查</caption><thead><tr><th>階段</th><th>比較</th><th>能得到的結論</th></tr></thead><tbody><tr><td>第一階段</td><td>Origin model＋原本 harness vs New model＋原本 harness</td><td>若新組合在事先定義的品質／成本判準下降，觸發歸因與候選調查。這只是懷疑 harness 不適配的訊號。</td></tr><tr><td>第二階段</td><td>同一 New model＋完整 harness vs 同一 New model＋候選停用輸出</td><td>控制其他條件後，判斷停用這項候選是否改善結果。</td></tr></tbody></table></div><p>本提案依你的順序：第一階段達到回歸門檻才進入第二階段。若沒有回歸就停在第一階段。另行尋找「品質不變但更省」的機會，屬於額外減法試驗，不混入這次觸發規則。</p>
+<p>新模型表現較差也可能來自預算、effort、工具相容性、採樣差異或模型本身。兩邊用相同任務與資源規則，但不假定同名 effort 代表相同計算量。先記錄設定並排除無效執行。若新模型必須修改 API 才能運作，明列該差異，不能宣稱只換了模型。</p>
+<p>第二階段保持新模型、案例、工具與資源不變，只變更候選載入。比較前定義允許回歸與成本目標，對有波動的結果重複量測。外部評估系統仍負責正式能力比較。</p>
+<p><strong>停用的驗收：</strong>原始來源雜湊不變、候選不在生效輸出、入口無失效引用、沒有其他全域副本重新注入，並可切回完整輸出。載入已排除也不代表模型不會自行採取相同行為。</p>
+<p>通過第二階段後，可以先保留停用設定。永久刪檔是另一個可選決策，需考慮其他模型與引用。復原時切回完整輸出並啟動新 session，不能把舊對話中的殘留指令當成已清除。</p>
+<div class="callout"><strong>停用比較仍是設計提案。</strong><p>未改動生效 skills、hooks、安裝內容或真實記憶，也未呼叫模型做比較。第一階段回歸不等於已證明 harness 有害。</p></div>
+<div id="ask-retire" class="ask-block" data-change-version="2026-11-11.1" role="region" aria-labelledby="ask-retire-label"><div class="ask-head"><span class="ask-tag">待你回答</span><strong id="ask-retire-label">問題 6：Harness 退役的門檻、採用權限與復原？</strong><span class="ask-version">新增 · v0.19</span></div>
+<p><strong>背景：</strong>上面依你的兩階段比較提案：第一階段比較新舊模型搭配原本的 harness；第二階段比較新模型搭配完整 harness 與候選停用輸出。下列三點還沒決定。</p>
+<div class="ask-part"><p><strong>(a) 門檻：</strong>第一階段下降多少才啟動調查？第二階段改善多少才保留停用？</p><ul class="ask-options"><li><b>A</b><span class="ask-rec">建議</span> 由外部評估系統的判準決定。<a href="#evaluation">第 06 節</a>已把策略、樣本數與統計門檻交給外部系統。</li><li><b>B</b> 每次試驗前由你訂定。</li></ul></div>
+<div class="ask-part"><p><strong>(b) 採用權限：</strong>第二階段通過後，誰決定保留停用設定？</p><ul class="ask-options"><li><b>A</b> Agent 依門檻保留，事後回報你。</li><li><b>B</b><span class="ask-rec">建議</span> 每次由你確認。停用會影響之後所有任務。</li></ul></div>
+<div class="ask-part"><p><strong>(c) 復原：</strong>何時切回完整輸出？</p><ul class="ask-options"><li><b>A</b> 只在你要求時。</li><li><b>B</b><span class="ask-rec">建議</span> 之後的任務出現相關回歸時，agent 自動切回並回報你。切回完整輸出是比較安全的方向。</li></ul></div>
+<p>永久刪檔是另一個決策，上面已說明需考慮其他模型與引用。</p>
+<p class="ask-how">回答方式：在本節的留言欄寫下選項代號，例如「門檻 A、權限 B、復原 B」。也可以寫其他做法或理由。</p>
+<div class="ask-footer"><a href="#ask-list">問題清單</a> · <a href="#ask-failure-placement">下一題：問題 7 →</a></div></div>
+
+<div class="table-wrap"><table><caption>目前待決事項</caption><thead><tr><th>主題</th><th>本次更新</th><th>尚待確認</th></tr></thead><tbody><tr><td>外部評估交接</td><td>策略、樣本數與統計門檻交由外部系統。</td><td>整合時確認版本、結果與限制的交接。</td></tr><tr><td>RSI 日誌</td><td>提案六欄位；100 MB 總量及自動清理已採用。</td><td>精簡格式、清理順序與採用依據。 <a href="#ask-rsi">問題 4 →</a></td></tr><tr><td>原生 Plugin</td><td>雙宿主支援與淘汰 CLI 已確認。</td><td>最低版本、必要接點與遷移驗證。</td></tr><tr><td>Profile 更新</td><td>只從使用者原始陳述提煉。先候選，後確認。</td><td>收尾觸發與確認方式。 <a href="#ask-profile">問題 1 →</a></td></tr><tr><td>能力調用</td><td>釐清原則、任務路由與直接 skill 觸發的關係。</td><td>Samsara 入口的具體指令。 <a href="#ask-entry">問題 2 →</a></td></tr><tr><td>Context 配額</td><td>精簡定額已採用。400k 為壓縮觸發值，另分配門檻前工作空間。</td><td>格式已確認；Note 更新與宿主實際占用在實作時驗證。</td></tr><tr><td>Judge 最小介面</td><td>模型處理 state＋questions，追蹤資料留在呼叫端。</td><td>型別、首個案例與選型驗證。 <a href="#ask-judge">問題 3 →</a></td></tr><tr><td>回推節點標記</td><td>提案取消強制五選一 tags，保留依據與待查問題。</td><td>是否需要機器標記及其實際用途。 <a href="#ask-tags">問題 5 →</a></td></tr><tr><td>Harness 刪除與退役</td><td>先比較模型升級回歸，再以隔離輸出測候選停用。</td><td>試驗門檻、採用權限與復原流程。 <a href="#ask-retire">問題 6 →</a></td></tr><tr id="pending-failure"><td>失敗經驗</td><td>提案：失敗是被證據推翻的假設。由判斷 subagent 確認原因後寫入 Note，再逐級升級到記憶或結構約束。成功不另外儲存。</td><td>提煉放在哪裡：併入第 04 節 session 結束的整理，或新增 skill。執行時機已決定：session 結束時自動執行。見<a href="#ask-failure-placement">問題 7</a>。</td></tr><tr id="pending-session-end"><td>Session 結束的整理</td><td>第 01 節的 Profile 候選、第 04 節的 Note 整理、第 13 節的失敗提煉，都在 session 結束時執行。</td><td>以 skill、hook 或 playbook 步驟實作。見<a href="#ask-session-end">問題 8</a>。</td></tr></tbody></table></div><details class="coverage"><summary>原始 19 項需求的對照索引</summary><div class="table-wrap"><table><thead><tr><th>編號</th><th>原始關注</th><th>討論位置</th></tr></thead><tbody>
+        <tr><td>外 1</td><td>專案先驗知識</td><td><a href="#project">02 專案理解</a></td></tr>
+        <tr><td>外 2</td><td>Project North Star</td><td><a href="#project">02 專案目標</a></td></tr>
+        <tr><td>外 3</td><td>Pipeline 增刪與自由組合</td><td><a href="#composition">03 流程組合</a></td></tr>
+        <tr><td>外 4</td><td>Profile／長期／專案記憶／Note 升級</td><td><a href="#memory">04 記憶</a></td></tr>
+        <tr><td>外 5</td><td>Project-level playbooks／skills</td><td><a href="#composition">03 領域能力</a></td></tr>
+        <tr><td>外 6</td><td>開發者理念與精神</td><td><a href="#direction">01 理念</a></td></tr>
+        <tr><td>外 7</td><td>RSI／Harness²</td><td><a href="#improvement">05 改善</a></td></tr>
+        <tr><td>外 8</td><td>Session 衍生評估樣本。本輪明確交由外部評估系統</td><td><a href="#evaluation">06 評估資料的範圍邊界</a></td></tr>
+        <tr><td>外 9</td><td>反對與反向回顧</td><td><a href="#deliberation">07 異議</a></td></tr>
+        <tr><td>外 10</td><td>先思考討論，再給方案</td><td><a href="#project">02 理解</a>／<a href="#deliberation">07 思考</a></td></tr>
+        <tr><td>內 1</td><td>Subagent 處理機制</td><td><a href="#agents">08 協作</a></td></tr>
+        <tr><td>內 2</td><td>證據與失效條件的回推樹</td><td><a href="#reasoning">09 回推樹</a></td></tr>
+        <tr><td>內 3</td><td>Commit review／PR 連鎖影響</td><td><a href="#review">10 分層審查</a></td></tr>
+        <tr><td>內 4</td><td>Greenfield／Brownfield 準則</td><td><a href="#project">02 基準</a></td></tr>
+        <tr><td>內 5</td><td>遵守套件與 service lifecycle</td><td><a href="#architecture">11 Lifecycle</a></td></tr>
+        <tr><td>內 6</td><td>穩定責任先於最少改檔</td><td><a href="#architecture">11 責任</a></td></tr>
+        <tr><td>內 7</td><td>目標架構與不同分析高度</td><td><a href="#architecture">11 目標架構</a></td></tr>
+        <tr><td>內 8</td><td>共用責任與環境差異資料化</td><td><a href="#architecture">11 共用邊界</a></td></tr>
+        <tr><td>內 9</td><td>以 git diff 說明修改</td><td><a href="#review">10 變更證據</a></td></tr>
+      </tbody></table></div></details>
+<h3>來源與文件狀態</h3>
+<p>依前輪整合指示，第 02、06、07、08、09、10、11、12 節納入設計基線。未決策略與實作檢查分開追蹤。v0.12 第 05 節以 RRSI 檢查改善約束，精簡日誌並限制容量；第 06 節移除外部評估策略選擇；第 11 節曾研究 pi Packages，現已暫緩。v0.13 新增第 13 節失敗經驗提案；v0.14 補上失敗的定義、與 RRSI 的差異及成功的儲存方式；v0.15 改以被推翻的假設定義失敗，並由判斷 subagent 確認原因；v0.16 決定提煉在 session 結束時自動執行；v0.17 移除 V1 參考，並提出把提煉併入第 04 節的整理。此節尚未寫入基線。v0.18 新增第 00 節總整理與第 14 節 session 流程圖，兩者也尚未寫入基線。第 09 節試跑是先前的來源快照，不代表 V2 必須保留 converter。已明確選定的方案同步寫入基線，未確認的細節仍作提案。設計基線不代表程式已實作或效能已驗證。v0.19 把待你回答的問題放回各自的章節。</p>
+<p>已收斂方向寫入 docs/v2/07-design-baseline.md，並更新 V2 入口與待決事項。舊候選文件保留研究脈絡。若同一主題與基線衝突，以基線為準。</p>
+<p class="sources">寫作依據：<a href="https://github.com/danyuchn/asd-ste100-skill/blob/cd62d297d5ef7cf9f59718cadc233ab2876ea013/SKILL.md">ASD-STE100 skill v0.4.0</a>。本文將短句、固定用詞與明確動作原則用於繁體中文，不宣稱英文 STE 認證符合性。</p><p class="sources"><a href="../README.md">V2 原始設計</a> · <a href="../06-components.md">元件責任</a> · <a href="../../research/pstack/index.html">pstack 原始碼研究</a></p>
+<div class="discussion" data-for="integration"></div></section>
+<section class="topic" id="failure" data-section="failure" aria-labelledby="failure-title"><div class="section-heading"><span>13</span><div><p class="eyebrow">SAMSARA V2 / DESIGN</p><h2 id="failure-title">失敗經驗的累積</h2></div><span class="state">新提案</span></div>
+<div id="update-failure-experience">
+<p class="lead">你提出：失敗為成功之母。經歷失敗才會形成經驗，經驗累積才會成為專家。所以重要的是失敗經驗，不只是成功經驗。本節說明這個想法如何融入現有設計。它不是新的子系統，而是串接記憶、RSI、先理解與 Harness 退役的材料。</p>
+<div id="update-failure-definition">
+<h3>什麼情況算失敗</h3>
+<p><strong>定義：</strong>行動前提出的假設，被驗證的證據推翻，就是一次失敗經驗。判斷時需要四個要素：</p>
+<div class="table-wrap"><table><caption>失敗的四個要素</caption><thead><tr><th>要素</th><th>說明</th><th>例子</th></tr></thead><tbody>
+<tr><td>假設</td><td>行動前寫下的判斷。</td><td>「這個 API 回傳的時間是 UTC。」</td></tr>
+<tr><td>驗證</td><td>用來檢查假設的方法。</td><td>跨 UTC 日期的整合測試。</td></tr>
+<tr><td>結果</td><td>驗證後實際發生的事。</td><td>測試失敗，API 回傳的是 +08:00 的本地時間。</td></tr>
+<tr><td>證據</td><td>可以重新查看的紀錄。</td><td>測試輸出、API 回應、使用者的更正。</td></tr>
+</tbody></table></div>
+<p>沒有事先寫下的假設，就無法判斷是否失敗。第 07 節要求選擇方案時說明「什麼證據會改變選擇」，完成後比較預期與結果。這是發現失敗的前提。</p>
+<p>RSI 候選修改被否決也是同一種失敗：先假設「這樣改 harness 會更好」，評估後被推翻。差別只在假設的對象，見下方「和 RRSI 的差異」。</p>
+<div class="table-wrap"><table><caption>常見情況如何歸類</caption><thead><tr><th>情況</th><th>歸類</th><th>處理</th></tr></thead><tbody>
+<tr><td>假設被證據推翻</td><td>失敗經驗</td><td>進入提煉，由判斷 subagent 檢查三個條件。</td></tr>
+<tr><td>RSI 候選修改被否決</td><td>失敗經驗，對象是 Samsara 的方法</td><td>留在第 05 節的 RRSI 日誌，不進記憶。</td></tr>
+<tr><td>單元、整合或 e2e 測試失敗</td><td>實作錯誤，本身不是失敗經驗</td><td>修正即可。再問一次「它推翻了哪個假設？」有的話，提煉的是那個假設，測試只是證據。TDD 中預期會失敗的第一個測試不算。</td></tr>
+<tr><td>同一類實作錯誤反覆出現</td><td>不進記憶</td><td>改成結構約束：lint、型別或測試。做法見下方 pstack 的 <code>correct</code>。</td></tr>
+<tr><td>使用者更正 agent 的理解</td><td>對齊失敗</td><td>追溯對齊的哪一步漏掉，見下一段。</td></tr>
+<tr><td>交付後才發現的錯誤</td><td>規劃或驗證失敗</td><td>同上，並問「為什麼當時沒有抓到」。</td></tr>
+<tr><td>使用者改變需求</td><td>不算</td><td>「我原本就是這個意思」是更正；「我改主意了」是需求變更。</td></tr>
+<tr><td>刻意的探索或試作、外部中斷</td><td>不算</td><td>事先就知道可能不成立，或與 agent 的判斷無關。</td></tr>
+</tbody></table></div>
+<h3>使用者更正與交付後錯誤：追溯到對齊與規劃</h3>
+<p>你指出這兩種情況代表目標沒有對齊，或實作前的討論與規劃有問題。它們推翻的假設是「我理解的需求就是使用者要的」或「計畫已涵蓋必要情況」，只是太晚才被推翻。處理時要找出漏掉的步驟：</p>
+<div class="table-wrap"><table><caption>依漏掉的步驟決定去處</caption><thead><tr><th>漏掉的步驟</th><th>例子</th><th>去處</th></tr></thead><tbody>
+<tr><td>沒有重述需求，或沒有請使用者確認</td><td>agent 依第一個理解直接實作。</td><td>跨任務重複出現時，是 Samsara 方法的缺陷，成為 RSI 候選。</td></tr>
+<tr><td>有重述，但使用者看不出對錯</td><td>用專業術語重述，沒有相關背景的使用者無法判斷。</td><td>呈現方式的問題。改用圖示或流程對齊，也就是已決定的 HTML 對齊 skill。</td></tr>
+<tr><td>計畫沒有涵蓋某種情況</td><td>規劃時沒有列出邊界情況。</td><td>屬於專案知識時進專案記憶；屬於規劃方法的漏洞時成為 RSI 候選。</td></tr>
+<tr><td>使用者特有的用語或偏好</td><td>「這位使用者說的回覆，是指寫進討論頁。」</td><td>Profile 或專案記憶。</td></tr>
+</tbody></table></div>
+<p>失敗越晚被發現，代價越高：交付前被測試發現、交付時被使用者指出、上線後才被發現。越晚發現的，越值得追溯。</p>
+</div>
+
+<h3>失敗要先提煉，才是經驗</h3>
+<p>失敗本身只是一次結果。符合下列三個條件，才是下次可以使用的經驗。原因不明的失敗只留在紀錄中，不進記憶，否則會變成雜訊或偏見。</p>
+<div class="table-wrap"><table><caption>失敗成為經驗的三個條件</caption><thead><tr><th>條件</th><th>說明</th><th>例子</th></tr></thead><tbody>
+<tr><td>原因已查明</td><td>有證據指出失敗的原因，不是猜測。</td><td>測試失敗的原因是時區轉換錯誤，不是「環境不穩」。</td></tr>
+<tr><td>成立條件明確</td><td>說得出在什麼情況下會再發生。</td><td>只在資料跨越 UTC 日期時發生。</td></tr>
+<tr><td>有替代做法</td><td>知道下次應改做什麼。</td><td>先把時間轉成 UTC，再比較日期。</td></tr>
+</tbody></table></div>
+<div id="update-failure-judge">
+<h3>誰判斷「原因已查明」</h3>
+<p><strong>採用你的提案：</strong>由 subagent 判斷，不由 main agent 自己判斷。Main agent 提出了假設，也做了實作，容易替自己的判斷找理由。判斷方式沿用<a href="#improvement">第 05 節</a>的 Judge 介面：輸入 state 與 questions，只回傳 answers。三個問題對應上方的三個條件。</p>
+<details class="reference"><summary>判斷請求範例：自訂案例，未實際呼叫</summary><div><pre><code>{
+  "state": {
+    "hypothesis": "這個 API 回傳的時間是 UTC。",
+    "verification": "跨 UTC 日期的整合測試。",
+    "result": "測試失敗，API 回傳 +08:00 的本地時間。",
+    "evidence": ["測試輸出", "API 回應範例"],
+    "proposed_lesson": "呼叫這個 API 時，先把時間轉成 UTC，再比較日期。"
+  },
+  "questions": {
+    "cause": {
+      "type": "choice",
+      "instructions": "證據是否支持失敗的原因？",
+      "criteria": {
+        "supported": "證據直接顯示原因。",
+        "contradicted": "證據指向其他原因。",
+        "insufficient": "證據不足以判斷。"
+      }
+    },
+    "condition": {
+      "type": "choice",
+      "instructions": "是否說明了何時會再發生？",
+      "criteria": {
+        "supported": "成立條件明確，且與證據一致。",
+        "contradicted": "成立條件與證據不符。",
+        "insufficient": "沒有說明成立條件。"
+      }
+    },
+    "alternative": {
+      "type": "choice",
+      "instructions": "替代做法是否可以驗證？",
+      "criteria": {
+        "supported": "替代做法有驗證方式。",
+        "contradicted": "替代做法已被證據否定。",
+        "insufficient": "沒有替代做法，或無法驗證。"
+      }
+    }
+  }
+}</code></pre><p>回傳只有 answers，例如 <code>cause: supported</code>。版本與來源由呼叫端記錄。</p></div></details>
+<ul>
+<li>Subagent 只讀 state 中的假設、結果與證據，不讀 main agent 的推理過程。</li>
+<li>三題都是 supported 才寫入 Note。任一題是 insufficient 或 contradicted，就留在任務紀錄，不進記憶。</li>
+<li>同樣的輸入應得到相同的判決。一致性的檢查方式沿用第 05 節。</li>
+<li>每次 session 結束時自動判斷挑出的候選，不是每個測試失敗都呼叫。沒有候選，就不呼叫判斷 subagent。</li>
+<li>Note 升級成長期或專案記憶時，仍依第 04 節另外確認。</li>
+</ul>
+<p>pstack 的 <code>reflect</code> 也不由 main agent 自己判斷：它用三個 subagent 從不同角度讀對話，再由另一個 subagent 統整。見下方「pstack 怎麼處理教訓」。</p>
+</div>
+
+<div id="update-failure-path">
+<h3>升級路徑：從一次失敗到結構約束</h3>
+<figure class="diagram"><figcaption>每一步都要有證據，才往下一步</figcaption><ol class="steps"><li><b>寫下假設</b><span>行動前寫下假設與驗證方式。</span></li><li><b>驗證</b><span>填上結果與證據位置。</span></li><li><b>判斷原因</b><span>判斷 subagent 檢查三個條件。未通過就停在任務紀錄。</span></li><li><b>Note 觀察</b><span>observation_count 只計算獨立發生的次數。</span></li><li><b>長期或專案記憶</b><span>確認會重複，並查過反例。</span></li><li><b>結構約束</b><span>能用機制擋住時，改用架構、型別、lint 或測試。</span></li></ol></figure>
+<p>最後一步依照 pstack 的原則 <code>Encode Lessons in Structure</code>：重複出現的錯誤，優先用架構、型別、lint 與測試消除，最後才寫成文件規則。教訓變成測試後，記憶中對應的那一條可以刪除。這也是第 04 節要求的減法：釋出有限的記憶額度，而且測試比記憶可靠。</p>
+<h3>哪些紀錄會變成 Note</h3>
+<p>上一版把第 05 節的日誌當成失敗經驗的來源，這是錯的接法。第 05 節的日誌（<code>~/.samsara/logs</code>）只記錄 RSI 候選，也就是對 Samsara 方法的假設。它不是任務日誌，也不會轉成 Note。</p>
+<div class="table-wrap"><table><caption>三種紀錄的去處</caption><thead><tr><th>紀錄</th><th>記錄什麼</th><th>存在哪裡</th><th>會變成 Note 嗎</th></tr></thead><tbody>
+<tr><td>任務的假設紀錄</td><td>假設、驗證方式、結果、證據位置。</td><td>任務的工作紀錄，具體位置在實作時決定。<a href="#deliberation">第 07 節</a>選擇方案時寫下。</td><td>會。只有被推翻、而且通過判斷的假設。</td></tr>
+<tr><td>Session 對話</td><td>使用者的更正。</td><td>宿主的 session 紀錄。</td><td>會。只採使用者本人的發言，和第 01 節更新 Profile 的規則相同。</td></tr>
+<tr><td>RSI 日誌（第 05 節）</td><td>Samsara 方法的候選修改與結果。</td><td><code>~/.samsara/logs</code>，上限 100 MB。</td><td>不會。留在 RRSI 處理。</td></tr>
+</tbody></table></div>
+<p>所以清理日誌不會造成「教訓還沒提煉就被刪」。唯一的影響是：被否決的 RSI 候選被清掉後，可能再被提出。第 05 節已接受這個限制，不宣稱保有完整歷史。</p>
+</div>
+<div id="update-failure-rrsi">
+<h3>和 RRSI 的差異</h3>
+<p>兩者是同一種失敗：先提出假設，再被驗證推翻。差別在假設的對象。失敗經驗累積處理「agent 對專案與使用者的假設」。RRSI 處理「對 Samsara 方法的假設」，也就是如何安全地修改 harness。</p>
+<div class="table-wrap"><table><caption>兩者的對照</caption><thead><tr><th>項目</th><th>失敗經驗累積</th><th>RRSI（<a href="#improvement">第 05 節</a>）</th></tr></thead><tbody>
+<tr><td>改變的對象</td><td>agent 對專案與使用者的知識，或專案自己的測試與 lint。</td><td>Samsara 的 harness：principle、playbook、skill、prompt。</td></tr>
+<tr><td>失敗從哪裡來</td><td>日常任務中被推翻的假設，包括對需求的理解。</td><td>改善循環：被否決的候選修改。</td></tr>
+<tr><td>怎麼確認</td><td>查明原因、確認會重複、查過反例。</td><td>限制修改範圍、檢查題目專屬邏輯、比較雜訊與成本。跨任務效果交給外部評估。</td></tr>
+<tr><td>產出</td><td>Note、記憶條目，或專案的測試。</td><td>採用或不採用的 harness 修改，以及六欄位日誌。</td></tr>
+<tr><td>防止什麼</td><td>同一個錯誤在任務中重犯。</td><td>修改 harness 時過擬合、反覆亂改、結構只增不減。</td></tr>
+</tbody></table></div>
+<p>兩者的接點在於失敗的原因。上方升級路徑的最後一步「結構約束」，依原因分成三個去處：</p>
+<div class="table-wrap"><table><caption>依失敗原因決定去處</caption><thead><tr><th>失敗的原因</th><th>去處</th><th>例子</th></tr></thead><tbody>
+<tr><td>agent 對專案或使用者的理解錯誤</td><td>記憶：Note → 長期或專案記憶。</td><td>使用者以 HTML 作為討論媒介，agent 卻建議改回對話窗。</td></tr>
+<tr><td>專案程式有錯</td><td>專案的測試、型別或 lint。屬於一般任務，不經過 RRSI。</td><td>時區轉換錯誤 → 加入跨日資料的測試。</td></tr>
+<tr><td>Samsara 的方法本身有缺陷</td><td>成為 RSI 候選，通過 RRSI 的限制才採用。</td><td>完成步驟沒有核對測試結果（第 05 節的日誌範例）。</td></tr>
+</tbody></table></div>
+<p>因此，失敗經驗是 RSI 的上游來源之一。只有原因指向 Samsara 方法的失敗，才進入 RRSI。RRSI 日誌保存的被否決候選，是改善循環內部的失敗經驗，不會再複製一份到記憶。</p>
+</div>
+<div id="update-failure-success">
+<h3>成功需要另外儲存嗎？</h3>
+<p><strong>提案：不另外建立成功經驗庫。</strong>你的判斷大致成立：成功的結果會改變現狀，所以會留在 codebase 與 git 歷史中。失敗則相反：被撤回的嘗試、被否定的做法，不會留在目前的程式裡。這正是失敗需要刻意記錄、成功不需要的原因。</p>
+<div class="table-wrap"><table><caption>成功留在哪裡</caption><thead><tr><th>成功的類型</th><th>留在哪裡</th><th>需要另外儲存嗎</th></tr></thead><tbody>
+<tr><td>程式的結果</td><td>codebase 與 git 歷史。</td><td>不需要。</td></tr>
+<tr><td>為什麼選這個做法</td><td>commit message 與設計文件。</td><td>不需要，但這些紀錄要寫清楚理由。</td></tr>
+<tr><td>使用者確認過的偏好或溝通方式</td><td>Profile 或專案記憶（第 01、04 節已設計）。</td><td>已有位置，不另建。</td></tr>
+<tr><td>推翻既有教訓的成功</td><td>不保存成功本身。</td><td>用來修正或刪除那條失敗經驗。例如記憶寫著「X 做法會失敗」，但在新條件下 X 成功了，就更新那條經驗的成立條件。</td></tr>
+</tbody></table></div>
+<p>兩點限制：</p>
+<ul>
+<li>目前的 codebase 是「已接受的狀態」，不等於「已證明正確」。它可能含有尚未發現的錯誤，所以成功仍以測試為證據。</li>
+<li>非程式工作的成功不會留在 codebase，例如討論與規劃。這類成功由 Profile 與專案記憶承接。</li>
+</ul>
+</div>
+
+<h3>記憶格式不需要新增欄位</h3>
+<p>失敗經驗沿用第 04 節的五個欄位。content 依「適用情境 → 具體動作 → 必要例外」撰寫，不另加 type 或 status。以下例子來自本輪對話中的一次使用者更正：AI 曾把這個討論頁誤解為要改造成 skill 的對象，並建議小問題改回對話窗回覆。</p>
+<details class="reference"><summary>失敗經驗範例：本輪的使用者更正</summary><div><pre><code>{
+  &quot;id&quot;: &quot;mem-example-01&quot;,
+  &quot;scope&quot;: &quot;project&quot;,
+  &quot;content&quot;: &quot;討論 Samsara V2 設計時，使用者以 HTML 作為雙方共用的媒介。回覆與提案寫進討論頁，不建議改回對話窗或 Markdown。&quot;,
+  &quot;created_at&quot;: &quot;2026-11-07T00:00:00Z&quot;,
+  &quot;updated_at&quot;: &quot;2026-11-07T00:00:00Z&quot;
+}</code></pre><p>此範例未寫入真實記憶。</p></div></details>
+
+<div id="update-failure-touchpoints">
+<h3>和現有設計的接點</h3>
+<div class="table-wrap"><table><caption>不新增子系統，只補現有位置</caption><thead><tr><th>位置</th><th>目前內容</th><th>要補的內容</th></tr></thead><tbody>
+<tr><td><a href="#improvement">05</a> · RSI 約束</td><td>沒有新證據，就不重試被否定的結論。</td><td>這已是失敗經驗的一種用法。保留。</td></tr>
+<tr><td><a href="#deliberation">07</a> · 提出方案前</td><td>檢查需求與前提，先查能取得的事實。</td><td>同時查詢相關的失敗經驗。只存不用，經驗就沒有價值。</td></tr>
+<tr><td><a href="#deliberation">07</a> · 選擇方案時</td><td>保留替代做法與拒絕理由，說明什麼證據會改變選擇。</td><td>把假設與驗證方式寫進任務紀錄，作為判斷失敗的依據。</td></tr>
+<tr><td><a href="#harness-retirement">12</a> · 模型升級</td><td>舊 harness 在新模型下要重新檢查。</td><td>舊模型時期學到的教訓也一起重新檢查。它在新模型下可能已不成立。</td></tr>
+</tbody></table></div>
+</div>
+
+<div id="update-failure-pstack">
+<h3>pstack 怎麼處理教訓</h3>
+<p>pstack（固定版本 0b8e952）沒有單一的「提煉失敗」skill。相關做法分在三個 skill，都要由使用者明確觸發（<code>disable-model-invocation: true</code>），不會在背景自動執行。</p>
+<div class="table-wrap"><table><caption>pstack 的三個學習 skill</caption><thead><tr><th>Skill</th><th>處理什麼</th><th>怎麼做</th><th>產出</th></tr></thead><tbody>
+<tr><td><code>correct</code></td><td>repo 中 agent 反覆犯的錯。</td><td>讀近期 commit、revert、review 留言與 workaround 註解。同類錯誤發生兩次才算一類。依架構 → 型別與 lint → 測試 → 文件的順序修正。新檢查必須能抓到一次真實的歷史錯誤。</td><td>結構約束，以及「規則 ↔ 強制機制」對照表。錯誤不可能再發生時，刪掉對應規則。</td></tr>
+<tr><td><code>reflect</code></td><td>目前對話中可重用的經驗。</td><td>三個 subagent 分別從判斷、工具、發散的角度讀對話。再由一個 subagent 依持久性、明確性、是否改變決策、能否用機制強制等條件，整理成 Accepted、Rejected、Backlog。一次性的事件不算經驗；能用機制強制的移到 Backlog。</td><td>既有 skill 的修改。使用者逐條批准後才套用。</td></tr>
+<tr><td><code>automate-me</code></td><td>使用者的工作習慣。</td><td>把歷史對話分段，由多個 subagent 平行讀取。至少兩段都出現的模式才採用，再用選擇題問使用者。</td><td>個人的 mode skill，對應 Samsara 的 Profile。</td></tr>
+</tbody></table></div>
+<p>和 Samsara 的兩個差異：</p>
+<ul>
+<li><strong>去處：</strong>pstack 的教訓只寫進 skill 與 repo 結構，沒有記憶層。Samsara 多了 Note 與記憶，所以多一個去處。</li>
+<li><strong>觸發：</strong>pstack 由使用者觸發。Samsara 在每次 session 結束時自動提煉，不靠使用者記得執行，代價是每次都有 subagent 的成本。</li>
+</ul>
+<h3>放進 Principle × Playbook × Skill</h3>
+<div class="table-wrap"><table><caption>依 pstack 三層組合的位置</caption><thead><tr><th>層</th><th>內容</th><th>依據</th></tr></thead><tbody>
+<tr><td>Principle</td><td>沿用 pstack 的 <code>Encode Lessons in Structure</code>，在前面補上「失敗先提煉成有條件的經驗」。</td><td>pstack 0b8e952 的 Meta 原則。</td></tr>
+<tr><td>Playbook</td><td>每個 playbook 結束時，列出被推翻的假設與使用者更正，留給 session 結束的整理。</td><td>pstack Bug fix 已要求保留「先失敗、後修正」的歷史，並撤回被證據推翻的假設所對應的修改。</td></tr>
+<tr><td>Skill</td><td>建議不新增 skill。提煉併入第 04 節 session 結束的整理，步驟見下表。見下方「提煉放在哪裡」。</td><td>pstack 的 <code>reflect</code>、<code>correct</code>；第 04、07 節。</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table><caption>提案：session 結束時的提煉步驟</caption><thead><tr><th>步驟</th><th>做法</th><th>來源</th></tr></thead><tbody>
+<tr><td>1. 記錄</td><td>任務中寫下假設、驗證方式與結果。</td><td><a href="#deliberation">第 07 節</a>選擇方案時寫下的假設紀錄。</td></tr>
+<tr><td>2. 挑選</td><td>Session 結束時自動挑出被推翻的假設與使用者更正。一次性、不會重複的情況不算。觸發方式沿用<a href="#direction">第 01 節</a>的 Profile 收尾：有可靠的 session 結束事件就用它；沒有時，用明確的收尾命令，或下次啟動時補查。</td><td>pstack <code>reflect</code> 的篩選條件。</td></tr>
+<tr><td>3. 判斷</td><td>判斷 subagent 檢查三個條件。</td><td>本節的判斷介面。<code>reflect</code> 也不由 main agent 自己判斷。</td></tr>
+<tr><td>4. 分流</td><td>能用機制擋住的，改成結構約束。</td><td>pstack <code>correct</code> 的層級順序。</td></tr>
+<tr><td>5. 寫入</td><td>其餘寫入 Note，等待升級。</td><td>Samsara 新增，見第 04 節。</td></tr>
+</tbody></table></div>
+</div>
+
+<div id="update-failure-placement">
+<h3>提煉放在哪裡</h3>
+<p><strong>「提煉 skill」沒有和你討論過。</strong>它是 v0.13 由我在三層表中直接提出的，沒有經過確認，也沒有寫入設計基線。</p>
+<p>V2 已在 session 結束時安排兩件整理工作：<a href="#direction">第 01 節</a>整理 Profile 更新候選，<a href="#memory">第 04 節</a>整理 Note 並提出合併或升級候選。失敗經驗的提煉讀的是同一段 session、寫入同一個 Note，所以建議併入既有的整理，不另外新增 skill。</p>
+<div class="table-wrap"><table><caption>兩種放法</caption><thead><tr><th>放法</th><th>做法</th><th>取捨</th></tr></thead><tbody>
+<tr><td>A. 併入第 04 節 session 結束的整理（建議）</td><td>整理 Note 時多讀兩種來源：被推翻的假設與使用者更正。判斷 subagent 是寫入 Note 前的關卡。</td><td>不新增 skill。和 Profile 候選、Note 整理共用同一個觸發與同一次 session 讀取。</td></tr>
+<tr><td>B. 新增獨立 skill</td><td>專門處理失敗經驗。</td><td>職責單一。但和第 04 節的整理重疊：兩者都在 session 結束時讀同一段對話、寫入同一個 Note。</td></tr>
+</tbody></table></div>
+<p>選 A 時，第 04 節的「Session 結束」步驟要補上這兩種來源與判斷關卡。Session 結束的整理要以 skill、hook 或 playbook 步驟實作，第 04 節還沒決定；這是整個整理流程的問題，不只是失敗經驗的問題。</p>
+</div>
+<div id="ask-failure-placement" class="ask-block" data-change-version="2026-11-11.1" role="region" aria-labelledby="ask-failure-placement-label"><div class="ask-head"><span class="ask-tag">待你回答</span><strong id="ask-failure-placement-label">問題 7：失敗經驗的提煉放在哪裡？</strong><span class="ask-version">新增 · v0.19</span></div>
+<p><strong>背景：</strong>上表比較了兩種放法。執行時機已決定：session 結束時自動執行。判斷由判斷 subagent 負責，也已決定。</p>
+<div class="ask-part"><ul class="ask-options"><li><b>A</b><span class="ask-rec">建議</span> 併入第 04 節 session 結束的整理，不新增 skill。和 Profile 候選、Note 整理共用同一個觸發與同一次 session 讀取。</li><li><b>B</b> 新增獨立 skill，專門處理失敗經驗。職責單一，但和第 04 節的整理讀同一段對話、寫同一個 Note。</li></ul></div>
+<p>整個收尾整理用什麼形式實作，是<a href="#ask-session-end">問題 8</a>。</p>
+<p class="ask-how">回答方式：在本節的留言欄寫下選項代號，例如「A」。也可以寫其他做法或理由。</p>
+<div class="ask-footer"><a href="#ask-list">問題清單</a> · <a href="#ask-session-end">下一題：問題 8 →</a></div></div>
+
+<h3>需要防範的風險</h3>
+<ul>
+<li><strong>過度類推：</strong>失敗一次就變成「永遠不做 X」，agent 會過度保守。這和第 05 節擔心的 RSI 偏差累積是同一類問題，所以每條經驗都要寫出成立條件。</li>
+</ul>
+
+<div id="update-failure-questions">
+<h3>待討論的問題</h3>
+<ol>
+<li><strong>清理時，教訓還沒提煉怎麼辦？（撤回）</strong>這題來自錯誤的接法。Note 的來源是任務的假設紀錄與 session 對話，不是第 05 節的日誌，所以清理日誌不影響提煉。見「哪些紀錄會變成 Note」。</li>
+<li><strong>誰判斷「原因已查明」？（已採用）</strong>由判斷 subagent 依證據判斷，沿用第 05 節的 Judge 介面。</li>
+<li><strong>提煉放在哪裡？（待你回答）</strong>見上方<a href="#ask-failure-placement">問題 7</a>。</li>
+<li><strong>成功不另外儲存。（已同意）</strong>成功的結果已經改進專案或 harness。推翻既有教訓的成功，用來更新那條失敗經驗。</li>
+<li><strong>提煉在什麼時候執行？（已決定）</strong>每次 session 結束時自動執行，接受 subagent 的成本。這和第 04 節「Session 結束時整理 Note」一致。觸發方式見「提案：session 結束時的提煉步驟」第 2 步。</li>
+</ol>
+</div>
+<div class="callout"><strong>本節是提案。</strong><p>尚未寫入設計基線，也未實作記憶、日誌或 skill。範例沒有寫入真實記憶。</p></div>
+<p class="sources">依據：<a href="../../research/pstack/index.html">pstack 原始碼研究</a>（固定版本 0b8e952：Encode Lessons in Structure 與 Bug fix playbook）· pstack skill 原始碼：<a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/correct/SKILL.md">correct</a>、<a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/reflect/SKILL.md">reflect</a>、<a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/automate-me/SKILL.md">automate-me</a>。</p>
+</div>
+<div class="discussion" data-for="failure"></div></section>
+
+<section class="topic" id="session-flow" data-section="session-flow" aria-labelledby="session-flow-title"><div class="section-heading"><span>14</span><div><p class="eyebrow">SAMSARA V2 / DESIGN</p><h2 id="session-flow-title">一個 Session 怎麼進行</h2></div><span class="state">新提案</span></div>
+<div id="update-session-flow">
+<p class="lead">第 12 節的流程從一個任務開始。本節把它放進一個 session：開始時先補做上次的收尾並載入脈絡，中間可以處理多個任務，結束時整理 Profile、失敗經驗與 Note。圖中每個步驟右上角標出對應章節。本節只串接各節已寫下的內容，不新增決定。</p>
+<h3>Session 進行中</h3>
+<figure class="flow-figure"><figcaption>從 session 開始到結束。窄螢幕可以左右捲動。</figcaption><div class="flow-scroll"><svg class="flowchart" viewBox="0 0 760 1580" role="img" aria-labelledby="flow-session-title flow-session-desc"><title id="flow-session-title">一個 session 的工作流程</title><desc id="flow-session-desc">從 session 開始、補做上次收尾、載入常駐脈絡，到逐一處理任務：理解、對齊、回推與選方法、寫下假設、派工執行、驗證假設、審查、交付。需求未對齊、假設被推翻、使用者更正時返回前面步驟；context 接近 400k 時壓縮。沒有任務後進入 session 結束的收尾整理。</desc><defs><marker id="flow-session-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="flow-head"/></marker><marker id="flow-session-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="flow-head-loop"/></marker></defs><g class="flow-term"><rect x="225" y="16" width="260" height="40" rx="20"/><text x="355" y="42" class="flow-title" text-anchor="middle">Session 開始</text></g><g class="flow-decision"><polygon points="355,86 470,124 355,162 240,124"/><text x="355" y="129" class="flow-title" text-anchor="middle">上次收尾完成？</text></g><g class="flow-node "><rect x="205" y="192" width="300" height="78" rx="8"/><text x="355" y="215" class="flow-title" text-anchor="middle">載入常駐脈絡</text><text x="355" y="234" class="flow-detail" text-anchor="middle">宿主指令、工具、Profile、</text><text x="355" y="251" class="flow-detail" text-anchor="middle">已採用的長期記憶</text><text x="497" y="206" class="flow-ref" text-anchor="end">04</text></g><g class="flow-node "><rect x="205" y="300" width="300" height="61" rx="8"/><text x="355" y="323" class="flow-title" text-anchor="middle">接收任務</text><text x="355" y="342" class="flow-detail" text-anchor="middle">需求、ticket 或使用者指示</text></g><g class="flow-node "><rect x="205" y="391" width="300" height="78" rx="8"/><text x="355" y="414" class="flow-title" text-anchor="middle">理解專案與任務</text><text x="355" y="433" class="flow-detail" text-anchor="middle">Greenfield／Brownfield，建立工作基準；</text><text x="355" y="450" class="flow-detail" text-anchor="middle">按需讀取專案記憶</text><text x="497" y="405" class="flow-ref" text-anchor="end">02 · 04</text></g><g class="flow-node "><rect x="205" y="499" width="300" height="78" rx="8"/><text x="355" y="522" class="flow-title" text-anchor="middle">先理解，再選做法</text><text x="355" y="541" class="flow-detail" text-anchor="middle">檢視需求 → 刪除 → 簡化；</text><text x="355" y="558" class="flow-detail" text-anchor="middle">查詢相關的失敗經驗</text><text x="497" y="513" class="flow-ref" text-anchor="end">07 · 13</text></g><g class="flow-decision"><polygon points="355,607 470,645 355,683 240,645"/><text x="355" y="650" class="flow-title" text-anchor="middle">需求已對齊？</text></g><g class="flow-node "><rect x="205" y="713" width="300" height="78" rx="8"/><text x="355" y="736" class="flow-title" text-anchor="middle">回推樹與選方法</text><text x="355" y="755" class="flow-detail" text-anchor="middle">從 End 回推到有證據的 Origin；</text><text x="355" y="772" class="flow-detail" text-anchor="middle">選原則、手冊與技能</text><text x="497" y="727" class="flow-ref" text-anchor="end">09 · 03</text></g><g class="flow-node proposal"><rect x="205" y="821" width="300" height="61" rx="8"/><text x="355" y="844" class="flow-title" text-anchor="middle">寫下假設與驗證方式</text><text x="355" y="863" class="flow-detail" text-anchor="middle">之後判斷失敗的依據</text><text x="497" y="835" class="flow-ref" text-anchor="end">07 · 13</text></g><g class="flow-node "><rect x="205" y="912" width="300" height="61" rx="8"/><text x="355" y="935" class="flow-title" text-anchor="middle">派工與執行</text><text x="355" y="954" class="flow-detail" text-anchor="middle">查可用模型 → 選擇 → 程式檢查 → 派工</text><text x="497" y="926" class="flow-ref" text-anchor="end">08</text></g><g class="flow-decision"><polygon points="355,1003 470,1041 355,1079 240,1041"/><text x="355" y="1046" class="flow-title" text-anchor="middle">假設成立？</text></g><g class="flow-node "><rect x="205" y="1109" width="300" height="78" rx="8"/><text x="355" y="1132" class="flow-title" text-anchor="middle">審查與驗證</text><text x="355" y="1151" class="flow-detail" text-anchor="middle">對照任務目的；</text><text x="355" y="1168" class="flow-detail" text-anchor="middle">commit 與整合兩個尺度</text><text x="497" y="1123" class="flow-ref" text-anchor="end">10 · 11</text></g><g class="flow-node "><rect x="205" y="1217" width="300" height="61" rx="8"/><text x="355" y="1240" class="flow-title" text-anchor="middle">交付並回報</text><text x="355" y="1259" class="flow-detail" text-anchor="middle">結果、證據與未解決的風險</text></g><g class="flow-decision"><polygon points="355,1308 470,1346 355,1384 240,1346"/><text x="355" y="1351" class="flow-title" text-anchor="middle">使用者更正？</text></g><g class="flow-decision"><polygon points="355,1414 470,1452 355,1490 240,1452"/><text x="355" y="1457" class="flow-title" text-anchor="middle">還有任務？</text></g><g class="flow-term"><rect x="205" y="1520" width="300" height="40" rx="20"/><text x="355" y="1546" class="flow-title" text-anchor="middle">Session 結束 → 收尾整理</text></g><path class="flow-edge " d="M355 56 L355 86" marker-end="url(#flow-session-arrow)"/><path class="flow-edge " d="M355 162 L355 192" marker-end="url(#flow-session-arrow)"/><text x="369" y="181" class="flow-label" text-anchor="middle">是</text><path class="flow-edge " d="M355 270 L355 300" marker-end="url(#flow-session-arrow)"/><path class="flow-edge " d="M355 361 L355 391" marker-end="url(#flow-session-arrow)"/><path class="flow-edge " d="M355 469 L355 499" marker-end="url(#flow-session-arrow)"/><path class="flow-edge " d="M355 577 L355 607" marker-end="url(#flow-session-arrow)"/><path class="flow-edge " d="M355 683 L355 713" marker-end="url(#flow-session-arrow)"/><text x="369" y="702" class="flow-label" text-anchor="middle">是</text><path class="flow-edge " d="M355 791 L355 821" marker-end="url(#flow-session-arrow)"/><path class="flow-edge " d="M355 882 L355 912" marker-end="url(#flow-session-arrow)"/><path class="flow-edge " d="M355 973 L355 1003" marker-end="url(#flow-session-arrow)"/><path class="flow-edge " d="M355 1079 L355 1109" marker-end="url(#flow-session-arrow)"/><text x="369" y="1098" class="flow-label" text-anchor="middle">是</text><path class="flow-edge " d="M355 1187 L355 1217" marker-end="url(#flow-session-arrow)"/><path class="flow-edge " d="M355 1278 L355 1308" marker-end="url(#flow-session-arrow)"/><path class="flow-edge " d="M355 1384 L355 1414" marker-end="url(#flow-session-arrow)"/><text x="369" y="1403" class="flow-label" text-anchor="middle">否</text><path class="flow-edge " d="M355 1490 L355 1520" marker-end="url(#flow-session-arrow)"/><text x="369" y="1509" class="flow-label" text-anchor="middle">否</text><g class="flow-node proposal"><rect x="545" y="87.5" width="190" height="73" rx="8"/><text x="640" y="122.5" class="flow-title" text-anchor="middle">先補做上次的收尾</text><text x="640" y="141.5" class="flow-detail" text-anchor="middle">流程見下一張圖</text><text x="727" y="101.5" class="flow-ref" text-anchor="end">01 · 13</text></g><path class="flow-edge " d="M470 124 L545 124" marker-end="url(#flow-session-arrow)"/><text x="492" y="117" class="flow-label" text-anchor="middle">否</text><path class="flow-edge " d="M640 160.5 L640 231 L505 231" marker-end="url(#flow-session-arrow)"/><g class="flow-node "><rect x="545" y="600" width="190" height="90" rx="8"/><text x="640" y="635" class="flow-title" text-anchor="middle">重述需求，請使用者確認</text><text x="640" y="654" class="flow-detail" text-anchor="middle">不在線時先做可逆工作，</text><text x="640" y="671" class="flow-detail" text-anchor="middle">保留會改變目標的決策</text><text x="727" y="614" class="flow-ref" text-anchor="end">02 · 07</text></g><path class="flow-edge " d="M470 645 L545 645" marker-end="url(#flow-session-arrow)"/><text x="492" y="638" class="flow-label" text-anchor="middle">否</text><path class="flow-edge loop" d="M640 600 L640 538 L505 538" marker-end="url(#flow-session-loop)"/><g class="flow-node proposal"><rect x="545" y="1004.5" width="190" height="73" rx="8"/><text x="640" y="1039.5" class="flow-title" text-anchor="middle">記錄被推翻的假設</text><text x="640" y="1058.5" class="flow-detail" text-anchor="middle">假設、驗證、結果、證據</text><text x="727" y="1018.5" class="flow-ref" text-anchor="end">13</text></g><path class="flow-edge " d="M470 1041 L545 1041" marker-end="url(#flow-session-arrow)"/><text x="492" y="1034" class="flow-label" text-anchor="middle">否</text><path class="flow-edge loop" d="M640 1004.5 L640 752 L505 752" marker-end="url(#flow-session-loop)"/><g class="flow-node proposal"><rect x="545" y="1309.5" width="190" height="73" rx="8"/><text x="640" y="1344.5" class="flow-title" text-anchor="middle">記錄使用者更正</text><text x="640" y="1363.5" class="flow-detail" text-anchor="middle">追溯漏掉的對齊或規劃步驟</text><text x="727" y="1323.5" class="flow-ref" text-anchor="end">13</text></g><path class="flow-edge " d="M470 1346 L545 1346" marker-end="url(#flow-session-arrow)"/><text x="492" y="1339" class="flow-label" text-anchor="middle">是</text><path class="flow-edge loop" d="M735 1346 L750 1346 L750 430 L505 430" marker-end="url(#flow-session-loop)"/><path class="flow-edge loop" d="M240 1452 L16 1452 L16 330.5 L205 330.5" marker-end="url(#flow-session-loop)"/><text x="220" y="1445" class="flow-label" text-anchor="middle">是</text><path class="flow-bracket" d="M194 391 L194 1278"/><g class="flow-node "><rect x="30" y="772.5" width="150" height="124" rx="8"/><text x="105" y="807.5" class="flow-title" text-anchor="middle">Context 接近 400k</text><text x="105" y="826.5" class="flow-detail" text-anchor="middle">壓縮：去重、</text><text x="105" y="843.5" class="flow-detail" text-anchor="middle">縮小工作集，</text><text x="105" y="860.5" class="flow-detail" text-anchor="middle">保留規範、目標、</text><text x="105" y="877.5" class="flow-detail" text-anchor="middle">決策與待查</text><text x="172" y="786.5" class="flow-ref" text-anchor="end">04</text></g><path class="flow-bracket" d="M180 834.5 L194 834.5"/><text x="105" y="762.5" class="flow-label" text-anchor="middle">執行中任何時刻</text></svg></div><ul class="flow-legend" aria-label="圖例"><li><i></i>基線</li><li><i class="proposal"></i>提案（第 13 節或第 01 節）</li><li><i class="decision"></i>判斷點</li><li><i class="loop"></i>返回前面的步驟</li></ul></figure>
+<ul>
+<li><strong>三種返回：</strong>需求沒有對齊，回到「先理解，再選做法」；假設被推翻，記錄後回到「回推樹與選方法」；使用者更正，記錄後回到「理解專案與任務」。</li>
+<li><strong>壓縮：</strong>Context 接近 400k 時，在任何步驟都可能發生。壓縮後仍保留有效規範、目前目標、決策與待查事項。</li>
+<li><strong>補做收尾：</strong>宿主沒有可靠的 session 結束事件，也沒有執行收尾命令時，下次啟動先補做。</li>
+</ul>
+<h3>Session 結束時的收尾整理</h3>
+<figure class="flow-figure"><figcaption>收尾整理分成 Profile 更新與失敗經驗提煉，再整理 Note</figcaption><div class="flow-scroll"><svg class="flowchart" viewBox="0 0 760 1140" role="img" aria-labelledby="flow-closing-title flow-closing-desc"><title id="flow-closing-title">Session 結束時的收尾整理</title><desc id="flow-closing-desc">Session 結束後觸發收尾整理，讀取使用者本人的發言與任務的假設紀錄，分成兩條：Profile 更新候選經使用者確認後生效；失敗經驗沒有候選就略過，有候選則由判斷 subagent 檢查三個條件，通過後能用機制擋住的改成結構約束，其餘寫入 Note。接著整理 Note，可以升級的經確認後成為長期或專案記憶。Samsara 方法本身的問題成為 RSI 候選，不寫入記憶。</desc><defs><marker id="flow-closing-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="flow-head"/></marker><marker id="flow-closing-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="flow-head-loop"/></marker></defs><g class="flow-term"><rect x="250" y="16" width="260" height="40" rx="20"/><text x="380" y="42" class="flow-title" text-anchor="middle">Session 結束</text></g><g class="flow-node "><rect x="180" y="86" width="400" height="61" rx="8"/><text x="380" y="109" class="flow-title" text-anchor="middle">觸發收尾整理</text><text x="380" y="128" class="flow-detail" text-anchor="middle">結束事件 → 明確收尾命令 → 下次啟動補查</text><text x="572" y="100" class="flow-ref" text-anchor="end">01 · 13</text></g><g class="flow-node "><rect x="180" y="177" width="400" height="61" rx="8"/><text x="380" y="200" class="flow-title" text-anchor="middle">讀取本次 session</text><text x="380" y="219" class="flow-detail" text-anchor="middle">只採使用者本人的發言與任務的假設紀錄</text><text x="572" y="191" class="flow-ref" text-anchor="end">01 · 13</text></g><path class="flow-edge " d="M380 56 L380 86" marker-end="url(#flow-closing-arrow)"/><path class="flow-edge " d="M380 147 L380 177" marker-end="url(#flow-closing-arrow)"/><path class="flow-edge" d="M380 238 L380 258"/><path class="flow-edge" d="M122 258 L380 258"/><g class="flow-group"><rect x="12" y="274" width="220" height="289" rx="12"/><text x="26" y="294" class="flow-group-label" text-anchor="start">Profile 更新 · 01</text></g><g class="flow-node proposal"><rect x="27" y="308" width="190" height="61" rx="8"/><text x="122" y="331" class="flow-title" text-anchor="middle">辨認偏好變更</text><text x="122" y="350" class="flow-detail" text-anchor="middle">新增、更正、撤回或限定範圍</text></g><g class="flow-node proposal"><rect x="27" y="397" width="190" height="61" rx="8"/><text x="122" y="420" class="flow-title" text-anchor="middle">呈現差異</text><text x="122" y="439" class="flow-detail" text-anchor="middle">原文、候選文字與來源</text></g><g class="flow-node proposal"><rect x="27" y="486" width="190" height="61" rx="8"/><text x="122" y="509" class="flow-title" text-anchor="middle">使用者確認後生效</text><text x="122" y="528" class="flow-detail" text-anchor="middle">保存新版本，舊條目停用</text></g><path class="flow-edge " d="M122 258 L122 308" marker-end="url(#flow-closing-arrow)"/><path class="flow-edge " d="M122 369 L122 397" marker-end="url(#flow-closing-arrow)"/><path class="flow-edge " d="M122 458 L122 486" marker-end="url(#flow-closing-arrow)"/><g class="flow-node note"><rect x="27" y="597" width="190" height="95" rx="8"/><text x="122" y="620" class="flow-title" text-anchor="middle">Samsara 方法本身的問題</text><text x="122" y="639" class="flow-detail" text-anchor="middle">例如跨任務重複的對齊失敗，</text><text x="122" y="656" class="flow-detail" text-anchor="middle">成為 RSI 候選（05），</text><text x="122" y="673" class="flow-detail" text-anchor="middle">不寫入記憶</text></g><g class="flow-group"><rect x="253" y="274" width="497" height="510" rx="12"/><text x="267" y="294" class="flow-group-label" text-anchor="start">失敗經驗提煉 · 13</text><text x="736" y="294" class="flow-group-note" text-anchor="end">放在第 04 節的整理內：待決</text></g><g class="flow-decision"><polygon points="380,308 480,343 380,378 280,343"/><text x="380" y="348" class="flow-title" text-anchor="middle">有候選？</text></g><g class="flow-node proposal"><rect x="268" y="406" width="224" height="73" rx="8"/><text x="380" y="441" class="flow-title" text-anchor="middle">判斷 subagent</text><text x="380" y="460" class="flow-detail" text-anchor="middle">原因、成立條件、替代做法</text><text x="484" y="420" class="flow-ref" text-anchor="end">05 Judge</text></g><g class="flow-decision"><polygon points="380,507 500,544 380,581 260,544"/><text x="380" y="549" class="flow-title" text-anchor="middle">三題都 supported？</text></g><g class="flow-decision"><polygon points="380,609 490,644 380,679 270,644"/><text x="380" y="649" class="flow-title" text-anchor="middle">能用機制擋住？</text></g><g class="flow-node proposal"><rect x="268" y="707" width="224" height="61" rx="8"/><text x="380" y="730" class="flow-title" text-anchor="middle">寫入 Note</text><text x="380" y="749" class="flow-detail" text-anchor="middle">observation_count 只計獨立次數</text></g><path class="flow-edge " d="M380 258 L380 308" marker-end="url(#flow-closing-arrow)"/><path class="flow-edge " d="M380 378 L380 406" marker-end="url(#flow-closing-arrow)"/><text x="394" y="397" class="flow-label" text-anchor="middle">是</text><path class="flow-edge " d="M380 479 L380 507" marker-end="url(#flow-closing-arrow)"/><path class="flow-edge " d="M380 581 L380 609" marker-end="url(#flow-closing-arrow)"/><text x="394" y="600" class="flow-label" text-anchor="middle">是</text><path class="flow-edge " d="M380 679 L380 707" marker-end="url(#flow-closing-arrow)"/><text x="394" y="698" class="flow-label" text-anchor="middle">否</text><g class="flow-node proposal"><rect x="530" y="312.5" width="205" height="61" rx="8"/><text x="632.5" y="335.5" class="flow-title" text-anchor="middle">略過</text><text x="632.5" y="354.5" class="flow-detail" text-anchor="middle">不呼叫判斷 subagent</text></g><path class="flow-edge " d="M480 343 L530 343" marker-end="url(#flow-closing-arrow)"/><text x="498" y="336" class="flow-label" text-anchor="middle">否</text><g class="flow-node proposal"><rect x="530" y="513.5" width="205" height="61" rx="8"/><text x="632.5" y="536.5" class="flow-title" text-anchor="middle">留在任務紀錄</text><text x="632.5" y="555.5" class="flow-detail" text-anchor="middle">不進入記憶</text></g><path class="flow-edge " d="M500 544 L530 544" marker-end="url(#flow-closing-arrow)"/><text x="518" y="537" class="flow-label" text-anchor="middle">否</text><g class="flow-node proposal"><rect x="530" y="613.5" width="205" height="61" rx="8"/><text x="632.5" y="636.5" class="flow-title" text-anchor="middle">改成結構約束</text><text x="632.5" y="655.5" class="flow-detail" text-anchor="middle">架構 → 型別、lint → 測試</text></g><path class="flow-edge " d="M490 644 L530 644" marker-end="url(#flow-closing-arrow)"/><text x="508" y="637" class="flow-label" text-anchor="middle">是</text><g class="flow-group"><rect x="253" y="814" width="497" height="322" rx="12"/><text x="267" y="834" class="flow-group-label" text-anchor="start">Note 整理 · 04</text></g><g class="flow-node "><rect x="268" y="848" width="224" height="73" rx="8"/><text x="380" y="883" class="flow-title" text-anchor="middle">整理 Note</text><text x="380" y="902" class="flow-detail" text-anchor="middle">合併相似觀察，找反例</text><text x="484" y="862" class="flow-ref" text-anchor="end">04</text></g><g class="flow-decision"><polygon points="380,949 485,984 380,1019 275,984"/><text x="380" y="989" class="flow-title" text-anchor="middle">可以升級？</text></g><g class="flow-node "><rect x="268" y="1047" width="224" height="73" rx="8"/><text x="380" y="1082" class="flow-title" text-anchor="middle">長期或專案記憶</text><text x="380" y="1101" class="flow-detail" text-anchor="middle">依第 04 節另外確認</text><text x="484" y="1061" class="flow-ref" text-anchor="end">04</text></g><path class="flow-edge " d="M380 768 L380 848" marker-end="url(#flow-closing-arrow)"/><path class="flow-edge " d="M380 921 L380 949" marker-end="url(#flow-closing-arrow)"/><path class="flow-edge " d="M380 1019 L380 1047" marker-end="url(#flow-closing-arrow)"/><text x="394" y="1038" class="flow-label" text-anchor="middle">是</text><g class="flow-node "><rect x="530" y="953.5" width="205" height="61" rx="8"/><text x="632.5" y="976.5" class="flow-title" text-anchor="middle">留在 Note</text><text x="632.5" y="995.5" class="flow-detail" text-anchor="middle">等待更多獨立觀察</text></g><path class="flow-edge " d="M485 984 L530 984" marker-end="url(#flow-closing-arrow)"/><text x="503" y="977" class="flow-label" text-anchor="middle">否</text></svg></div><ul class="flow-legend" aria-label="圖例"><li><i></i>基線</li><li><i class="proposal"></i>提案</li><li><i class="decision"></i>判斷點</li><li><i class="note"></i>另一條流程</li></ul></figure>
+<ul>
+<li><strong>只讀兩種來源：</strong>使用者本人的發言，以及任務中寫下的假設紀錄。Agent 的摘要與只有 subagent 的對話不算。</li>
+<li><strong>沒有候選就沒有成本：</strong>本次沒有被推翻的假設，也沒有使用者更正時，不呼叫判斷 subagent。</li>
+<li><strong>待你回答：</strong>見下方<a href="#ask-session-end">問題 8</a>，以及第 13 節的<a href="#ask-failure-placement">問題 7</a>。</li>
+</ul>
+<div id="ask-session-end" class="ask-block" data-change-version="2026-11-11.1" role="region" aria-labelledby="ask-session-end-label"><div class="ask-head"><span class="ask-tag">待你回答</span><strong id="ask-session-end-label">問題 8：Session 結束的整理用什麼形式實作？</strong><span class="ask-version">新增 · v0.19</span></div>
+<p><strong>背景：</strong>圖 2 的收尾整理包含 Profile 候選（<a href="#direction">第 01 節</a>）、失敗提煉（<a href="#failure">第 13 節</a>）與 Note 整理（<a href="#memory">第 04 節</a>）。觸發方式已有提案：有可靠的 session 結束事件就用它；沒有時，用明確的收尾命令，或下次啟動時補查。整理本身用什麼形式存在，還沒決定。</p>
+<div class="ask-part"><ul class="ask-options"><li><b>A</b><span class="ask-rec">建議</span> 寫成一個 skill，hook 或收尾命令只負責呼叫它。內容一份，兩個宿主共用（<a href="#architecture">第 11 節</a>）。宿主沒有可靠的結束事件時，仍可用命令或補查呼叫。</li><li><b>B</b> 直接寫在宿主的 session 結束 hook。觸發最自動；但 hook 格式依宿主不同，要各自接線，部分宿主可能沒有可靠的結束事件。</li><li><b>C</b> 寫成每個 playbook 的最後一步。不新增元件；但沒有走 playbook 的 session 會漏掉整理，一個 session 跑多個 playbook 時會重複。</li></ul></div>
+<p>和<a href="#ask-failure-placement">問題 7</a>相關：若問題 7 選 B，這裡的整理會呼叫那個獨立 skill。</p>
+<p class="ask-how">回答方式：在本節的留言欄寫下選項代號，例如「A」。也可以寫其他做法或理由。</p>
+<div class="ask-footer"><a href="#ask-list">問題清單</a> · <a href="#current-changes">回到本輪變更 →</a></div></div>
+<h3>圖中各步驟的狀態</h3>
+<div class="table-wrap"><table><caption>每個步驟依據哪一節</caption><thead><tr><th>步驟</th><th>依據</th><th>狀態</th></tr></thead><tbody>
+<tr><td>載入常駐脈絡、理解專案與任務、先理解再選做法、回推樹與選方法、派工與執行、審查與驗證</td><td>第 02、07、08、09、10、11 節，第 12 節的整體流程</td><td><span class="summary-status">基線</span></td></tr>
+<tr><td>Context 壓縮</td><td>第 04 節</td><td><span class="summary-status mixed">部分已定</span> 400k 觸發值已定；配額是提案。</td></tr>
+<tr><td>寫下假設、記錄被推翻的假設、記錄使用者更正、查相關失敗經驗</td><td>第 07、13 節</td><td><span class="summary-status proposal">提案</span></td></tr>
+<tr><td>補做上次收尾、觸發收尾整理</td><td>第 01、13 節</td><td><span class="summary-status mixed">部分已定</span> 提煉在 session 結束時自動執行已定；補查方式是提案。</td></tr>
+<tr><td>Profile 更新</td><td>第 01 節</td><td><span class="summary-status proposal">提案</span> 觸發與確認方式見<a href="#ask-profile">問題 1</a>。</td></tr>
+<tr><td>失敗經驗提煉</td><td>第 13 節</td><td><span class="summary-status mixed">部分已定</span> 判斷 subagent 已定；放在哪裡見<a href="#ask-failure-placement">問題 7</a>。</td></tr>
+<tr><td>Note 整理與升級</td><td>第 04 節</td><td><span class="summary-status">基線</span></td></tr>
+</tbody></table></div>
+<details class="reference"><summary>文字版流程</summary><div>
+<p><strong>Session 進行中</strong></p>
+<ol>
+<li>Session 開始。檢查上次的收尾是否完成；沒有完成就先補做。</li>
+<li>載入常駐脈絡：宿主指令、工具、Profile、已採用的長期記憶。</li>
+<li>接收任務。</li>
+<li>理解專案與任務：Greenfield 或 Brownfield，建立工作基準；按需讀取專案記憶。</li>
+<li>先理解，再選做法：檢視需求、刪除、簡化；查詢相關的失敗經驗。</li>
+<li>需求沒有對齊：重述需求並請使用者確認。使用者不在線時，先做可逆工作，保留會改變目標的決策。回到第 5 步。</li>
+<li>回推樹與選方法：從 End 回推到有證據的 Origin；選原則、手冊與技能。</li>
+<li>寫下假設與驗證方式。</li>
+<li>派工與執行：查可用模型、選擇、程式檢查、派工。</li>
+<li>假設被推翻：記錄假設、驗證、結果、證據，回到第 7 步。</li>
+<li>審查與驗證：對照任務目的，分 commit 與整合兩個尺度。</li>
+<li>交付並回報結果、證據與未解決的風險。</li>
+<li>使用者更正：記錄更正並追溯漏掉的步驟，回到第 4 步。</li>
+<li>還有任務就回到第 3 步；沒有就進入收尾整理。</li>
+</ol>
+<p><strong>Session 結束時的收尾整理</strong></p>
+<ol>
+<li>觸發：Session 結束事件；沒有時用明確的收尾命令；仍沒有就在下次啟動時補做。</li>
+<li>讀取本次 session：只採使用者本人的發言與任務的假設紀錄。</li>
+<li>Profile 更新：辨認偏好變更，呈現差異，使用者確認後生效。</li>
+<li>失敗經驗：沒有候選就略過。有候選就由判斷 subagent 檢查原因、成立條件、替代做法。三題都 supported 才往下；否則留在任務紀錄。</li>
+<li>能用機制擋住的，改成結構約束；其餘寫入 Note。</li>
+<li>整理 Note：合併相似觀察，找反例。可以升級的，依第 04 節確認後成為長期或專案記憶；否則留在 Note。</li>
+<li>Samsara 方法本身的問題，成為第 05 節的 RSI 候選，不寫入記憶。</li>
+</ol></div></details>
+<div class="callout"><strong>本節是提案。</strong><p>它串接各節已寫下的內容，尚未寫入設計基線，也沒有實作。</p></div>
+</div>
+<div class="discussion" data-for="session-flow"></div></section><footer><a href="#top">回到頁首 ↑</a><p>Samsara V2 · 設計基線 v0.19 · 2026-11-11.1<br>pstack 來源：0b8e952。Harness² 來源：1cfe254。<br>留言保存於 docs/v2/html/feedback.json。提交留言不會自動啟動 AI。</p></footer></main><div id="announcement" class="toast" role="status" aria-live="polite" hidden></div></body></html>
