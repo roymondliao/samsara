@@ -40,10 +40,13 @@ Use the Python version in `.python-version` and uv. The browser tests require Ch
 ```sh
 uv sync --locked
 source .venv/bin/activate
+uv run pre-commit install
 uv run playwright install chromium
 uv run pytest
 uv run pre-commit run --all-files
 ```
+
+Install the Git hook once per clone so Gitleaks checks staged changes before each local commit. CI skips Gitleaks. To scan local history separately, run `uv run pre-commit run --hook-stage manual gitleaks-history --all-files`.
 
 See [Samsara verification](changes/2026-12-25_samsara-v2/evaluation-environment.md) for offline checks and opt-in Docker trials.
 

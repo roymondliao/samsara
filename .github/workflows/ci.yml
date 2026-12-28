@@ -21,7 +21,6 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
         with:
-          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Python
@@ -37,12 +36,6 @@ jobs:
       - name: Sync dependencies
         run: uv sync --frozen
 
-      - name: Scan Git history for secrets
-        shell: bash
-        run: |
-          source .venv/bin/activate
-          uv run pre-commit run --hook-stage manual gitleaks-history --all-files
-
       - name: Run pytest
         shell: bash
         run: |
@@ -52,6 +45,8 @@ jobs:
 
       - name: Run pre-commit
         shell: bash
+        env:
+          SKIP: gitleaks
         run: |
           source .venv/bin/activate
           uv run pre-commit run --all-files

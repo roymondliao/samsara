@@ -40,10 +40,13 @@ Coding Agent 運用專案的語言、框架與工具完成實作。Samsara 透�
 ```sh
 uv sync --locked
 source .venv/bin/activate
+uv run pre-commit install
 uv run playwright install chromium
 uv run pytest
 uv run pre-commit run --all-files
 ```
+
+每次 clone 後安裝一次 Git hook，Gitleaks 就會在本機提交前掃描暫存區的變更。CI 會略過 Gitleaks。需要另查本機歷史時，可執行 `uv run pre-commit run --hook-stage manual gitleaks-history --all-files`。
 
 離線判定與選用的 Docker 試驗見 [Samsara 驗證環境](changes/2026-12-25_samsara-v2/evaluation-environment.md)。
 
