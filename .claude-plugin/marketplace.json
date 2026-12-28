@@ -6,7 +6,8 @@
     "description": "Samsara V2 — composable tools for evidence-based agent collaboration (in development)."
   },
   "owner": {
-    "name": "Samsara contributors"
+    "name": "Roymond Liao",
+    "email": "roymond20@gmail.com"
   },
   "plugins": [
     {
@@ -15,7 +16,7 @@
       "source": "./",
       "category": "development",
       "author": {
-        "name": "Samsara contributors"
+        "name": "Roymond Liao"
       },
       "homepage": "https://github.com/roymondliao/samsara",
       "repository": "https://github.com/roymondliao/samsara",
