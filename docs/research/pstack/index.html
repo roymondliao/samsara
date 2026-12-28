@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="以 pstack 0.15.26 原始碼為依據，解析 Lauren Tan 的 agent 工程流程、驗證設計、多 agent 協調與執行邊界。">
+  <title>pstack 原始碼研究｜工程流程、驗證與多 agent 協調</title>
+  <style>
+    :root{--paper:#f6f5f0;--card:#fff;--ink:#202e36;--muted:#5d6c72;--line:#dce2dd;--green:#176954;--pale:#e9f2ec;--navy:#17313d;--gold:#a36c24;--gold-bg:#faf2e2;--radius:16px;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.85}a{color:var(--green);text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:#104738}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:5px}::selection{background:#cce6d7}.skip{position:absolute;top:-100px;left:16px;padding:8px 16px;background:white;z-index:10}.skip:focus{top:12px}.layout{max-width:1480px;margin:auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:54px;padding:38px 52px 70px}.sidebar{position:sticky;top:32px;align-self:start;max-height:calc(100vh - 64px);overflow:auto;padding-right:12px}.brand{font-family:var(--mono);font-size:28px;letter-spacing:-1.3px;font-weight:700;color:var(--navy);line-height:1.2}.brand small{display:block;font-family:inherit;font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:500;margin-top:12px}.nav-label{margin:36px 0 12px;font-size:11px;letter-spacing:1.8px;color:var(--muted)}nav a{display:flex;gap:10px;padding:7px 8px;text-decoration:none;color:var(--muted);font-size:13px;border-radius:6px;line-height:1.65}nav a:hover{background:var(--pale)}nav a[aria-current="location"]{color:var(--green);background:var(--pale);font-weight:650}nav .num{font-family:var(--mono);font-size:11px;opacity:.7;padding-top:2px}.sidebar-foot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:25px}.print-button{font:inherit;font-size:12px;color:var(--green);background:transparent;border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer;margin-top:12px}.print-button:hover{background:white}main{min-width:0;max-width:1060px}.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--green);font-weight:650}.hero{border-bottom:1px solid var(--line);padding:12px 0 32px}h1{font-size:clamp(35px,4.4vw,64px);letter-spacing:-2px;line-height:1.12;margin:16px 0 22px;font-weight:750}h1 span{display:block;font-size:clamp(22px,2.4vw,33px);letter-spacing:-.5px;font-weight:550;margin-top:16px;line-height:1.5}.lede{font-size:18px;line-height:1.95;max-width:780px;color:#3e525b}.metadata{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.pill{border:1px solid var(--line);background:#fff9;padding:4px 10px;border-radius:5px;font-size:11px;font-family:var(--mono);color:var(--muted)}.section{padding-top:50px;scroll-margin-top:24px}.section-title{display:flex;gap:14px;align-items:baseline;margin-bottom:18px}.section-title .num{font-family:var(--mono);font-size:13px;color:var(--green);font-weight:600}h2{font-size:27px;line-height:1.45;letter-spacing:-.5px;margin:0}h3{font-size:19px;margin:28px 0 10px;line-height:1.6}p{margin:12px 0}strong{font-weight:650}ul,ol{padding-left:24px;margin:12px 0}li{margin:6px 0}li::marker{color:var(--green)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.card .index{font-family:var(--mono);font-size:11px;color:var(--green)}.card h3{margin:8px 0;font-size:17px}.card p{font-size:14px;color:var(--muted);margin:0;line-height:1.85}.stat{font-family:var(--mono);font-size:34px;font-weight:600;color:var(--navy);line-height:1.3}.note{border-left:3px solid var(--green);background:var(--pale);padding:17px 22px;border-radius:0 10px 10px 0;margin:22px 0;font-size:14px}.note p{margin:3px 0}.note.caution{border-color:var(--gold);background:var(--gold-bg)}.tag{display:inline-block;font-size:10px;line-height:1.6;letter-spacing:.6px;border:1px solid currentColor;border-radius:4px;padding:1px 6px;vertical-align:middle;margin-right:6px;color:var(--green)}.tag.analysis{color:var(--gold)}.source{font-size:12px;color:var(--muted);margin-top:14px}.source a{margin-right:10px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:20px 0}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.8}caption{text-align:left;padding:16px 18px;font-size:12px;font-weight:650;color:var(--green);border-bottom:1px solid var(--line);background:#fafcf9}th,td{text-align:left;vertical-align:top;padding:13px 17px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted);background:#f0f3ef;font-weight:650}tr:last-child td{border-bottom:0}td:first-child{font-weight:550}td code{white-space:normal;overflow-wrap:anywhere}code{font-family:var(--mono);font-size:.83em;background:#eaf0eb;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}pre{background:var(--navy);color:#e0eee9;padding:23px 25px;border-radius:12px;overflow:auto;font-size:13px;line-height:1.8;margin:20px 0}pre code{font-size:inherit;background:transparent;color:inherit;padding:0;white-space:pre;overflow-wrap:normal}.flow{background:var(--navy);border-radius:var(--radius);padding:26px;color:#e3efeb;margin:24px 0}.flow-title{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:#9abfb0;margin-bottom:19px}.flow-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;list-style:none;padding:0;margin:0}.flow-steps li{position:relative;border:1px solid #52756d;border-radius:9px;padding:15px 11px;margin:0;line-height:1.6;text-align:center;font-size:13px}.flow-steps li:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:35%;color:#a0c6b6}.flow-steps strong{display:block;color:#fff;font-size:14px;margin-bottom:5px}.flow-steps span{color:#b2ccc2;font-size:11px}.flow-foot{margin:19px 0 0;border-top:1px solid #36545b;padding-top:15px;font-size:12px;color:#b6cfc5}.flow-foot b{color:white}.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.split .card{margin:12px 0}.split .card h3{font-size:18px}.steps{counter-reset:step;list-style:none;padding:0;margin:20px 0}.steps li{counter-increment:step;position:relative;padding:0 0 18px 46px;margin:0}.steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--pale);color:var(--green);font-family:var(--mono);font-size:11px;display:grid;place-items:center}.steps li strong{display:block}.steps li p{font-size:14px;color:var(--muted);margin:3px 0}.steps li:not(:last-child)::after{content:"";position:absolute;left:14px;top:34px;bottom:4px;width:1px;background:var(--line)}details{border:1px solid var(--line);border-radius:10px;background:#fff;margin:12px 0;overflow:hidden}summary{cursor:pointer;padding:15px 18px;font-size:14px;font-weight:600;line-height:1.8}summary::marker{color:var(--green)}details[open] summary{background:#eef3ed;border-bottom:1px solid var(--line)}.detail-body{padding:8px 20px 18px;font-size:14px}.detail-body .table-wrap{margin:10px 0}.small{font-size:13px;color:var(--muted)}.reading{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;padding:17px 0;border-bottom:1px solid var(--line)}.reading:last-child{border-bottom:0}.reading .num{font-family:var(--mono);font-size:12px;color:var(--green);margin-top:3px}.reading strong{display:block;font-size:15px}.reading p{margin:2px 0;font-size:13px;color:var(--muted)}footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.back-top{float:right}.sources-list{padding-left:22px;font-size:14px}.sources-list li{margin:10px 0}.sources-list small{display:block;color:var(--muted)}
+    @media(min-width:1500px){.layout{gap:65px}}
+    @media(max-width:1100px){.layout{grid-template-columns:185px minmax(0,1fr);gap:30px;padding:28px}.card{padding:17px}.flow-steps{gap:15px}.flow-steps li{padding:12px 6px}.flow-steps li:not(:last-child)::after{right:-14px}}
+    @media(max-width:820px){.layout{display:block;padding:24px}.sidebar{position:static;max-height:none;padding:0;margin-bottom:25px}.brand{font-size:22px}.brand small{display:inline;margin-left:15px}.nav-label,.sidebar-foot{display:none}nav{display:flex;overflow-x:auto;gap:7px;padding:16px 0 5px;margin-top:8px;border-bottom:1px solid var(--line)}nav a{flex:0 0 auto;font-size:12px;padding:6px 8px}nav .num{display:none}.hero{padding-top:8px}.section{padding-top:38px}h2{font-size:24px}.cards{gap:10px}.flow{padding:20px}.flow-steps{grid-template-columns:1fr;gap:20px}.flow-steps li{text-align:left;padding:12px 16px;display:flex;align-items:baseline;gap:10px}.flow-steps strong{margin:0}.flow-steps li:not(:last-child)::after{content:"↓";top:auto;right:auto;bottom:-22px;left:50%}.split{grid-template-columns:1fr;gap:0}}
+    @media(max-width:520px){.layout{padding:18px}.cards{grid-template-columns:1fr}.card{padding:19px}.lede{font-size:16px}h1{font-size:44px}.metadata{gap:6px}.pill{font-size:10px}.section-title{gap:10px}th,td{padding:11px 12px}table{min-width:520px}.note{padding:15px 17px}pre{padding:18px;font-size:11px}.flow-steps li{display:block}.flow-steps strong{margin-bottom:3px}.back-top{float:none;display:block;margin-bottom:10px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{@page{size:A4;margin:17mm}body{background:white;font-size:10pt;line-height:1.7;color:#111}.layout{display:block;max-width:none;padding:0}.sidebar,.skip,.back-top{display:none}main{max-width:none}.hero{padding-top:0}h1{font-size:35pt}h1 span{font-size:19pt}.lede{font-size:11pt}.section{padding-top:22px}h2{font-size:17pt}h3{font-size:12pt}a{color:#175e4e;text-decoration:underline}.card,.note,.flow,pre{break-inside:avoid}.table-wrap{overflow:visible}table{min-width:0;font-size:9pt}th,td{padding:7px 9px}thead{display:table-header-group}tr{break-inside:avoid}.flow{background:#f1f4f2;color:#111;border:1px solid #aaa}.flow-steps li{border-color:#aaa}.flow-steps strong,.flow-foot b{color:#111}.flow-steps span,.flow-title,.flow-foot{color:#444}pre{background:#f3f3f3;color:#111;white-space:pre-wrap}pre code{white-space:pre-wrap}.cards{gap:8px}.card{padding:14px}.source{font-size:8pt}.print-hint{display:none}details{break-inside:auto}details>summary{font-size:10pt}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到研究內容</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="研究導覽">
+      <div class="brand">pstack<small>SOURCE STUDY / 2026</small></div>
+      <p class="nav-label">閱讀目錄</p>
+      <nav aria-label="章節">
+        <a href="#overview"><span class="num">01</span>定位與核心觀念</a>
+        <a href="#architecture"><span class="num">02</span>組件與執行流程</a>
+        <a href="#skill-invocation"><span class="num">03</span>Agent 如何調用 Skills</a>
+        <a href="#playbooks"><span class="num">04</span>23 套 Playbooks</a>
+        <a href="#agents"><span class="num">05</span>多 Agent 與模型分工</a>
+        <a href="#verification"><span class="num">06</span>驗證與 Feature Map</a>
+        <a href="#long-runs"><span class="num">07</span>長任務與持久化狀態</a>
+        <a href="#shipping"><span class="num">08</span>PR 驗證與交付</a>
+        <a href="#principles"><span class="num">09</span>原則與學習迴路</a>
+        <a href="#boundaries"><span class="num">10</span>程式強制的邊界</a>
+        <a href="#portability"><span class="num">11</span>宿主與外部依賴</a>
+        <a href="#catalog"><span class="num">12</span>完整 Skills 索引</a>
+        <a href="#reading"><span class="num">13</span>閱讀路線與來源</a>
+      </nav>
+      <div class="sidebar-foot">以固定版本原始碼為主。<br>區分實作要求、程式行為與研究解讀。
+        <br><button class="print-button" type="button" id="print-button" hidden>列印 / 儲存 PDF</button>
+      </div>
+    </aside>
+    <main id="main">
+      <header class="hero" id="top">
+        <div class="eyebrow">Engineering workflows · source-based research</div>
+        <h1>pstack<span>把工程判斷，變成 Agent 可執行的流程。</span></h1>
+        <p class="lede">Lauren Tan（<code>@poteto</code>）將調查、設計、實作、驗證與交付拆成可組合的工作流程。先讓單一 agent 的工作可被驗證，再把它擴展到多 agent 平行執行。</p>
+        <div class="metadata">
+          <span class="pill">研究日期 2026-10-18</span>
+          <span class="pill">VERSION 0.15.26</span>
+          <a class="pill" href="https://github.com/cursor/plugins/commit/0b8e952052d482ee6de06deebf14d590d77b1b34">COMMIT 0b8e952</a>
+          <span class="pill">MIT LICENSE</span>
+        </div>
+      </header>
+
+      <section class="section" id="overview" aria-labelledby="overview-title">
+        <div class="section-title"><span class="num">01</span><h2 id="overview-title">先掌握它在解決什麼</h2></div>
+        <p>pstack 是疊在宿主 agent 執行環境上的<strong>工程工作流程層</strong>。它定義工作怎麼拆、何時調查、如何比較方案，以及什麼證據足以宣告完成。模型呼叫、工具權限、背景執行與雲端環境，則由 Cursor 等宿主提供。</p>
+        <div class="cards">
+          <article class="card"><div class="index">01 / VERIFY</div><h3>先證明能做對</h3><p>讓 agent 操作真實產品、重跑檢查並留下證據，降低人類逐項驗收的負擔。</p></article>
+          <article class="card"><div class="index">02 / DELEGATE</div><h3>再放大執行能力</h3><p>透過明確的 brief、獨立審查與寫入所有權，讓多位 agent 的產物可以整合。</p></article>
+          <article class="card"><div class="index">03 / ENFORCE</div><h3>把教訓寫進結構</h3><p>重複出現的錯誤，優先用架構、型別、lint、CI 與測試消除。</p></article>
+        </div>
+        <div class="note"><p><span class="tag analysis">研究解讀</span>它最有價值的部分是把「完成」改寫成有證據的契約，再用這個契約連接調查、實作、驗證與交付。</p></div>
+        <p class="small">研究方法：下載固定 commit 的公開原始碼，閱讀核心 skills、主要 playbooks 與協調／PR 監控工具。本文是靜態實作分析，沒有執行整套 pstack 工作流，也不對生產力提升幅度作實驗性結論。</p>
+        <p class="source">來源：<a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/README.md">README</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/.cursor-plugin/plugin.json">Plugin manifest</a></p>
+      </section>
+
+      <section class="section" id="architecture" aria-labelledby="architecture-title">
+        <div class="section-title"><span class="num">02</span><h2 id="architecture-title">組件與執行流程</h2></div>
+        <div class="cards">
+          <article class="card"><div class="stat">55</div><h3>Skills</h3><p>31 個工作流程 skills<br>＋ 24 個 principle skills。</p></article>
+          <article class="card"><div class="stat">23</div><h3>Playbooks</h3><p>依任務類型安排執行步驟，放在 poteto-mode 的子目錄。</p></article>
+          <article class="card"><div class="stat">2</div><h3>Agent definitions</h3><p>poteto-agent 負責委派工作；comment-sicko 審查註解。</p></article>
+        </div>
+        <p class="small">計數範圍：<code>pstack/skills/*/SKILL.md</code> 與 <code>poteto-mode/playbooks/*.md</code>。Playbooks 不另算 slash skills；Benny 內部的 automation skills 不包含在 55 個裡。</p>
+        <pre aria-label="主要目錄結構"><code>pstack/
+├── .cursor-plugin/plugin.json       插件版本與 skills / agents 路徑
+├── skills/
+│   ├── poteto-mode/
+│   │   ├── SKILL.md                 入口、路由、共同規則
+│   │   ├── playbooks/               23 套任務流程
+│   │   └── scripts/                 orch、watch-pr、check-plan 等
+│   ├── principle-*/SKILL.md         24 條工程原則
+│   └── */SKILL.md                   調查、設計、驗證等工作技能
+├── agents/                         poteto-agent、comment-sicko
+├── docs/guide/                     使用指南
+├── docs/harness/claude-code.md      宿主對應規則
+└── automations/benny/               另外設定的自動化套件</code></pre>
+        <h3 id="conceptual-layers">Principle、Playbook、Skill：三種職責</h3>
+        <p>可以從「判斷標準、任務流程、具體方法」理解這三層。它們一起描述 agent 面對某個 event／task 時，該如何選擇做法、安排工作並完成各步驟。</p>
+        <div class="table-wrap" id="layers-table"><table><caption>三層概念對照</caption><thead><tr><th scope="col">層次</th><th scope="col">定義</th><th scope="col">回答的問題</th></tr></thead><tbody>
+          <tr><td>Principle<br>判斷與品質原則</td><td>在適用情境下，說明需要注意的事項，以及約束決策與品質的標準。</td><td>該注意什麼？如何判斷做法與結果是否合理？</td></tr>
+          <tr><td>Playbook<br>任務執行流程</td><td>針對某類任務安排步驟、執行順序、條件分支與完成標準，並指定要使用的 skills。</td><td>先做什麼、再做什麼？何時切換做法？何時算完成？</td></tr>
+          <tr><td>Skill<br>可重用的操作方法</td><td>封裝具體做法，可能包含工具使用、調查或設計方法、審查流程、子流程與 agent 委派。</td><td>這一步具體怎麼完成？需要哪些工具、資料或協作？</td></tr>
+        </tbody></table></div>
+        <p><strong>Skill 的範圍比「tool 使用說明」更廣。</strong> 例如 <code>how</code> 封裝理解系統的方法；<code>architect</code> 封裝設計探索；<code>interrogate</code> 封裝審查方法。它們可以使用工具，也可以組合其他 skills，因此是可重用的能力單位，未必是不可再拆的最小單位。</p>
+        <div class="card" id="layers-example"><span class="tag analysis">教學情境</span><h3>同一個任務：修正筆記儲存失敗</h3><ul>
+          <li><strong>Principle — Fix Root Causes：</strong>找到系統最早出錯的位置，不能只掩蓋症狀。它影響 agent 如何判斷修復是否合理。</li>
+          <li><strong>Playbook — Bug fix：</strong>重現 → 調查原因 → 設計與修復 → 驗證 → 整理交付。它安排整個任務的操作順序。</li>
+          <li><strong>Skill — how：</strong>用程式探索方法理解儲存流程；依複雜度安排探索者與統整者。它提供「調查系統」這一步的具體做法。</li>
+        </ul><p>更完整的調用過程見下一章的<a href="#example-bug">修 bug 範例</a>。</p></div>
+        <h3>Principles 什麼時候採用？</h3>
+        <p>進入 <code>poteto-mode</code> 時先讀到 principles 的摘要與適用條件；執行中某個決策需要某條原則時，再讀取它的完整 <code>SKILL.md</code> 並套用。因此，principles 橫跨 playbooks 與 skills，不是一個做完就結束的前置階段。例如調查時採用 Fix Root Causes，驗證時採用 Prove It Works。</p>
+        <div class="note"><p><span class="tag analysis">架構解讀</span><strong>這是職責上的分層，不是嚴格互斥的檔案類型。</strong> pstack 的 principles 本身也包裝成 <code>SKILL.md</code>；playbooks 放在 mode 的參考目錄；skill 內也可以有自己的流程並調用其他 skills。</p><p>可以把整體理解成 <strong>playbooks × skills 的多對多組合，加上橫跨流程的 principles</strong>。同一個 skill 可被不同 playbooks 重用，同一個 playbook 也可按條件選用不同 skills。這不是只能由上往下呼叫的固定階層，使用者也能直接使用單項 skill。</p></div>
+        <p class="source">來源：<a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/SKILL.md#principles">原則索引與按需讀取</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/bug-fix.md">Bug fix</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/how/SKILL.md">how</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/architect/SKILL.md">architect</a></p>
+        <div class="flow" role="group" aria-label="從任務到交付的流程">
+          <div class="flow-title">TASK → EVIDENCE → DELIVERY</div>
+          <ol class="flow-steps">
+            <li><strong>任務入口</strong><span>/poteto-mode</span></li>
+            <li><strong>選 Playbook</strong><span>列出步驟與 todo</span></li>
+            <li><strong>調用 Skills</strong><span>調查、設計、實作</span></li>
+            <li><strong>驗證與審查</strong><span>真實介面與產物</span></li>
+            <li><strong>交付結果</strong><span>證據、PR、完成狀態</span></li>
+          </ol>
+          <p class="flow-foot"><b>未通過驗證 → 回到調查或實作。</b> Principles 橫跨各步驟；長任務另外保存狀態與決策紀錄。宿主提供模型、工具與 agent 執行環境。</p>
+        </div>
+        <p><code>/poteto-mode</code> 由收到指令的主對話執行。它選擇 playbook，把步驟原文放進 todo list，再按條件讀取其他 skills。即使跳過某一步，也要保留 <code>skip: &lt;reason&gt;</code>，讓省略的工作可見。</p>
+        <div class="table-wrap"><table><caption>入口的代表性路由規則</caption><thead><tr><th scope="col">遇到的情境</th><th scope="col">要求的行為</th></tr></thead><tbody>
+          <tr><td>非平凡修改、架構決策、確認理解</td><td>先使用 <code>how</code> 理解子系統。</td></tr>
+          <tr><td>準備寫程式</td><td>先命名資料形狀與組織結構。</td></tr>
+          <tr><td>程式設計跨函式邊界</td><td>使用 <code>architect</code> 探索設計。</td></tr>
+          <tr><td>平行切片、覆蓋、競速</td><td>使用 <code>swarm</code>；方案競賽與整合使用 <code>arena</code>。</td></tr>
+          <tr><td>有爭議的設計</td><td>交付前使用 <code>interrogate</code>。</td></tr>
+          <tr><td>UI / CLI 改動</td><td>透過匹配的 control skill 驅動真實介面。</td></tr>
+          <tr><td>長期或無人值守工作</td><td>使用 <code>show-me-your-work</code> 保存決策與證據。</td></tr>
+        </tbody></table></div>
+        <p class="note caution"><span class="tag">實作邊界</span>大部分路由與流程要求寫在 Markdown 中，由模型解讀。原始碼沒有一個中央程式把全部 playbooks 編譯成強制狀態機。</p>
+        <p class="source">來源：<a href="https://github.com/cursor/plugins/tree/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack">目錄</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/SKILL.md">poteto-mode</a></p>
+      </section>
+
+      <section class="section" id="skill-invocation" aria-labelledby="skill-invocation-title">
+        <div class="section-title"><span class="num">03</span><h2 id="skill-invocation-title">Agent 如何調用 Skills？</h2></div>
+        <p><strong>Skills 安裝在可存取的環境裡，不等於全部內容已經進入 agent 的 context。</strong> pstack 的典型用法是先啟用入口 skill，再由 agent 依任務與流程規則，逐步讀取需要的檔案。</p>
+        <div class="cards">
+          <article class="card"><div class="index">AVAILABLE</div><h3>已安裝，可以取得</h3><p>插件目錄裡有 SKILL.md、references 與 scripts。可取得檔案，不代表模型已讀過全文。</p></article>
+          <article class="card"><div class="index">IN CONTEXT</div><h3>已讀取，知道指令</h3><p>入口由宿主附加，或 agent 使用讀檔工具取得內容後，才有完整步驟可遵循。</p></article>
+          <article class="card"><div class="index">EXECUTING</div><h3>依照指令實際工作</h3><p>Agent 根據 skill 操作工具、讀程式、委派或驗證。讀過指令本身不算完成工作。</p></article>
+        </div>
+        <h3>從使用者任務到按需讀取</h3>
+        <div class="flow" role="group" aria-label="Agent 按需讀取技能的流程">
+          <div class="flow-title">ACTIVATE → ROUTE → READ → EXECUTE</div>
+          <ol class="flow-steps">
+            <li><strong>啟用入口</strong><span>使用者選 /poteto-mode</span></li>
+            <li><strong>讀取主規則</strong><span>路由與 principles 索引</span></li>
+            <li><strong>匹配任務</strong><span>讀取對應 playbook</span></li>
+            <li><strong>按條件讀取</strong><span>skill、reference、原則</span></li>
+            <li><strong>使用工具</strong><span>實作、驗證、回報證據</span></li>
+          </ol>
+          <p class="flow-foot"><b>新的證據可能改變下一步。</b> Agent 依規則與任務狀態決定要再讀哪個 skill。這個圖呈現工作流程，不代表原始碼內有一個自動執行所有節點的 scheduler。</p>
+        </div>
+        <ol class="steps">
+          <li><strong>使用者先選擇入口</strong><p>例如在 Cursor 的 slash menu 選擇 <code>/poteto-mode</code> 再輸入任務，讓宿主把入口 skill 附加到訊息。也可以直接選用某個 skill，例如 <code>/interrogate</code>。</p></li>
+          <li><strong>主 agent 取得路由規則</strong><p>讀取 <code>skills/poteto-mode/SKILL.md</code>，了解有哪些 playbooks、何時使用其他 skills，以及適用的工程原則。此時不是把所有 leaf skills 全文一次讀完。</p></li>
+          <li><strong>選一套 playbook 並讀完整步驟</strong><p>Agent 根據任務判斷是 Bug fix、Feature、Investigation 或其他類型，讀取對應的 <code>playbooks/*.md</code>，將步驟放進 todo list。Playbook 是 mode 的參考檔，不是另一個獨立 slash skill。</p></li>
+          <li><strong>遇到觸發條件，再讀取對應 skill</strong><p>需要理解系統時讀 <code>how/SKILL.md</code>；需要設計時讀 <code>architect/SKILL.md</code>。若該 skill 又指定 references 或另一個 skill，就接著取得那些內容。套用某條 principle 時，也需讀它的 leaf SKILL.md。</p></li>
+          <li><strong>照指令操作宿主工具</strong><p>Skill 可以要求查程式、執行命令、建立子 agent、驅動應用或審查產物。呼叫工具的主體仍然是 agent；Markdown 檔本身不會啟動程序。</p></li>
+          <li><strong>查核證據，再繼續或交付</strong><p>主 agent 檢查子 agent 的 diff 與證據，更新工作狀態；未通過就回到調查或修正。這些步驟仍受使用者指令、宿主權限與環境能力限制。</p></li>
+        </ol>
+        <div class="note caution"><p><strong>安裝不代表每個普通任務都會自動使用 pstack。</strong> 此版本的 <code>poteto-mode</code> 與許多 workflow skills 設有 <code>disable-model-invocation: true</code>，限制模型從技能清單自行啟動。進入 mode 後，agent 仍可依入口指令讀取其他 skill 檔案；檔案可讀取與技能可被自動發現，是不同的機制。</p><p>在 Cursor 中，普通附加只針對單則訊息；從選單使用 Option＋Enter（Windows 為 Alt＋Enter）設為 Custom Mode，會讓 mode 在後續回合持續保持於 context。具體載入方式仍由宿主決定。</p></div>
+        <h3>「調用 skill」和「啟動子 agent」也要分開</h3>
+        <div class="table-wrap"><table><caption>三種不同動作</caption><thead><tr><th scope="col">動作</th><th scope="col">實際發生的事</th><th scope="col">是否一定產生新 Agent？</th></tr></thead><tbody>
+          <tr><td>讀取 SKILL.md</td><td>目前 agent 取得新的工作指令與參考資料。</td><td>不一定。可以在同一個 context 裡繼續執行。</td></tr>
+          <tr><td>Skill 要求委派</td><td>Agent 使用宿主的 Task／Agent 工具，給子 agent 範圍、模型、檔案路徑與驗證標準。</td><td>會。它是一個另外委派的執行工作。</td></tr>
+          <tr><td>執行輔助腳本</td><td>Agent 呼叫 shell 或其他工具執行 scripts，例如更新 orch 帳本。</td><td>不會因為跑腳本就自動產生子 agent。</td></tr>
+        </tbody></table></div>
+        <p>一般 delegate 使用 <code>poteto-agent</code> wrapper。父 agent 提供 <code>poteto-mode/SKILL.md</code> 的絕對路徑與具體 brief；子 agent 開工前自行讀取 mode，套用原則時再讀 leaf skill。不要假設它已取得主 agent 全部的對話與技能內容。<code>how</code>、<code>arena</code>、<code>interrogate</code> 等專用流程則遵循自己的委派設定。</p>
+
+        <h3 id="example-bug">例子 A：修正「儲存後重新整理，筆記消失」</h3>
+        <p class="small"><span class="tag analysis">教學情境</span>以下是依原始碼規則推演的範例，不是實際執行紀錄。假設專案已有可啟動的筆記應用與驗證 driver。</p>
+        <pre><code>/poteto-mode 筆記顯示儲存成功，但重新整理後消失。
+請先重現，再修正，並留下驗證證據。</code></pre>
+        <div class="table-wrap"><table><caption>任務狀態如何決定下一份要讀的指令</caption><thead><tr><th scope="col">階段</th><th scope="col">讀取／調用</th><th scope="col">實際工作與判斷</th></tr></thead><tbody>
+          <tr><td>1. 分類</td><td><code>poteto-mode/SKILL.md</code><br><code>playbooks/bug-fix.md</code></td><td>將任務判斷為缺陷修復，建立對應 todo，先做重現。</td></tr>
+          <tr><td>2. 重現</td><td>匹配的 control skill／專案 verification skill</td><td>建立筆記、按儲存、重新整理，記錄動作與資料消失的結果。工具或驗證能力不存在時，要先處理缺口。</td></tr>
+          <tr><td>3. 找原因</td><td><code>how/SKILL.md</code><br><code>why/SKILL.md</code><br>適用的 root-cause principle</td><td>理解 UI → API → 儲存層的路徑，查回歸歷史；用執行證據區分「沒送出」、「送出失敗」與「寫入後讀錯來源」等假設。</td></tr>
+          <tr><td>4. 決定設計</td><td>視範圍讀 <code>architect/SKILL.md</code></td><td>若修復需要改動函式邊界，先探索設計；若只在既有函式內修正錯誤邏輯，這個條件式步驟可不觸發。</td></tr>
+          <tr><td>5. 委派修復</td><td><code>poteto-agent</code>；有便宜測試路徑時讀 <code>tdd/SKILL.md</code></td><td>提供根因證據、可改檔案、修復契約與重現方法。子 agent 重新讀取 mode，再執行工作；測試先失敗後通過。</td></tr>
+          <tr><td>6. 驗證與交付</td><td>同一個驗證 driver<br><code>principle-prove-it-works/SKILL.md</code><br><code>playbooks/opening-a-pr.md</code></td><td>主 agent 檢查 diff，再跑同一條「儲存 → 重新整理 → 重開」路徑，確認內容仍在；最後按流程整理變更與 PR。</td></tr>
+        </tbody></table></div>
+        <p><strong>這個例子的選擇依據：</strong>使用者的缺陷描述決定 Bug fix playbook；調查需求觸發 how／why；修復範圍決定是否進入 architect；是否有便宜的本機測試路徑，決定 tdd 的使用。Agent 不必先讀完所有 55 個 skills 才開始。</p>
+
+        <h3 id="example-feature">例子 B：新增「筆記標籤與篩選」</h3>
+        <p class="small"><span class="tag analysis">教學情境</span>假設這是既有應用的一項新功能，需要改動資料模型、查詢與 UI。以下聚焦 skill 的調用關係，實際驗證與委派範圍仍要依專案判斷。</p>
+        <pre><code>/poteto-mode 為筆記加入標籤與篩選功能。
+使用者要能新增標籤，並依標籤找到筆記。</code></pre>
+        <ol class="steps">
+          <li><strong>主 agent：選 Feature → 讀 how</strong><p>讀取 <code>playbooks/feature.md</code>，接著用 how 理解筆記資料、查詢與 UI。這些調查結果成為設計輸入。</p></li>
+          <li><strong>Architect：再讀 Arena</strong><p>Feature 要求平行設計探索。Architect 先從使用方式推導介面，再依 arena 流程比較至少兩個結構不同的候選。範例方向可以是筆記內的標籤集合，或獨立標籤實體與關聯；適合哪個要由需求與系統限制決定。</p></li>
+          <li><strong>Arena：產生候選 → 交叉審查 → 整合 → 驗證</strong><p>候選在各自的位置產出設計，完成後由 cross-judge 與主 agent 比較。選定底稿並整合有價值的部分，再回到 architect 按 sketch 實作。</p></li>
+          <li><strong>主 agent：寫 checkpoint → 委派實作</strong><p>先決定 schema 或 API 等阻塞步驟、獨立工作線與共享狀態。這是一個相互耦合的功能，交給單一 owner 承擔整體 diff；再依流程切分安全的工作。實作仍有多種合理形狀時，Feature 規則要求再次使用 arena。</p></li>
+          <li><strong>驗證功能 → 有爭議時 Interrogate → 整理交付</strong><p>從真實 UI 新增標籤、依標籤篩選、重新整理並確認持久化。若設計有爭議，才依觸發規則加入 interrogate；提交與審查前還要遵循 mode 的清理要求。</p></li>
+        </ol>
+        <pre aria-label="新功能的技能調用關係"><code>主對話：poteto-mode
+  └─ Feature playbook
+      ├─ how → 理解既有系統
+      ├─ architect
+      │   └─ arena → 候選設計 → cross-judge → 整合與驗證
+      ├─ 實作委派 → poteto-agent，或依條件再用 arena
+      ├─ control / verify skill → 真實產品驗證
+      ├─ interrogate（設計有爭議時）
+      └─ Opening a PR
+
+任何步驟套用 principle → 讀取該 principle 的 SKILL.md</code></pre>
+        <div class="note"><p><span class="tag analysis">理解重點</span>這棵樹表示指令與工作流程的依賴，不代表每一層都是新 agent。真正開子 agent 的地方，由各 skill 的委派規則與宿主能力決定。Skill 也可能再調用 skill，因此入口一次啟用後，可以逐步形成多層工作流程。</p></div>
+        <p class="source">來源：<a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/SKILL.md">入口、觸發條件與按需讀取</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/README.md#usage">入口附加與 Custom Mode</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/agents/poteto-agent.md">子 agent 載入契約</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/bug-fix.md">Bug fix</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/feature.md">Feature</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/architect/SKILL.md">Architect</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/arena/SKILL.md">Arena</a></p>
+      </section>
+
+      <section class="section" id="playbooks" aria-labelledby="playbooks-title">
+        <div class="section-title"><span class="num">04</span><h2 id="playbooks-title">23 套 Playbooks，各自有完成契約</h2></div>
+        <p>Playbook 的差異包含調查方法、驗證標準與交付邊界。同樣是修改程式，新功能、修 bug 與重構需要的證據並不相同。</p>
+        <div class="table-wrap"><table><caption>Playbook 全覽</caption><thead><tr><th scope="col">類別</th><th scope="col">Playbooks</th><th scope="col">工作重點</th></tr></thead><tbody>
+          <tr><td>理解與診斷 · 3</td><td>Investigation<br>Runtime forensics<br>Trace forensics</td><td>回答唯讀問題、觀察執行中的症狀、分析已擷取的 profiling artifact。</td></tr>
+          <tr><td>產品改動 · 5</td><td>Bug fix · Feature · Refactoring<br>Prototype · Visual parity</td><td>分別處理缺陷、新行為、行為保持、拋棄式探索與視覺一致性。</td></tr>
+          <tr><td>效能 · 2</td><td>Perf issue · Hillclimb</td><td>前者是一次性的改善；後者持續針對同一指標實驗。</td></tr>
+          <tr><td>Agent 流程 · 2</td><td>Authoring a skill · Eval</td><td>編寫技能，以及盲測技能／提示詞變更的效果。</td></tr>
+          <tr><td>PR 與交付 · 3</td><td>Opening a PR · Babysit · Shipping</td><td>建立可讀的變更、推進到 merge-ready、獨立驗證並合併。</td></tr>
+          <tr><td>長期執行 · 4</td><td>Autonomous run · Orchestrate<br>Autopilot-full · Autopilot-stack</td><td>從單一長任務到多工作單位與 PR stack 的協調。</td></tr>
+          <tr><td>規劃與恢復 · 3</td><td>Multi-phase plan<br>Session pickup · Pause safely</td><td>多階段工作、接手先前進度、安全暫停。</td></tr>
+          <tr><td>環境整理 · 1</td><td>Worktree cleanup</td><td>檢查後清理可回收的 worktrees 與過期 simulators。</td></tr>
+        </tbody></table></div>
+        <div class="split">
+          <article class="card"><h3>Bug fix：同一條路徑，先紅後綠</h3><ol><li>自己在匹配的介面重現問題。</li><li>建立假設，用執行證據排除原因。</li><li>確認機制後設計與委派修復。</li><li>在同一介面確認原本重現路徑通過。</li><li>有便宜的本機測試路徑時，保留先失敗、後修正的歷史。</li></ol><p>「可能有幫助」的防禦性修改不自動留下；被證據推翻的假設，其修改應撤回。</p></article>
+          <article class="card"><h3>Refactoring：先固定行為，再移動結構</h3><ol><li>先寫 characterization test、snapshot 或 equivalence harness。</li><li>命名目標結構，先刪除冗餘。</li><li>小步移動，持續保持行為基準通過。</li><li>在真實產物上比較新舊行為。</li><li>檢查閱讀負擔是否下降。</li></ol><p>Type check 與 lint 不算行為基準。沒有降低閱讀負擔的重構應撤回。</p></article>
+        </div>
+        <details><summary>Feature 與 Eval 的額外細節</summary><div class="detail-body">
+          <h3>Feature 的 throughput checkpoint</h3><p>實作前明列四件事：先完成哪些阻塞步驟、有哪些獨立工作線、共享可變狀態如何處理、最小安全切分是什麼。若單一 worker 最適合，也要說明理由。多種結構都可行時，使用 arena 探索。</p>
+          <h3>Eval 的盲測設計</h3><p>候選 agent 看到的檔名、目錄與提示詞不能洩漏評測情境，也不知道有其他候選。Judge 可知道自己在評分，但看不到候選模型名稱。遵循流程與否，從實際 transcript 開檔紀錄及產物判斷，不採信候選自述。</p>
+        </div></details>
+        <p class="source">來源：<a href="https://github.com/cursor/plugins/tree/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks">全部 playbooks</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/bug-fix.md">Bug fix</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/refactoring.md">Refactoring</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/feature.md">Feature</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/eval.md">Eval</a></p>
+      </section>
+
+      <section class="section" id="agents" aria-labelledby="agents-title">
+        <div class="section-title"><span class="num">05</span><h2 id="agents-title">多 Agent：分工、比較與獨立判斷</h2></div>
+        <p>收到 <code>/poteto-mode</code> 的主對話掌握 playbook、todo 與委派。一般實作或輔助工作使用 <code>poteto-agent</code>，開始前必須完整讀取 mode 的規則；特殊工作流程則依自己的規定選擇 agent 類型。</p>
+        <div class="table-wrap"><table><caption>容易混淆的六個 skills</caption><thead><tr><th scope="col">Skill</th><th scope="col">回答的問題</th><th scope="col">方法與產物</th></tr></thead><tbody>
+          <tr><td><code>how</code></td><td>系統怎麼運作？</td><td>簡單問題由一位 explainer 處理；複雜問題拆成 2–4 個探索角度，再統整架構與執行流程。</td></tr>
+          <tr><td><code>why</code></td><td>為什麼當初這樣設計？</td><td>以程式與 git 歷史為錨點，搜尋可用的議題、文件、聊天、觀測與分析資料；區分事實、推論與未知。</td></tr>
+          <tr><td><code>architect</code></td><td>應該採用什麼介面與結構？</td><td>從呼叫端用法推導型別與簽名，透過 arena 探索至少兩種結構，再依選定的 sketch 實作。</td></tr>
+          <tr><td><code>arena</code></td><td>同一題有哪些好的做法？</td><td>多個候選、交叉評分、選底稿，再整合其他候選有價值的部分。</td></tr>
+          <tr><td><code>swarm</code></td><td>如何平行覆蓋或競速？</td><td>先宣告切片或競賽規則，再彙整 PASS、ISSUES、BLOCKED 與證據。</td></tr>
+          <tr><td><code>interrogate</code></td><td>這個改動哪裡可能錯？</td><td>不同模型獨立審查，主審分成 Act on、Consider、Noted、Dismissed，不自動套用所有建議。</td></tr>
+        </tbody></table></div>
+        <h3>Arena：產生多個答案後，仍要做工程判斷</h3>
+        <ol class="steps">
+          <li><strong>Frame</strong><p>先定義產物與 3–6 個可評分標準。候選看到相同任務；評分標準留給評審。</p></li>
+          <li><strong>Fan out</strong><p>各候選使用獨立輸出位置，避免共同寫入。</p></li>
+          <li><strong>Cross-judge / Pick</strong><p>全部候選完成後才交叉審查。主 agent 也要完整讀過每份產物，逐項比較。</p></li>
+          <li><strong>Graft</strong><p>選一份作底稿，手動整合其他候選的少量優點，保持設計一致。</p></li>
+          <li><strong>Verify</strong><p>驗證整合後的產物。若候選分歧過大，回到題目定義重新探索。</p></li>
+        </ol>
+        <h3>Swarm：每份回報都要能定位到工作與證據</h3>
+        <p>寫檔案的 worker 需要獨立輸出位置。驗證工作明列 SHA；量測工作還要定義樣本數、樣本意義與順序。缺少必要 SHA 或方法的回報會被丟棄並重派一次，仍不完整就記為 coverage gap。缺口不算通過。Swarm 預設使用 cloud workers，只有需要本機資源時才改用 local。</p>
+        <h3>模型設定是角色映射</h3>
+        <p><code>/setup-pstack</code> 偵測可用模型，將設定寫入 <code>~/.cursor/rules/pstack-models.mdc</code>。這個版本預設程式實作偏向 <code>grok-4.7-xhigh-fast</code>，文字與判斷偏向 <code>claude-opus-5-5-xhigh</code>，設計與審查 panel 使用兩個模型家族。實際派工會按任務調整推理強度與速度。</p>
+        <div class="note caution"><p><strong>Budget 的意思是推理強度。</strong> <code>small / medium / large / unlimited</code> 對應 reasoning effort，並非硬性金額或 token 上限。Panel 清單長度會影響啟動的 agent 數量；<code>auto</code> 與 <code>inherit-parent</code> 在這份映射中都代表沿用主對話模型。</p></div>
+        <p class="source">來源：<a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/agents/poteto-agent.md">poteto-agent</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/how/SKILL.md">how</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/why/SKILL.md">why</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/architect/SKILL.md">architect</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/arena/SKILL.md">arena</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/swarm/SKILL.md">swarm</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/interrogate/SKILL.md">interrogate</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/setup-pstack/SKILL.md">setup-pstack</a></p>
+      </section>
+
+      <section class="section" id="verification" aria-labelledby="verification-title">
+        <div class="section-title"><span class="num">06</span><h2 id="verification-title">驗證與 Feature Map：讓 Agent 能證明成果</h2></div>
+        <p><code>/create-verification-skill</code> 先從程式庫辨認真實使用介面、啟動方式、既有自動操作工具、可擷取的證據與實例隔離方式，再產生專案自己的驗證 skill。</p>
+        <pre aria-label="專案驗證技能目錄"><code>.cursor/skills/verify-&lt;app&gt;/
+├── SKILL.md             啟動、健康檢查、操作、證據、清理
+├── features/
+│   ├── README.md        功能索引
+│   ├── feature-a.md     操作入口、步驟、結果與注意事項
+│   └── feature-b.md
+└── 必要的輔助腳本</code></pre>
+        <div class="table-wrap"><table><caption>產生的驗證流程必須包含什麼</caption><thead><tr><th scope="col">部分</th><th scope="col">要求</th></tr></thead><tbody>
+          <tr><td>Launch</td><td>確切啟動命令、migrations、seed data、可用狀態與 teardown。程序有回應不代表應用已可使用。</td></tr>
+          <tr><td>Doctor</td><td>檢查程序、版本、port 所有權與授權。操作異常時先確認環境。</td></tr>
+          <tr><td>Drive</td><td>真實 selectors、CLI 指令或 API 操作。優先採用穩定的語意標記。</td></tr>
+          <tr><td>Evidence</td><td>記錄動作及其結果，也驗證檔案、資料列、訊息等副作用。</td></tr>
+          <tr><td>Cleanup</td><td>清理由本次啟動的程序與暫存狀態；保留驗證證據。</td></tr>
+          <tr><td>Helpers</td><td>腳本可執行，且 skill 內有明確的呼叫方法。</td></tr>
+        </tbody></table></div>
+        <h3>Feature Map 以使用者行為為單位</h3>
+        <p>每個功能檔描述：有哪些 sub-features、使用者如何到達、如何用 harness 操作，以及哪些前提或假象容易讓驗證誤判。初次產生通常從 3–5 個主要功能開始。</p>
+        <div class="card"><span class="tag">範例</span><h3>「建立筆記」的完成證據</h3><p>從工具列按鈕、鍵盤快捷鍵或 CLI 進入 → 輸入標題與內容 → 儲存 → 回到清單 → 重新開啟 → 確認內容仍存在。取消草稿也要確認不會產生筆記。單獨看到「已儲存」提示，不足以證明持久化正常。</p></div>
+        <p>產生器必須自己完整跑一次 launch → doctor → drive 一個 mapped feature → capture evidence → cleanup，並在清理後確認證據仍在。<strong>沒有執行過的 verification skill，只能算草稿。</strong></p>
+        <div class="split">
+          <article class="card"><h3>維護驗證地圖</h3><p><code>maintain-verification-skill</code> 先派 source readers 查每個功能，再由 coordinator 操作所有功能。只修改驗證 skill 自己的目錄。文件漂移、harness 缺口與產品 regression 必須區分，產品 bug 另行回報。</p></article>
+          <article class="card"><h3>形式驗證</h3><p><code>create-formal-verification-skill</code> 挑選高風險 invariant，選擇適合的 model checker 或 verifier，明列 bounds 與 assumptions。必須用破壞版本證明檢查會失敗，不能為了通過而弱化性質。</p></article>
+        </div>
+        <div class="note"><span class="tag analysis">研究解讀</span>Feature Map 是 agent 與產品之間可重用的驗證介面。下一位 agent 可以依照固定路徑重做檢查，不必重新摸索整個產品。</div>
+        <p class="source">來源：<a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/create-verification-skill/SKILL.md">create-verification-skill</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/create-verification-skill/references/feature-map-example/create-note.md">筆記功能範例</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/maintain-verification-skill/SKILL.md">maintenance</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/create-formal-verification-skill/SKILL.md">formal verification</a></p>
+      </section>
+
+      <section class="section" id="long-runs" aria-labelledby="long-runs-title">
+        <div class="section-title"><span class="num">07</span><h2 id="long-runs-title">長任務：把進度移出聊天記憶</h2></div>
+        <div class="table-wrap"><table><caption>長任務模式的差別</caption><thead><tr><th scope="col">模式</th><th scope="col">適用範圍</th><th scope="col">完成與權責</th></tr></thead><tbody>
+          <tr><td>Autonomous run</td><td>單一長任務</td><td>反覆朝可檢查的完成條件前進，保留有證據的改善。</td></tr>
+          <tr><td>figure-it-out（skill）</td><td>沒有合適 playbook 的大型工作</td><td>先設計專用流程、驗證方式與決策紀錄。</td></tr>
+          <tr><td>Orchestrate</td><td>跨多日、多工作單位與 PR stacks</td><td>由持續性的 coordinator 撰寫 brief、管理 queue、驗證與整合進度。</td></tr>
+          <tr><td>Autopilot-full</td><td>相互獨立的 PR queue</td><td>每個 PR 有 owner；root 的獨立驗證通過後，在授權範圍內合併。</td></tr>
+          <tr><td>Autopilot-stack</td><td>有依賴或需要使用者審查的變更</td><td>交付線性 PR stack，最後合併由使用者負責。</td></tr>
+        </tbody></table></div>
+        <h3>Orchestrate 的協調方式</h3>
+        <p>Coordinator 負責 brief、排程與判斷。只有工作量超過單一 coordinator 能處理的程度，才增加 track sub-coordinator。先推一個單位走完整個 pilot，驗證工作切分與驗證流程，再以 rolling window 擴大平行度。</p>
+        <p>完成通知先進 inbox，在關鍵工作結束、track rollup、watcher wake 或報告前批次 drain。它避免每位 worker 一回報，就打斷 coordinator 正在進行的設計或 stack 操作。</p>
+        <details><summary>一份完整 worker brief 需要哪些欄位？</summary><div class="detail-body"><pre><code>GOAL         陌生 agent 也能理解的目標
+SCOPE        可寫／不可寫路徑與獨占 branch 或 worktree
+CONTEXT      檔案、PR 與上游成果
+ACCEPTANCE   一條一條可檢查的完成標準
+VERIFY       確切驗證命令、control skill 與已知限制
+TIMEBOX      執行時間範圍，超時交回部分結果
+FORBIDDEN    不可做的操作與範圍
+REPORT       狀態、branch、SHA、PR、證據與偏離事項
+STANDING     持續性指令</code></pre><p>Cloud workers 無法讀取本機 store，因此 brief 必須帶齊必要資訊或指向 repository 中的檔案。短小工作可壓縮模板，但目標、範圍、驗證命令與回報形狀仍需存在。</p></div></details>
+        <div class="table-wrap"><table><caption>持久化 Store 的資料模型</caption><thead><tr><th scope="col">檔案</th><th scope="col">責任</th></tr></thead><tbody>
+          <tr><td><code>preferences.md</code></td><td>每次委派應攜帶的持續性指令。</td></tr>
+          <tr><td><code>overview.md</code></td><td>持久化的 PR 與議題紀錄，採追加方式。</td></tr>
+          <tr><td><code>units.tsv</code></td><td>工作單位、track、狀態、branch、PR、SHA、brief 路徑。</td></tr>
+          <tr><td><code>ledger.tsv</code></td><td>驗證結果、證據、驗證者與時間，以 PR＋SHA 查詢。</td></tr>
+          <tr><td><code>frontier.json</code></td><td>PR 順序、branch、head SHA、generation、最底層尚未合併的 PR。</td></tr>
+          <tr><td><code>inbox/</code></td><td>worker 完成事件的指標。</td></tr>
+          <tr><td><code>gates.md</code></td><td>需人類決定的事項。</td></tr>
+          <tr><td><code>decisions.tsv</code></td><td>選擇、理由、證據指標與結果。</td></tr>
+          <tr><td><code>status.md</code></td><td>從狀態表推導的摘要。</td></tr>
+        </tbody></table></div>
+        <h3>真正落在程式裡的機制</h3>
+        <p><code>orch/store.ts</code> 使用檔案鎖、暫存檔加 rename 的原子寫入，以及固定格式的 TSV／JSON。<code>ledger check</code> 必須找到相同 PR 與 SHA 的紀錄，找不到就回報 <code>NOT-VERIFIED</code>。新 head 不會因為舊 head 曾被驗證，就自動取得通過紀錄。</p>
+        <div class="note caution"><p><strong>帳本保存判斷，沒有自行證明判斷。</strong> <code>evidence</code> 是字串欄位；CLI 不會替你重跑產品驗證。同一 PR＋SHA 的紀錄可以被後續 record 更新。<code>orch</code> 也不負責 spawn、等待或喚醒 agent，這些仍由 coordinator 與宿主執行。</p></div>
+        <p><code>show-me-your-work</code> 另外定義 append-only 決策紀錄：錯誤紀錄以新列更正，保留歷史。結束時要對照 transcript 查核，再由不同模型家族審查證據缺口。這是流程要求，與可更新的 verification ledger 是兩種不同資料。</p>
+        <p class="source">來源：<a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/orchestrate.md">Orchestrate</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/scripts/orch/store.ts">store.ts</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/figure-it-out/SKILL.md">figure-it-out</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/show-me-your-work/SKILL.md">決策紀錄</a></p>
+      </section>
+
+      <section class="section" id="shipping" aria-labelledby="shipping-title">
+        <div class="section-title"><span class="num">08</span><h2 id="shipping-title">PR：綠燈、驗證與合併是不同階段</h2></div>
+        <div class="split">
+          <article class="card"><h3>Babysit → Merge-ready</h3><p>處理 CI、衝突與 review threads。先宣告模式：<code>drive</code> 持續推進、<code>background</code> 背景分流、<code>threads-only</code> 只處理討論、<code>check</code> 單次狀態查詢。</p></article>
+          <article class="card"><h3>Shipping → Verified landing</h3><p>非作者的 agent 在真實介面驗證每個 PR。從 stack 底部走到第一個未通過的位置，只合併連續已驗證的部分。</p></article>
+        </div>
+        <p>Shipping 要求 verdict 出自沒有寫該程式的 agent。CI 綠燈與 bot approval 都不足以取代真實行為驗證。合併後還要回讀 forge 狀態，確認真的 merged 到 trunk；排入 merge queue 並不等於已完成。</p>
+        <h3>驗證過的程式，後來又改了怎麼辦？</h3>
+        <p>Orchestrate 的 ledger 以精確 SHA 查紀錄。Shipping 則另有較細的沿用規則：比較 verdict SHA 與目前 head 的 patch-id，必要時比較 build output 或重跑受影響的 lanes。測試、文件或 lint 設定改動也需要自己的新檢查；沒有 build output 可供比較的 lane 不能靠這條規則省略重跑。</p>
+        <p><code>autopilot-full</code> 規定完整 swarm 在 code-ready head 跑一次，重大變更才重跑完整 swarm；小修或 rebase 需要新 head 的 verifier 與 CI。每條 branch 有一位 writer，root 將已證實的問題交給 owner 修正。<code>autopilot-stack</code> 由 root 管理 stack 拓樸，使用者負責 landing。</p>
+        <p class="source">來源：<a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/babysit.md">Babysit</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/shipping.md">Shipping</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/autopilot-full.md">Autopilot-full</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/autopilot-stack.md">Autopilot-stack</a></p>
+      </section>
+
+      <section class="section" id="principles" aria-labelledby="principles-title">
+        <div class="section-title"><span class="num">09</span><h2 id="principles-title">工程原則與學習迴路</h2></div>
+        <p>24 條 principles 的共同方向，是讓程式更容易被正確修改。Mode 在起始階段讀取原則索引，實際套用某條原則時，再完整讀取對應 leaf skill。</p>
+        <div class="table-wrap"><table><caption>24 條原則的分組</caption><thead><tr><th scope="col">分類</th><th scope="col">數量</th><th scope="col">主要方向</th></tr></thead><tbody>
+          <tr><td>Core</td><td>10</td><td>先刪再加、先選資料結構、降低閱讀負擔、挑戰反覆失敗的前提、建造可重跑的工具。</td></tr>
+          <tr><td>Architecture</td><td>6</td><td>建模 domain、集中邊界驗證、用型別排除非法狀態、冪等操作、消除多餘共享狀態。</td></tr>
+          <tr><td>Verification</td><td>5</td><td>驗證真實產物、修根因、小單位逐步驗證、測行為、解釋量測數字。</td></tr>
+          <tr><td>Delegation</td><td>2</td><td>保護 context window、可逆工作主動推進。</td></tr>
+          <tr><td>Meta</td><td>1</td><td>把教訓編碼到結構中。</td></tr>
+        </tbody></table></div>
+        <details><summary>展開完整 24 條 principles 名稱</summary><div class="detail-body">
+          <p><strong>Core（10）</strong></p><ul><li>Laziness Protocol</li><li>Foundational Thinking</li><li>Redesign from First Principles</li><li>Attack the Premise</li><li>Subtract Before You Add</li><li>Minimize Reader Load</li><li>Outcome-Oriented Execution</li><li>Experience First</li><li>Exhaust the Design Space</li><li>Build the Lever</li></ul>
+          <p><strong>Architecture（6）</strong></p><ul><li>Model the Domain</li><li>Boundary Discipline</li><li>Type System Discipline</li><li>Make Operations Idempotent</li><li>Migrate Callers Then Delete Legacy APIs</li><li>Separate Before Serializing Shared State</li></ul>
+          <p><strong>Verification（5）</strong></p><ul><li>Prove It Works</li><li>Fix Root Causes</li><li>Sequence Work into Verifiable Units</li><li>Test Behavior, Not Implementation</li><li>Explain the Number</li></ul>
+          <p><strong>Delegation（2）</strong></p><ul><li>Guard the Context Window</li><li>Never Block on the Human</li></ul>
+          <p><strong>Meta（1）</strong></p><ul><li>Encode Lessons in Structure</li></ul>
+        </div></details>
+        <h3>Correct：重複錯誤應升級成結構約束</h3>
+        <ol class="steps"><li><strong>先改架構</strong><p>狀態只有一位 owner、同一工作有一條受支援路徑、清單有單一來源，刪掉容易被複製的舊做法。</p></li><li><strong>再加型別、lint 或 CI</strong><p>讓錯誤狀態無法表示，或讓錯誤模式被明確阻擋。錯誤訊息應指出正確做法。</p></li><li><strong>用行為測試證明</strong><p>檢查要能抓到真實的歷史錯誤，避免只是在重述實作。</p></li><li><strong>最後才寫文件與 Agent rules</strong><p>保留需要判斷的內容。規則表應記錄每條規則由什麼機制強制執行。</p></li></ol>
+        <h3>Reflect：從對話學到可重用的流程</h3>
+        <p><code>/reflect</code> 由 judgment、tooling、divergent 三個角度閱讀目前 transcript，再統整為 Accepted、Rejected、Backlog。可用程式機制更可靠地強制執行的項目，移到結構性改善的 backlog。Accepted skill edits 要先取得批准才套用，並非背景自動改寫全部規則。</p>
+        <div class="note"><span class="tag analysis">研究解讀</span><code>correct</code> 主要改善 repository 的可犯錯空間；<code>reflect</code> 主要改善未來 agent 使用的工作流程。兩者都把反覆失誤視為系統可以改善的訊號。</div>
+        <p class="source">來源：<a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/SKILL.md#principles">原則索引</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/correct/SKILL.md">correct</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/reflect/SKILL.md">reflect</a></p>
+      </section>
+
+      <section class="section" id="boundaries" aria-labelledby="boundaries-title">
+        <div class="section-title"><span class="num">10</span><h2 id="boundaries-title">哪些由程式強制，哪些仍靠 Agent 遵循？</h2></div>
+        <p>閱讀這套 harness 時，應把「規格寫了什麼」與「程式會擋下什麼」分開。嚴格的 Markdown 指令可以提高行為一致性，但不等於所有要求都有 runtime enforcement。</p>
+        <div class="table-wrap"><table><caption>執行邊界對照</caption><thead><tr><th scope="col">能力</th><th scope="col">機制</th><th scope="col">實際邊界</th></tr></thead><tbody>
+          <tr><td>路由、設計探索、獨立審查</td><td>Markdown skills / playbooks</td><td>依賴模型正確載入與遵循。</td></tr>
+          <tr><td>Context 管理</td><td>分段、scope 與委派規範</td><td>核心套件沒有硬性 token 配額控制器。</td></tr>
+          <tr><td>任務與驗證狀態</td><td><code>orch</code></td><td>檢查欄位、key、紀錄與互斥寫入；不自行判斷證據語意。</td></tr>
+          <tr><td>PR 監控</td><td><code>watch-pr</code></td><td>查詢 CI、衝突、review 與 queue 狀態；不替代產品行為驗證。</td></tr>
+          <tr><td>多 PR 計畫格式</td><td><code>check-plan.mjs</code></td><td>檢查區塊、驗證欄位與證據標記；不判斷證據內容是否正確。</td></tr>
+          <tr><td>產品行為</td><td>專案 verification skill 與 driver</td><td>品質取決於真實環境、操作路徑與 assertions。</td></tr>
+        </tbody></table></div>
+        <p>例如 <code>check-plan.mjs</code> 針對 Multi-phase plan 格式，檢查 unit／live／perf 區塊、十條 live lanes、截圖名稱與通過條件。這是特定 playbook 的格式要求，不代表所有 pstack 任務都一定跑十位驗證者。符合格式也不能證明截圖內容足以支持結論。</p>
+        <div class="note caution"><p><span class="tag analysis">研究判斷</span><strong>多模型一致是審查訊號。</strong> 行為正確仍需真實執行證據。多來源調查、arena 與巢狀委派可能增加延遲與成本；是否值得，取決於任務規模、風險與驗證品質。</p></div>
+        <p class="source">來源：<a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/scripts/check-plan.mjs">check-plan.mjs</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md">Multi-phase plan</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/scripts/watch-pr/policy.ts">watch-pr policy</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/principle-guard-the-context-window/SKILL.md">Context 原則</a></p>
+      </section>
+
+      <section class="section" id="portability" aria-labelledby="portability-title">
+        <div class="section-title"><span class="num">11</span><h2 id="portability-title">宿主相依性與外部能力</h2></div>
+        <p>這個版本的官方 repository 已提供 Claude Code adapter 與產生出的安裝樹。Cursor 直接使用 <code>pstack/</code>；Claude Code 使用 repository 根目錄 <code>harness/pstack/</code> 下的產生版本。改動來源後，透過 generator 同步。</p>
+        <div class="table-wrap"><table><caption>Claude Code adapter 的主要映射</caption><thead><tr><th scope="col">Cursor 名稱或能力</th><th scope="col">Adapter 規定</th></tr></thead><tbody>
+          <tr><td><code>Task</code></td><td>對應 <code>Agent</code>。</td></tr>
+          <tr><td>一般 skill 指令</td><td>使用者輸入加 <code>/pstack:</code> 前綴；agent 依 adapter 讀取對應 SKILL.md。</td></tr>
+          <tr><td><code>environment: "cloud"</code></td><td>改為 worktree isolation；不等於擁有 Cursor cloud VM。</td></tr>
+          <tr><td>非 Claude 模型 slug</td><td>省略 model，使用 session model，並說明降級。</td></tr>
+          <tr><td><code>pstack-models.mdc</code></td><td>改寫到 <code>~/.claude/rules/pstack-models.md</code>。</td></tr>
+          <tr><td>Cursor Automations 等專屬功能</td><td>無對應能力時說明 skip；GitHub 上既有 Bugbot 留言仍可當一般 review threads 處理。</td></tr>
+        </tbody></table></div>
+        <p><strong>跨宿主後不保證能力完全等價。</strong> 模型多樣性、cloud isolation、transcript 位置與可用工具都可能改變。</p>
+        <h3>不是全部都包含在 pstack 裡</h3>
+        <ul><li><code>deslop</code>、<code>control-ui</code>、<code>control-cli</code> 來自 <code>cursor-team-kit</code>。</li><li><code>create-skill</code> 是 Cursor 內建能力。</li><li>專案的啟動方式、資料、授權與 verification driver 仍需實際建置。</li><li>Benny 是 dormant automation pack，另外設定後用於 Slack 問題分流、重現與小型 draft fix，不會因為安裝 pstack 就自動註冊成 slash skills。</li></ul>
+        <details><summary>官方列出的基本安裝指令（參考用途）</summary><div class="detail-body"><p>Cursor：</p><pre><code>/add-plugin pstack
+/setup-pstack
+/poteto-mode &lt;task&gt;</code></pre><p>Claude Code：</p><pre><code>/plugin marketplace add cursor/plugins
+/plugin install pstack@cursor-plugins
+/pstack:setup-pstack
+/pstack:poteto-mode &lt;task&gt;</code></pre><p class="small">這些是固定版本文件中的指令。本研究沒有執行安裝或更動使用者的插件設定。</p></div></details>
+        <p class="source">來源：<a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/docs/harness/claude-code.md">Claude Code adapter</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/scripts/generate-pstack-harness-trees.mjs">Generator</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/README.md#not-shipped-here">外部依賴</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/automations/benny/README.md">Benny</a></p>
+      </section>
+
+      <section class="section" id="catalog" aria-labelledby="catalog-title">
+        <div class="section-title"><span class="num">12</span><h2 id="catalog-title">31 個工作流程 Skills 索引</h2></div>
+        <p>日常通常由 <code>poteto-mode</code> 路由，必要時也可直接使用單項 skill。下表按理解用途分組；24 個 principles 已在前文另外列出。</p>
+        <div class="table-wrap"><table><caption>Workflow skill 完整清單 · v0.15.26</caption><thead><tr><th scope="col">分組</th><th scope="col">Skill</th><th scope="col">用途</th></tr></thead><tbody>
+          <tr><td>入口 · 3</td><td><code>poteto-mode</code><br><code>setup-pstack</code><br><code>poteto-help</code></td><td>任務路由、模型設定、使用導引。</td></tr>
+          <tr><td>理解與溝通 · 7</td><td><code>how</code> · <code>why</code> · <code>recall</code><br><code>in-your-own-words</code> · <code>sharpen</code><br><code>ketchup</code> · <code>teach</code></td><td>理解系統與歷史、恢復背景、重述目標、改善切題方式、補上進度、教會使用者。</td></tr>
+          <tr><td>設計與協調 · 4</td><td><code>architect</code> · <code>arena</code><br><code>swarm</code> · <code>figure-it-out</code></td><td>結構設計、方案競賽、平行工作、自訂嚴謹流程。</td></tr>
+          <tr><td>品質與審查 · 6</td><td><code>interrogate</code> · <code>blast-radius</code><br><code>no-comments</code> · <code>tdd</code><br><code>benchmark-checklist</code><br><code>typescript-best-practices</code></td><td>對抗式審查、影響範圍、註解品質、先失敗的測試、量測品質與型別實務。</td></tr>
+          <tr><td>驗證基礎設施 · 3</td><td><code>create-verification-skill</code><br><code>maintain-verification-skill</code><br><code>create-formal-verification-skill</code></td><td>建立與維護產品驗證，補強高風險性質的形式驗證。</td></tr>
+          <tr><td>持續改善 · 3</td><td><code>correct</code> · <code>reflect</code><br><code>automate-me</code></td><td>消除重複錯誤、改善技能、從工作歷史草擬個人 mode。</td></tr>
+          <tr><td>寫作 · 3</td><td><code>unslop</code> · <code>bro</code><br><code>technical-writing</code></td><td>清理空泛文字、用白話重述、技術文件寫作。</td></tr>
+          <tr><td>稽核 · 1</td><td><code>show-me-your-work</code></td><td>保留可查核的決策、理由與證據鏈。</td></tr>
+          <tr><td>Bot 介面 · 1</td><td><code>make-bot-ui</code></td><td>建立透過 webhook 喚醒 Grok Bot 的頁面或 dashboard。</td></tr>
+        </tbody></table></div>
+        <p class="small">另一個 agent definition <code>comment-sicko</code> 通常透過 <code>no-comments</code> 使用。它對敘事式註解與 workaround 說明採嚴格態度，保留法律、公開 API 契約、外部限制等例外；回報刪除與重構目標，不自行改寫應用程式。</p>
+        <p class="source">來源：<a href="https://github.com/cursor/plugins/tree/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills">Skills 目錄</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/README.md#skills">官方索引</a><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/agents/comment-sicko.md">comment-sicko</a></p>
+      </section>
+
+      <section class="section" id="reading" aria-labelledby="reading-title">
+        <div class="section-title"><span class="num">13</span><h2 id="reading-title">原始碼閱讀路線與來源</h2></div>
+        <p>想理解設計本身，建議沿著「工作定義 → 證明結果 → 擴展執行 → 固化教訓」閱讀。</p>
+        <div class="reading"><span class="num">01</span><div><strong><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/SKILL.md">poteto-mode / SKILL.md</a></strong><p>先看路由、共同約束、原則索引與主 agent 的責任。</p></div></div>
+        <div class="reading"><span class="num">02</span><div><strong><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/bug-fix.md">Bug fix</a> / <a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/feature.md">Feature</a></strong><p>用常見工作理解 playbook 如何把工程原則轉成步驟。</p></div></div>
+        <div class="reading"><span class="num">03</span><div><strong><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/create-verification-skill/SKILL.md">create-verification-skill</a></strong><p>理解產品驗證的介面與 Feature Map。</p></div></div>
+        <div class="reading"><span class="num">04</span><div><strong><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/arena/SKILL.md">Arena</a> / <a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/swarm/SKILL.md">Swarm</a></strong><p>比較「同題競賽」與「切片覆蓋」的差異。</p></div></div>
+        <div class="reading"><span class="num">05</span><div><strong><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/playbooks/orchestrate.md">Orchestrate</a> / <a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/poteto-mode/scripts/orch/store.ts">orch/store.ts</a></strong><p>對照流程規格與實際資料結構，觀察 prompt 與程式強制的邊界。</p></div></div>
+        <div class="reading"><span class="num">06</span><div><strong><a href="https://github.com/cursor/plugins/blob/0b8e952052d482ee6de06deebf14d590d77b1b34/pstack/skills/correct/SKILL.md">Correct</a></strong><p>最後看重複失誤如何變成架構、型別與檢查機制。</p></div></div>
+        <h3>補充材料與來源限制</h3>
+        <ul class="sources-list">
+          <li><a href="https://www.youtube.com/watch?v=b7-2w2T2Lqs">P &amp; H：pstack，把頂尖工程師的腦袋，裝進你的 AI</a><small>已取得公開標題、說明與章節。字幕端點未回傳內容，因此未將影片當作已逐句核對的技術依據。說明中的 30 個 workflow skills 與本次原始碼計數 31 個不同，應以版本區分。</small></li>
+          <li><a href="https://github.com/poteto/verification-skill-example">Lauren Tan 的 verification skill 範例</a><small>虛構大型桌面應用的 Feature Map，適合理解形狀。README 明確說明 driver scripts 刻意省略，不能直接視為可執行工具包。</small></li>
+          <li><a href="https://www.macworks.dev/notes/lauren-tan-pstack/">MacWorks：Lauren Tan’s pstack: verify first, then parallelize</a><small>第三方導讀，整理驗證與平行化觀念。本文的具體機制以原始碼為準。</small></li>
+          <li><a href="https://x.com/poteto/status/2094457600259842065">The Complete Guide to pstack, Part 1</a> / <a href="https://x.com/poteto/status/2097732320606507506">Part 2</a><small>作者文章連結。此次直接擷取 X 頁面受限，列為延伸閱讀，不作未核對內容的引文。</small></li>
+        </ul>
+        <div class="note"><p><span class="tag analysis">值得帶走的設計</span>先建立可重跑的驗證；把完成標準寫進 brief；讓狀態離開聊天記憶；將反覆修正升級成結構約束。這四點可以分別研究與採用，不必一次搬入整套工作流。</p></div>
+      </section>
+      <footer><a class="back-top" href="#top">回到頁首 ↑</a>pstack 原始碼研究 · 2026-10-18 · v0.15.26<br>原始碼連結固定於 commit 0b8e952052d482ee6de06deebf14d590d77b1b34。<br>單檔 HTML，無外部字型、腳本或樣式依賴；離線可閱讀，來源連結需連網。<span class="print-hint">列印功能會自動展開補充內容。</span></footer>
+    </main>
+  </div>
+  <script>
+    const printButton = document.getElementById('print-button');
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+
+    const navLinks = Array.from(document.querySelectorAll('nav a'));
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    let scheduled = false;
+    function updateNavigation() {
+      const active = sections.filter(section => section.getBoundingClientRect().top <= 160).pop() || sections[0];
+      navLinks.forEach(link => {
+        if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      scheduled = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!scheduled) {
+        scheduled = true;
+        window.requestAnimationFrame(updateNavigation);
+      }
+    }, { passive: true });
+    updateNavigation();
+
+    let closedBeforePrint = [];
+    window.addEventListener('beforeprint', () => {
+      closedBeforePrint = Array.from(document.querySelectorAll('details:not([open])'));
+      closedBeforePrint.forEach(detail => { detail.open = true; });
+    });
+    window.addEventListener('afterprint', () => {
+      closedBeforePrint.forEach(detail => { detail.open = false; });
+      closedBeforePrint = [];
+    });
+  </script>
+</body>
+</html>

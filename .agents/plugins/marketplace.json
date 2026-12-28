@@ -1,0 +1,12 @@
+{
+  "name": "samsara-marketplace",
+  "interface": {"displayName": "Samsara"},
+  "plugins": [
+    {
+      "name": "samsara",
+      "source": {"source": "local", "path": "./"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    }
+  ]
+}

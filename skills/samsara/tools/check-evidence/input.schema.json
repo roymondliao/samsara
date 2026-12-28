@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Check evidence — v1 request",
+  "description": "Send the integer literal 1 for v. Structural acceptance does not establish a verdict.",
+  "type": "object",
+  "required": ["v", "input"],
+  "properties": {
+    "v": {
+      "type": "integer",
+      "const": 1
+    },
+    "input": {
+      "type": "object",
+      "required": ["requirements", "criteria", "evidence", "snapshot"],
+      "properties": {
+        "requirements": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/requirement" }
+        },
+        "criteria": {
+          "type": "object",
+          "properties": {
+            "source": { "type": "string" },
+            "source_kind": { "type": "string" },
+            "author_modified": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/observation" }
+        },
+        "snapshot": {
+          "type": ["string", "object"]
+        },
+        "traces": {
+          "type": "object",
+          "description": "Trace IDs map to raw series. The tool checks referenced samples and recomputes the statistic before using the observation."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "requirement": {
+      "type": "object",
+      "properties": {
+        "claim": { "type": "string" },
+        "metric": { "type": "string" },
+        "unit": { "type": "string" },
+        "op": {
+          "type": "string",
+          "description": "Use <= with a numeric limit or == with a typed expected value."
+        },
+        "limit": { "type": "number" },
+        "expected": { "description": "Expected JSON value for ==. The checker compares both type and value." },
+        "conditions": { "$ref": "#/$defs/conditions" }
+      },
+      "additionalProperties": false
+    },
+    "observation": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "claim": { "type": "string" },
+        "kind": { "type": "string" },
+        "status": { "type": "string" },
+        "source": { "type": "string" },
+        "snapshot": { "description": "Match the request snapshot, including local changes." },
+        "metric": { "type": "string" },
+        "unit": { "type": "string" },
+        "conditions": { "$ref": "#/$defs/conditions" },
+        "value": { "description": "Observed JSON value. A numeric bound requires a finite number." },
+        "worktree_changed": { "type": "boolean" },
+        "command_exit_only": { "type": "boolean" },
+        "author_only": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "conditions": {
+      "type": "object",
+      "description": "Name the collection method and, for a series, the statistic (max, min or last). Project-specific conditions are allowed.",
+      "properties": {
+        "method": { "type": "string" },
+        "statistic": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

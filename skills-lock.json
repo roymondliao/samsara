@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "dry-worker": {
+      "commit": "8aa4f394986c66cc05c61ee275e93f188f438189",
+      "computedHash": "0004a1c058025061ade4583ed8d2fdca17840c91aad60e43aea22d9456c27cfe",
+      "skillPath": "plugins/drydock-agents/skills/dry-worker/SKILL.md",
+      "source": "roymondliao/drydock-agents",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

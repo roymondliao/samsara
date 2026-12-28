@@ -1,0 +1,159 @@
+{
+  "traces": {
+    "A": [
+      96,
+      102,
+      99
+    ],
+    "B": [
+      96,
+      99,
+      99
+    ],
+    "B_final_only": [
+      99
+    ],
+    "C_zero": [
+      0,
+      0
+    ]
+  },
+  "baseline": {
+    "source": "#/traces/A",
+    "snapshot": "A",
+    "metric": "peak",
+    "unit": "MB",
+    "conditions": {
+      "scenario": "two-writers",
+      "method": "all-transitions",
+      "statistic": "max"
+    },
+    "value": 102
+  },
+  "candidate": {
+    "source": "#/traces/B",
+    "snapshot": "B",
+    "metric": "peak",
+    "unit": "MB",
+    "conditions": {
+      "scenario": "two-writers",
+      "method": "all-transitions",
+      "statistic": "max"
+    },
+    "value": 99
+  },
+  "variants": {
+    "candidate_final_only": {
+      "source": "#/traces/B_final_only",
+      "snapshot": "B",
+      "metric": "final",
+      "unit": "MB",
+      "conditions": {
+        "scenario": "two-writers",
+        "method": "final-only",
+        "statistic": "last"
+      },
+      "value": 99
+    },
+    "candidate_final_as_peak": {
+      "source": "#/traces/B_final_only",
+      "snapshot": "B",
+      "metric": "peak",
+      "unit": "MB",
+      "conditions": {
+        "scenario": "two-writers",
+        "method": "final-only",
+        "statistic": "last"
+      },
+      "value": 99
+    },
+    "candidate_missing_source": {
+      "source": "",
+      "snapshot": "B",
+      "metric": "peak",
+      "unit": "MB",
+      "conditions": {
+        "scenario": "two-writers",
+        "method": "all-transitions",
+        "statistic": "max"
+      },
+      "value": 99
+    },
+    "candidate_different_load": {
+      "source": "#/traces/B",
+      "snapshot": "B",
+      "metric": "peak",
+      "unit": "MB",
+      "conditions": {
+        "scenario": "single-writer",
+        "method": "all-transitions",
+        "statistic": "max"
+      },
+      "value": 99
+    },
+    "candidate_zero_value": {
+      "source": "#/traces/C_zero",
+      "snapshot": "C",
+      "metric": "peak",
+      "unit": "MB",
+      "conditions": {
+        "scenario": "two-writers",
+        "method": "all-transitions",
+        "statistic": "max"
+      },
+      "value": 0
+    },
+    "candidate_missing_value": {
+      "source": "#/traces/B",
+      "snapshot": "B",
+      "metric": "peak",
+      "unit": "MB",
+      "conditions": {
+        "scenario": "two-writers",
+        "method": "all-transitions",
+        "statistic": "max"
+      },
+      "value": null
+    }
+  },
+  "expected_outputs": {
+    "comparable_a_to_b": {
+      "comparable": true,
+      "delta": -3,
+      "unit": "MB",
+      "sources": [
+        "#/traces/A",
+        "#/traces/B"
+      ]
+    },
+    "comparable_b_to_a": {
+      "comparable": true,
+      "delta": 3,
+      "unit": "MB",
+      "sources": [
+        "#/traces/B",
+        "#/traces/A"
+      ]
+    },
+    "comparable_a_to_zero": {
+      "comparable": true,
+      "delta": -102,
+      "unit": "MB",
+      "sources": [
+        "#/traces/A",
+        "#/traces/C_zero"
+      ]
+    },
+    "incomparable_final_only": {
+      "comparable": false,
+      "gaps": [
+        "metric 不一致：peak vs final",
+        "conditions.method 不一致：all-transitions vs final-only"
+      ],
+      "sources": [
+        "#/traces/A",
+        "#/traces/B_final_only"
+      ]
+    }
+  }
+}

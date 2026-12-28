@@ -3,26 +3,31 @@
   "name": "samsara-marketplace",
   "metadata": {
     "version": "1.0.1",
-    "description": "向死而驗 — Death-first development workflow. Existential accountability for every line of code."
+    "description": "Samsara V2 — composable tools for evidence-based agent collaboration (in development)."
   },
   "owner": {
-    "name": "Roymond Liao",
-    "email": "roymond20@gmail.com"
+    "name": "Samsara contributors"
   },
   "plugins": [
     {
       "name": "samsara",
-      "description": "向死而驗 — Death-first development workflow. Existential accountability for every line of code.",
+      "description": "Samsara V2 — composable tools for evidence-based agent collaboration (in development).",
       "source": "./",
       "category": "development",
       "author": {
-        "name": "Roymond Liao"
+        "name": "Samsara contributors"
       },
       "homepage": "https://github.com/roymondliao/samsara",
       "repository": "https://github.com/roymondliao/samsara",
-      "keywords": ["workflow", "harness", "death-first", "samsara"],
-      "tags": ["skills", "agents", "hooks"],
-      "strict": false
+      "keywords": [
+        "samsara",
+        "skills",
+        "verification"
+      ],
+      "tags": [
+        "skills"
+      ],
+      "strict": true
     }
   ]
 }

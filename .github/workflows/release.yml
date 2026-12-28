@@ -44,19 +44,20 @@ jobs:
           version: ${{ env.uv-version }}
 
       - name: Sync dependencies
-        run: uv sync --frozen
+        run: uv sync --frozen --only-group release
 
       - name: Derive release tag
         id: release_meta
         shell: bash
         run: |
           source .venv/bin/activate
-          uv run samsara-cli release check-version --root "$GITHUB_WORKSPACE"
-          tag="$(uv run samsara-cli release print-tag --root "$GITHUB_WORKSPACE")"
+          uv run --only-group release -m tools.release.commands check-version --root "$GITHUB_WORKSPACE"
+          tag="$(uv run --only-group release -m tools.release.commands print-tag --root "$GITHUB_WORKSPACE")"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Inspect remote tag and release state
         id: remote_state
+        if: hashFiles('skills/*/SKILL.md') != ''
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -82,7 +83,7 @@ jobs:
           echo "release_exists=$release_exists" >> "$GITHUB_OUTPUT"
 
       - name: Create annotated tag
-        if: steps.remote_state.outputs.tag_commit == ''
+        if: steps.remote_state.outcome == 'success' && steps.remote_state.outputs.tag_commit == ''
         shell: bash
         env:
           MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
@@ -95,7 +96,7 @@ jobs:
           git push origin "$tag"
 
       - name: Create GitHub release
-        if: steps.remote_state.outputs.release_exists != 'true'
+        if: steps.remote_state.outputs.release_exists == 'false'
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

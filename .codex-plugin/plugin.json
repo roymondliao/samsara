@@ -1,0 +1,9 @@
+{
+  "name": "samsara",
+  "version": "1.0.1",
+  "description": "Samsara V2 — composable tools for evidence-based agent collaboration (in development).",
+  "author": {
+    "name": "Samsara contributors"
+  },
+  "skills": "./skills/"
+}

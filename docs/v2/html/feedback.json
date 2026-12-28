@@ -1,0 +1,1214 @@
+{
+  "schema_version": 1,
+  "document_id": "samsara-v2-design-discussion",
+  "revision": 115,
+  "comments": [
+    {
+      "id": "23e9507b-f683-4933-b57f-a363b6846296",
+      "section_id": "direction",
+      "section_title": "理念與三層方法",
+      "document_revision": "2026-10-20.1",
+      "body": "如果個人偏好跟專案的正確或是公開契約有衝突時，應該要和 User 討論，確認狀況，不過基本原則是採信 project -> globel 的等級，因為 project 是專案的根本，所以是最貼近 project 的規範跟準則，而 global 則是一個共用、統一、一致的規範跟準則。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-21T07:40:34.139+00:00",
+      "status": "resolved",
+      "version": 3,
+      "replies": [
+        {
+          "id": "efd20e20-6b5f-565d-a583-1da122e15ba5",
+          "author": "AI",
+          "body": "已納入 v0.4 第 01 節：Samsara 管理的規範採 project → global，專案規範優先，共用規範補足未涵蓋處。個人偏好、專案正確性或公開契約衝突時，列出影響並與使用者確認，不由 agent 靜默選邊或自行放棄契約。此處的優先順序不改變宿主權限。這則回饋已反映於討論稿，因此標記已處理；整體規格仍維持討論狀態。",
+          "document_revision": "2026-10-22.2",
+          "created_at": "2026-10-22T10:29:19.988+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-22T10:29:19.990+00:00",
+          "document_revision": "2026-10-22.2"
+        }
+      ],
+      "updated_at": "2026-10-22T10:29:19.990+00:00"
+    },
+    {
+      "id": "d69608cb-98fb-4dcf-9650-e7eacde738d0",
+      "section_id": "project",
+      "section_title": "專案理解與 North Star",
+      "document_revision": "2026-10-21.1",
+      "body": "我們是採用 pstack 的設計方式，但不代表裡面的內容都要全部複製過來使用，有些可能不適合或是與我們的開發想法有差異需要調整，而有些可以沿用，所以需要審查跟對齊我們的開發設計。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-21T08:26:30.445+00:00",
+      "status": "resolved",
+      "version": 3,
+      "replies": [
+        {
+          "id": "2dcef89b-467f-5b39-b784-4fb9f1ddf8cd",
+          "author": "AI",
+          "body": "已在 v0.4 第 02、03 節補上：採用 pstack 的設計方式，不代表複製全部內容。每個 principle、playbook 與 skill 都需對照 Samsara 理念、專案需求與宿主能力，判斷沿用、調整後採用或不採用，並記錄來源版本、差異與驗證依據。尚未選定任何完整 pstack 能力包或執行安裝。",
+          "document_revision": "2026-10-22.2",
+          "created_at": "2026-10-22T10:29:19.991+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-22T10:29:19.991+00:00",
+          "document_revision": "2026-10-22.2"
+        }
+      ],
+      "updated_at": "2026-10-22T10:29:19.991+00:00"
+    },
+    {
+      "id": "0f4f6b7e-9249-448c-a37e-c8b075be7eea",
+      "section_id": "memory",
+      "section_title": "階層記憶與知識升級",
+      "document_revision": "2026-10-21.1",
+      "body": "對於 profile, long-term memory, short-term memory and Note 都需要規範格式跟字數，不然會無限增長，過多的文字跟內容會增加 LLM 的 context window 壓力，所以需要有嚴謹的規範測試，不然會無限增長。此外，這些記憶層的內容除了加法外，也要有減法的方法，有些記憶久了可能就沒必要，就應該被刪除。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-21T08:31:09.615+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "f825bedb-0eae-54c9-ba1e-c223f4ae60bf",
+          "author": "AI",
+          "body": "已在 v0.4 第 04 節加入四層記憶都需要格式、容量限制、減法與驗證。保存總量與每次載入 context 的預算分開；新增、合併、失效與刪除都要有檢查。Profile 保留 100 條／4,000 字元；其餘上限沒有擅自決定。減法包含刪除無必要或失效內容、合併重複，並驗證仍必要的資訊沒有遺失；時間只作重查線索。此則保留待討論，下一步需要決定各層格式、數值上限及超限／刪除規則。",
+          "document_revision": "2026-10-22.2",
+          "created_at": "2026-10-22T10:29:19.992+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-10-22T10:29:19.992+00:00"
+    },
+    {
+      "id": "66501f0d-c0fb-43ff-ab26-aaec412dee52",
+      "section_id": "improvement",
+      "section_title": "持續改善與 Harness²",
+      "document_revision": "2026-10-21.1",
+      "body": "合理，確實 Harness2 提出的方式是正確的，改善需要驗證 before and after 的差異，而誰來作為 judge 也是重點，而修改的部分也心要能給歸因，不然無法得知到底是哪一個修改真的改變了行為跟結果。\n我這邊提案 Judge 的部分可以採用 `Jev` 這類的 decision model ，或是用一個中等能力的模型搭配 effect level 模擬 decision model 的結果。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-21T09:25:08.700+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "e6211ca4-ad81-52d4-b725-0012adbc7b51",
+          "author": "AI",
+          "body": "已在 v0.4 第 05 節分開 before／after 比較、judge 判決與修改歸因。找到 TypeSafe 的 Jev 官方說明（https://typesafe.ai/），此處先按該模型理解並列為候選；沒有採用行銷指標作為本專案效果證據。留言中的 effect level 理解為 reasoning effort。中等能力模型提高 effort 不等於成為 decision model，需以一致性、誤判、無法判定、成本與延遲比較。尚未選型或實作，保留待討論；需要先定義 judge 要處理哪類判斷與如何取得可信參照。",
+          "document_revision": "2026-10-22.2",
+          "created_at": "2026-10-22T10:29:19.992+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-10-22T10:29:19.992+00:00"
+    },
+    {
+      "id": "e6b2ea20-f5f5-414c-a8f6-d9483c533a44",
+      "section_id": "evaluation",
+      "section_title": "從 Session 建立私有評估集",
+      "document_revision": "2026-10-21.1",
+      "body": "從 session 建立評估集最難的就是資料的問題、答案、衡量指標該如何定義。我自己認為這部分的議題似乎不適合放在 Samsara harness v2 內。",
+      "author": "Human",
+      "kind": "objection",
+      "created_at": "2026-10-22T09:14:45.781+00:00",
+      "status": "resolved",
+      "version": 6,
+      "replies": [
+        {
+          "id": "a00a101d-5f38-55df-9a56-be8502684886",
+          "author": "AI",
+          "body": "依你的異議，v0.4 第 06 節已改為「評估資料的範圍邊界」。目前提案是將 session → 題目／答案／rubric／資料切分的建造工作暫移出 V2 核心，不把它當成框架可運作的前提；V2 仍需能使用外部提供的案例與判準，做當次驗證及 before／after 比較。材料不足就標示無法判定，不自行生成答案再自評。這是回應異議的範圍提案，尚未當成最終決議，所以保留待討論，請確認這個邊界是否符合你的意思。原始需求與留言歷史都已保留。",
+          "document_revision": "2026-10-22.2",
+          "created_at": "2026-10-22T10:29:19.993+00:00"
+        },
+        {
+          "id": "9e071d60-5e78-59cc-a4b6-c393e2b6911f",
+          "author": "AI",
+          "body": "依你在 v0.4 新增的後續留言，這則原本待確認的範圍已有明確方向。v0.5 第 06 節改為完整 evaluation system 與資料集建造由外部負責，Samsara 保留任務驗證並提供受測產物／紀錄。詳細回覆放在本節的新留言下方；原留言與編輯歷史保留，此舊討論串一併標記已處理。",
+          "document_revision": "2026-10-22.3",
+          "created_at": "2026-10-22T15:03:41.797+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-22T15:03:41.800+00:00",
+          "document_revision": "2026-10-22.3"
+        }
+      ],
+      "edit_history": [
+        {
+          "body": "從 session 建立評估集最難的就是資料的問題、答案、衡量指標該如何定義。我自己認為這部分的議題似乎不適合放在 Samsara harness v2 內。",
+          "kind": "question",
+          "edited_at": "2026-10-22T09:50:07.302+00:00",
+          "editor": "Human",
+          "document_revision": "2026-10-22.1",
+          "previous_version": 1
+        },
+        {
+          "body": "從 session 建立評估集最難的就是資料的問題、答案、衡量指標該如何定義。我自己認為這部分的議題似乎不適合放在 Samsara harness v2 內。",
+          "kind": "support",
+          "edited_at": "2026-10-22T09:50:14.356+00:00",
+          "editor": "Human",
+          "document_revision": "2026-10-22.1",
+          "previous_version": 2
+        }
+      ],
+      "edited_at": "2026-10-22T09:50:14.356+00:00",
+      "edited_by": "Human",
+      "edited_document_revision": "2026-10-22.1",
+      "updated_at": "2026-10-22T15:03:41.800+00:00"
+    },
+    {
+      "id": "34dc1755-ba95-479c-acb5-dc4acdf9eb25",
+      "section_id": "deliberation",
+      "section_title": "思考、異議與回顧",
+      "document_revision": "2026-10-21.1",
+      "body": "會需要退一步來思考整個問題，並且用全局的角度來看待問題，原因是 AI Agent 容易針對問題直接給出解法，但往往這解法可能是 over-engineering 的狀況，無法從更高的角度來看問題。就像 Elon Musk 常使用的 first principle 準則以及開發的五部流程 Make requirements less dumb -> Delete parts or process -> Simplify or optimize -> Accelerate cycle times -> Automate，前三項就要來看清楚事情，當看清楚了就可以加速。",
+      "author": "Human",
+      "kind": "support",
+      "created_at": "2026-10-22T09:21:39.733+00:00",
+      "status": "resolved",
+      "version": 4,
+      "replies": [
+        {
+          "id": "39c7919e-c5df-5357-8b6f-fd8ae757d5dc",
+          "author": "AI",
+          "body": "已在 v0.4 第 07 節將你的重點具體化為：先檢視需求、刪除多餘工作、簡化必要工作，再縮短週期與自動化。這個順序用來提高看問題的高度，避免在錯誤前提上快速做出更多機制；不是要求每次都填五份文件。你引用的五步驟以工作啟發記錄，不以人物身分替方法有效性背書。並已連到第 09 節，說明回推樹如何承接這個想法。",
+          "document_revision": "2026-10-22.2",
+          "created_at": "2026-10-22T10:29:19.994+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-22T10:29:19.995+00:00",
+          "document_revision": "2026-10-22.2"
+        }
+      ],
+      "edit_history": [
+        {
+          "body": "會需要退一步來思考整個問題，並且用全局的角度來看待問題，原因是 AI Agent 容易針對問題直接給出解法，但往往這解法可能是 over-engineering 的狀況，無法從更高的角度來看問題。就像 Elon Musk 常使用的 first principle 準則以及開發的五部流程 Make requirements less dumb -> Delete parts or process -> Simplify or optimize -> Accelerate cycle times -> Automate，前三項就要來看清楚事情，當看清楚了就可以加速。",
+          "kind": "question",
+          "edited_at": "2026-10-22T09:50:29.896+00:00",
+          "editor": "Human",
+          "document_revision": "2026-10-22.1",
+          "previous_version": 1
+        }
+      ],
+      "edited_at": "2026-10-22T09:50:29.896+00:00",
+      "edited_by": "Human",
+      "edited_document_revision": "2026-10-22.1",
+      "updated_at": "2026-10-22T10:29:19.995+00:00"
+    },
+    {
+      "id": "5f4d93a3-d33c-4eb9-a247-bc7abf42da9f",
+      "section_id": "agents",
+      "section_title": "多 Agent 的協作契約",
+      "document_revision": "2026-10-21.1",
+      "body": "那這樣我好奇，pstack 對於 subagent 該採用哪個 model，effect level 該如何設定，是如何去操控的？還是都是繼承 main agent 的設定？因為不同的角色可以給予合適的 model 來處理。",
+      "author": "Human",
+      "kind": "question",
+      "created_at": "2026-10-22T09:23:42.106+00:00",
+      "status": "resolved",
+      "version": 5,
+      "replies": [
+        {
+          "id": "4c503be8-d148-545e-9b77-b8ba161ed754",
+          "author": "AI",
+          "body": "已在 v0.4 第 08 節補上來源與角色表。依固定版本 pstack 0.15.26：/setup-pstack 偵測可用模型並寫入 ~/.cursor/rules/pstack-models.mdc。各 skill 按角色設定 Task 的 model，未配置才用內建預設；不是全部繼承主 agent。只有角色設為 auto／inherit-parent 才省略 model，沿用父模型。推理強度是 reasoning effort：small／medium／large／unlimited 對應 medium／high／xhigh／max，派工前再按難度與急迫性調整。Cursor 通常把 effort／fast 編在 model slug；Claude Code adapter 對受支援模型拆成 model＋effort，其他模型可能降級為 session model。設定是否有效仍由宿主能力決定，角色、模型與 effort 是三個不同槓桿。原始碼連結已放在正文。",
+          "document_revision": "2026-10-22.2",
+          "created_at": "2026-10-22T10:29:19.995+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "Human",
+          "at": "2026-10-22T09:26:43.177+00:00",
+          "document_revision": "2026-10-21.1"
+        },
+        {
+          "status": "open",
+          "author": "Human",
+          "at": "2026-10-22T09:26:44.746+00:00",
+          "document_revision": "2026-10-21.1"
+        },
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-22T10:29:19.996+00:00",
+          "document_revision": "2026-10-22.2"
+        }
+      ],
+      "updated_at": "2026-10-22T10:29:19.996+00:00"
+    },
+    {
+      "id": "b6e22da1-9214-4f08-ab11-b92fabe4c732",
+      "section_id": "reasoning",
+      "section_title": "帶證據與失效條件的回推樹",
+      "document_revision": "2026-10-21.1",
+      "body": "回推樹的設計其實就是在呼應 session 07 的思考、異議與回顧的想法，則將這個想法具象化的方式就是透過回推樹來實作展示。為什麼要從 end 回推到 origin 因為這樣才能同時保有避免過度發散的狀況，一般來說都是從 origin 推到 end，但通常這樣的過程就會發散，最終於目標越來越遠，而偏離的目標。",
+      "author": "Human",
+      "kind": "support",
+      "created_at": "2026-10-22T09:28:32.795+00:00",
+      "status": "resolved",
+      "version": 3,
+      "replies": [
+        {
+          "id": "a23edd3b-8fc4-5445-8033-835d8e3e600a",
+          "author": "AI",
+          "body": "已在 v0.4 第 09 節明確連回第 07 節：回推樹是把全局思考具體化的方法，從 End 回問必要前提，再連到有證據的 Origin，使每個分支都需交代與目標的關係。也保留一個判斷邊界：降低發散是設計目的，不代表正推必然失敗或回推必然正確；若 End 或前提錯了，仍需以證據、unknown、必要性與基準修訂處理。你的設計動機已寫入，實作格式與粒度仍保留後續討論。",
+          "document_revision": "2026-10-22.2",
+          "created_at": "2026-10-22T10:29:19.997+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-22T10:29:19.998+00:00",
+          "document_revision": "2026-10-22.2"
+        }
+      ],
+      "updated_at": "2026-10-22T10:29:19.998+00:00"
+    },
+    {
+      "id": "337e1d23-deff-49a0-957d-02ce10fcf0f5",
+      "section_id": "memory",
+      "section_title": "階層記憶與知識升級",
+      "document_revision": "2026-10-22.2",
+      "body": "那就請給出對於各層格式、數值上限及超限／刪除規則的提案，給出三種方案。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-22T11:30:31.862+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "edd170b5-b8c6-50fc-92db-4985cb35011a",
+          "author": "AI",
+          "body": "v0.5 第 04 節已提出三種完整方案：精簡定額、索引檢索、依階段整理。各案列出四層格式、單筆／條數／總字元／每次載入上限、跨專案總額、超限拒寫及減法規則，也界定哪些刪除要人確認。Profile 仍維持 100 條／4,000 字元；新增數字都是待實測的起始提案。建議先試索引檢索：保存與 context 分開，但不先引入向量資料庫或階段管理系統。另列出邊界值、重複增長、語義保全及刪除引用的驗證案例。三案已可比較，尚未替你選定，所以保留待討論。",
+          "document_revision": "2026-10-22.3",
+          "created_at": "2026-10-22T15:03:41.768+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-10-22T15:03:41.768+00:00"
+    },
+    {
+      "id": "f8327c49-695d-4cd5-acd3-170da28a1f44",
+      "section_id": "improvement",
+      "section_title": "持續改善與 Harness²",
+      "document_revision": "2026-10-22.2",
+      "body": "應該說，根據 TypeSafe 的 Jev 給出的想法，是否可以用 LLM 通過 structured output 的方式，跟 structured input 的設計來模擬 Jev decision model 的特性。其目的都是給予一段 state and question，然後根據設計的 Primitives 來給出回應。這樣就可以作為 LLM-as-a-Judge 的方式，來評判。不過確實要考慮到 \"一致性\" 的問題，同樣的 state and question 與同樣的 primitives 應該要給出幾乎相似的結果。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-22T11:37:05.279+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "c98d7305-2910-595f-9f0f-fad2bc7c7e9f",
+          "author": "AI",
+          "body": "理解，上一輪把重點放在 effort，未完整接住你要模擬的是決策介面的意思。v0.5 第 05 節已改為 state＋question＋primitive 的 structured input／output：choice、score、predicate，加上 unknown 與證據引用。這可以作為通用 LLM-as-a-Judge 的契約；不能據此宣稱擁有 Jev 的校準或速度。也將「幾乎相似」具體化：固定模型／prompt／schema／state，提案每案例 20 次不讀快取呼叫，比較判決一致率、分數差、unknown 與可信參照的誤判；位置與措辭變化另測。數字尚未實測。操作型 Judge 可在 Samsara 內，正式能力盲測留給外部系統；第一個 primitive 與實際案例仍待選。",
+          "document_revision": "2026-10-22.3",
+          "created_at": "2026-10-22T15:03:41.772+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-10-22T15:03:41.772+00:00"
+    },
+    {
+      "id": "0cf53bf2-5d5c-460a-994e-b32616059db7",
+      "section_id": "evaluation",
+      "section_title": "評估資料的範圍邊界",
+      "document_revision": "2026-10-22.2",
+      "body": "我認為這部分比較屬於一個完整的 evaluation system 來處理，而不該讓 Samsara harness 來負責這部分。依據目前的主流方式，都是有 evluation 的 benchmark dataset，且這個 dataset 有完整的內容、需求跟答案，可以來評估 harness 的能力，所以也就是需要\"盲測“的方式，如果 Samsara 本身有創造資料集的方式，那麼就無法達到 \"盲測\" 的狀況，那測試出來的結果，可以採信的程度就不高。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-22T11:40:59.099+00:00",
+      "status": "resolved",
+      "version": 3,
+      "replies": [
+        {
+          "id": "46a5f96c-25c1-5aec-b6d4-3576cc8fd81c",
+          "author": "AI",
+          "body": "已依這輪明確回覆更新 v0.5 第 06 節：完整 evaluation system、benchmark 建造、保留集管理與正式評分放在 Samsara 核心之外。Samsara 接收允許可見的任務，回傳產物與 trace；日常測試、回歸與操作型 Judge 仍可存在，但不能自行替自己的能力作最終評分。補上隱藏答案、每案例初始記憶、工具存取與評分回饋隔離。也保留一點精確區分：盲測關鍵是受測版本有無接觸答案／保留題，不只看資料由誰建立；公開 benchmark 也不天然保證未見過。這則範圍方向已納入並標記已處理，介面與整體實作仍待後續設計。",
+          "document_revision": "2026-10-22.3",
+          "created_at": "2026-10-22T15:03:41.774+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-22T15:03:41.776+00:00",
+          "document_revision": "2026-10-22.3"
+        }
+      ],
+      "updated_at": "2026-10-22T15:03:41.776+00:00"
+    },
+    {
+      "id": "6c7b8972-af64-43ef-8c18-67f040b66f73",
+      "section_id": "agents",
+      "section_title": "多 Agent 的協作契約",
+      "document_revision": "2026-10-22.2",
+      "body": "由於 Samsara support 的 service 是 claude code, codex and pi，那這樣的設定就需要根據不同的 service 設定，是否有更好的方式，可以讓 main agent 來決定要調用的 model 跟 reasoning effort? 或是說可以透過模擬 Jev Decision model 的方式，由某一個 subagent 來做分配？",
+      "author": "Human",
+      "kind": "question",
+      "created_at": "2026-10-22T14:11:04.838+00:00",
+      "status": "resolved",
+      "version": 4,
+      "replies": [
+        {
+          "id": "c767f816-5699-578d-931f-96e946cf1aea",
+          "author": "AI",
+          "body": "v0.5 第 08 節已補上兩種做法與建議順序：先由 main agent 根據宿主實際可用的 model／effort 清單選擇，再由確定性檢查確認預算、權限與工具條件；需要大量或複雜路由時，才加入採相同 structured decision 契約的分配 subagent。分配者自身模型先固定，避免遞迴找分配者。Claude Code、Codex、pi 的設定入口與官方來源已列出；統一的是決策契約，參數、覆寫優先序及 fork 限制仍由宿主決定。pi CLI 能選模型不代表任意 extension 都能同樣派工。建議沿用現有宿主整合，不建立新常駐服務；requested 與 effective 設定要分開記錄。尚未選定路由策略，保留待討論。",
+          "document_revision": "2026-10-22.3",
+          "created_at": "2026-10-22T15:03:41.778+00:00"
+        },
+        {
+          "id": "89f84660-d2ec-50e3-a7c9-49c3abe25954",
+          "author": "AI",
+          "body": "依本輪「無新回覆的章節先整合」指示，第 08 節已納入設計基線。預設責任為宿主查詢能力、main agent 選擇、程式檢查、宿主派工。Decision subagent 保留為選配，不是必要新增層。宿主映射與生效值仍需實作驗證。已寫入 docs/v2/07-design-baseline.md，這則舊討論標記已處理。",
+          "document_revision": "2026-10-23.2",
+          "created_at": "2026-10-23T09:40:09.402+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-23T09:40:09.405+00:00",
+          "document_revision": "2026-10-23.2"
+        }
+      ],
+      "updated_at": "2026-10-23T09:40:09.405+00:00"
+    },
+    {
+      "id": "f714edc9-5fc2-4ebe-9024-6e2ce985ca00",
+      "section_id": "reasoning",
+      "section_title": "帶證據與失效條件的回推樹",
+      "document_revision": "2026-10-22.2",
+      "body": "回推樹是一個思考的方式，因應問題的深淺難易，樹的生長會有所不同，所以不應該是問哪些問題需要建樹，應該是如何根據問題與目標的深淺難易來決定樹該如何生長。越是有深度的問題，思考就需要廣且深，所以樹的生長跟分支就會多，而反之亦然。因此，需要的是給樹一個深跟寬的生長參數限定，就像 ML 演算法 Decision Tree, Gradient Boosted Trees ... etc，但是差別在於分支最終都會連回到終點，而不是無限發展。\n當回推樹完成後，每一條 path 都是一個達成解決問題與達到目標的路徑，但這時候就需要剪枝，來取得最優路徑，最優路徑不是最短也不是最長，而是我們所說的\"最適合\" 這件事。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-22T14:33:48.525+00:00",
+      "status": "resolved",
+      "version": 4,
+      "replies": [
+        {
+          "id": "02566911-fc70-5f64-9a06-c3a6e1efb221",
+          "author": "AI",
+          "body": "已修正 v0.5 第 09 節：不再問哪些問題要建樹，而是所有問題沿用回推思考，按問題深淺控制生長。提出三組深度／替代寬度／總節點預算（3／2／12、5／3／40、8／4／80），觸限仍有未知就明示未完成，不假裝已連回 Origin。剪枝先排除違反必要限制者，再比較維護、可逆性、成本、速度與 North Star，選已探索範圍內最適合者。另補結構上的必要區分：OR 是可替代路徑，AND 是必須一起滿足的條件；一條解法可能包含整組必要子樹，不能選一路就漏掉其他前提。方向已採納；生長參數與調整訊號仍是提案，保留討論。",
+          "document_revision": "2026-10-22.3",
+          "created_at": "2026-10-22T15:03:41.780+00:00"
+        },
+        {
+          "id": "e34e98d4-84e8-54f3-a0d4-3f4f466169ec",
+          "author": "AI",
+          "body": "依本輪整合指示，第 09 節的回推方法、生長與剪枝、配置化已納入設計基線。三組參數保留為可調起始預設，並不宣稱實測最佳。AND 必要條件不能因替代寬度上限而刪除，觸限仍有未知時須明示。已寫入 docs/v2/07-design-baseline.md，這則舊討論標記已處理。",
+          "document_revision": "2026-10-23.2",
+          "created_at": "2026-10-23T09:40:09.408+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-23T09:40:09.411+00:00",
+          "document_revision": "2026-10-23.2"
+        }
+      ],
+      "updated_at": "2026-10-23T09:40:09.411+00:00"
+    },
+    {
+      "id": "136af7ec-3820-41a4-8c81-5269bd66df3d",
+      "section_id": "direction",
+      "section_title": "理念與三層方法",
+      "document_revision": "2026-10-22.2",
+      "body": "在 `pstack` 對於 `automate-me` 也能建立個人 mode 這處理方式是如何設計的？我的提案是讓 user 提供可以參考的 session 歷史對話來提煉 user 的個人開發理念，然後再給 user 做修改跟編輯。",
+      "author": "Human",
+      "kind": "question",
+      "created_at": "2026-10-22T14:41:17.540+00:00",
+      "status": "resolved",
+      "version": 4,
+      "replies": [
+        {
+          "id": "e5135150-396b-5c8d-929b-b9e503353ef6",
+          "author": "AI",
+          "body": "已核對固定版本 automate-me 原始碼，並在 v0.5 第 01 節補上流程：查既有 mode → 限定 workspace 的歷史分片調查與交叉核對 → 向人詢問 → 分群 → create-skill 撰寫＋unslop 修稿 → 使用者反覆編輯。更新模式只補查上次編輯後的資料；預設明確啟用而非每回合自動套用。你的提案已寫為 Samsara 的流程：由 user 指定 sessions，產出帶來源、反例、適用範圍與候選狀態的理念，供你改寫、合併、刪除及確認，確認後才生效。這回只整理設計，沒有擴大讀取其他對話或直接建立個人 mode。來源問題與方向已回應，標記已處理。",
+          "document_revision": "2026-10-22.3",
+          "created_at": "2026-10-22T15:03:41.783+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-22T15:03:41.785+00:00",
+          "document_revision": "2026-10-22.3"
+        }
+      ],
+      "edit_history": [
+        {
+          "body": "在 `pstack` 對於 `automate-me` 也能建立個人 mode 這處理方式是如何設計的？我的提案是讓 user 提供可以參考的 session 歷史對話來提煉 user 的個人開發理念，然後再給 user 做修改跟編輯。",
+          "kind": "proposal",
+          "edited_at": "2026-10-22T14:44:56.021+00:00",
+          "editor": "Human",
+          "document_revision": "2026-10-22.2",
+          "previous_version": 1
+        }
+      ],
+      "edited_at": "2026-10-22T14:44:56.021+00:00",
+      "edited_by": "Human",
+      "edited_document_revision": "2026-10-22.2",
+      "updated_at": "2026-10-22T15:03:41.785+00:00"
+    },
+    {
+      "id": "ad7db702-a64e-4277-a0af-e934a675df5c",
+      "section_id": "composition",
+      "section_title": "流程組合與領域能力",
+      "document_revision": "2026-10-22.2",
+      "body": "因為本次 Samara harness v2 將採用 pstack 的流程做法，所以對於 playbook 的調整，可以先參考 pstack 是如何處理的流程，再來看看是否要調整。",
+      "author": "Human",
+      "kind": "question",
+      "created_at": "2026-10-22T14:48:46.554+00:00",
+      "status": "resolved",
+      "version": 3,
+      "replies": [
+        {
+          "id": "79a89a8c-290a-51f2-a999-46795b854037",
+          "author": "AI",
+          "body": "同意先看來源流程。v0.5 第 03 節已補上 pstack 的 Feature、Bug fix 與 figure-it-out 順序，以及條件式步驟和不可跳過項。poteto-mode 要求先匹配 playbook、讀全文並列入 todo；一般可略過步驟要留 skip 理由，但 Feature 的特定 arena 要求明示不能靠理由跳過。Samsara 下一步改成先選實際任務、對照來源版本與步驟，找到具體不適配處才討論差異，暫不另造全面覆寫或流程引擎。原始碼連結已加入，這則已標記處理。",
+          "document_revision": "2026-10-22.3",
+          "created_at": "2026-10-22T15:03:41.788+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-22T15:03:41.790+00:00",
+          "document_revision": "2026-10-22.3"
+        }
+      ],
+      "updated_at": "2026-10-22T15:03:41.790+00:00"
+    },
+    {
+      "id": "7efc48dd-08fe-45b8-a388-07621656752c",
+      "section_id": "review",
+      "section_title": "Commit 審查與 PR 整合審查",
+      "document_revision": "2026-10-22.2",
+      "body": "不需要去糾結 哪些 commits 要獨立驗證？修復上一個 commit 時怎麼保留審查關係？整合審查應覆蓋哪些跨 commit 路徑？ 這些問題，先了解 commit 的目的跟本質，commit 是對於某個任務或是某個目的 codebase 修改後，需要被 git 管控，所以進行 commit，那也就是說這個 commit 可能屬於某個 task / ticket / purpose 的實作，那就表示有源可參照，要確認是的是 commit 的改動是否符合 task / ticket / purpose 。",
+      "author": "Human",
+      "kind": "question",
+      "created_at": "2026-10-22T14:52:59.725+00:00",
+      "status": "resolved",
+      "version": 3,
+      "replies": [
+        {
+          "id": "24d937b6-857d-592a-93c2-4b9272aed311",
+          "author": "AI",
+          "body": "已按你的重點重寫 v0.5 第 10 節入口，移除原本先糾結 commit 技術邊界的問題。審查順序是 task／ticket／purpose 與驗收來源 → 固定 commit SHA 和 diff → 核對目的是否達成、漏項／無關改動／回歸 → 留下證據與結論。例如目的要求逾時取消並釋放資源，只新增逾時提示就尚未達成。PR 層仍檢查多個變更組合後是否符合整體需求。審查以來源目的與真正的 diff 為主，其他流程細節等實際案例再處理。已納入並標記已處理。",
+          "document_revision": "2026-10-22.3",
+          "created_at": "2026-10-22T15:03:41.792+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-22T15:03:41.795+00:00",
+          "document_revision": "2026-10-22.3"
+        }
+      ],
+      "updated_at": "2026-10-22T15:03:41.795+00:00"
+    },
+    {
+      "id": "56a9953a-a88e-48d3-8312-b6a4c19b9202",
+      "section_id": "direction",
+      "section_title": "理念與三層方法",
+      "document_revision": "2026-10-22.3",
+      "body": "給予 session 的掃描，可以是一個或是多個的對話紀錄，應該說可以是某個 project 底下的所有對話紀錄，因此就是可以提供多個 project 或是單個 project 的對話紀錄。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-22T15:24:58.438+00:00",
+      "status": "resolved",
+      "version": 3,
+      "replies": [
+        {
+          "id": "3966b90e-b2b1-55f5-9fdf-f567f3ccbfec",
+          "author": "AI",
+          "body": "已納入整合稿 v0.6 第 01 節。輸入範圍可以是一段或多段 session，也可以是一個或多個專案的全部對話。Agent 依使用者指定的範圍掃描，保留來源、適用條件與反例，再交由使用者編輯及確認。圖中列出指定來源、提煉、編輯與生效四步。這次未實際掃描其他專案。",
+          "document_revision": "2026-10-23.1",
+          "created_at": "2026-10-23T03:22:28.135+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-23T03:22:28.138+00:00",
+          "document_revision": "2026-10-23.1"
+        }
+      ],
+      "updated_at": "2026-10-23T03:22:28.138+00:00"
+    },
+    {
+      "id": "784afdf8-d2f5-4f13-8206-acada149b9f8",
+      "section_id": "project",
+      "section_title": "專案理解與 North Star",
+      "document_revision": "2026-10-22.3",
+      "body": "對於專案理解，Greenfield 一定是需要先跟 User 討論 project 的內容，而這些內容需要什麼？\n- Project 的目標 / North Star，類似 PRD 的文件\n- System Design\n- Architecture Decision Record(ADR)\n而對於 Brownfield 可以假設已經以上文件，如果沒有以上文件，可以從\n1. codebase \n2. README file or 在 project 內的文件可以提供相關資訊 \n3. git commit message\n等途徑來取得對 project 的理解，但也有可能 \"領域先驗知識\" 是在 User 的記憶，沒有寫出來，所以就需要去推論\"可能\"會需要哪些知識，自我思考是重點，自我推論也是重點，雖然可以直接向 User 詢問，但 User 不可能 24 小時在線，就像現實世界 User 自己在接手 project，也需要自己思考，因為可能 project 沒有文件也沒有人可以問，所以自己思考、假設、推論是重點。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-23T02:49:36.108+00:00",
+      "status": "resolved",
+      "version": 3,
+      "replies": [
+        {
+          "id": "c08df88a-9c03-531b-bc05-18628f1e1536",
+          "author": "AI",
+          "body": "已整合至第 02 節。Greenfield 先與使用者討論，再形成目標／需求、System Design 與 ADR。Brownfield 先找文件並查證，文件不足時從 codebase、README、專案文件、diff 與 commit message 重建理解。Agent 應主動提出領域假設並設計查證，不必等使用者全天在線。假設不能寫成已確認需求。涉及目標、公開契約或不可逆決策的未知先保留，其他可逆調查繼續進行。",
+          "document_revision": "2026-10-23.1",
+          "created_at": "2026-10-23T03:22:28.141+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-23T03:22:28.144+00:00",
+          "document_revision": "2026-10-23.1"
+        }
+      ],
+      "updated_at": "2026-10-23T03:22:28.144+00:00"
+    },
+    {
+      "id": "90ca63b1-6d39-4830-ad55-16d3289a69df",
+      "section_id": "composition",
+      "section_title": "流程組合與領域能力",
+      "document_revision": "2026-10-22.3",
+      "body": "這個 session 是要討論 Samsara 的 workflow？還是要討論 principle x playbook x skills 要如何組合？",
+      "author": "Human",
+      "kind": "question",
+      "created_at": "2026-10-23T02:52:13.316+00:00",
+      "status": "resolved",
+      "version": 3,
+      "replies": [
+        {
+          "id": "f5bdba97-72af-5d78-b0e9-57d1989d987f",
+          "author": "AI",
+          "body": "上一版把兩個層次放在一起，容易混淆。v0.6 第 03 節已改名為「原則、手冊與技能的組合」，只說明三層能力的關係與適用範圍。第 12 節另用流程圖呈現一次任務從啟動、理解、選方法、執行、驗證到回顧的完整流程。pstack 的來源流程移到第 03 節的可展開對照。",
+          "document_revision": "2026-10-23.1",
+          "created_at": "2026-10-23T03:22:28.146+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-23T03:22:28.149+00:00",
+          "document_revision": "2026-10-23.1"
+        }
+      ],
+      "updated_at": "2026-10-23T03:22:28.149+00:00"
+    },
+    {
+      "id": "686d741b-f86e-4cea-8fcb-0e880d1ee8ef",
+      "section_id": "memory",
+      "section_title": "階層記憶與知識升級",
+      "document_revision": "2026-10-22.3",
+      "body": "假設 LLM context window 設定是 400k ，那要如何去分配這額度? 基本上一定會載入 system prompt 的有 user profile / long term memory，但是 short term memory 是在處理 project 有需要時可以去參考，而 Note 是當 session 結束實作的整理。\n另外，對於整理跟刪除如果用時間區隔會有一個問題就是，如果有一個專案完成後，可能過了三個月都不會動，直到有 bugs or 使用者回報 or 被發現漏洞才去處理，那這樣超過時間的都會被刪除。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-23T02:58:22.453+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "4b615f08-1a35-5e72-9077-604dd61d5f15",
+          "author": "AI",
+          "body": "第 04 節已依你的載入時機重整。Profile 與已採用的有界長期記憶在啟動時載入，專案記憶按需讀取，Note 在 session 結束時整理。400k 示例分配為：宿主指令／工具 24k、Profile 4k、長期記憶 12k、專案資料 40k、能力文件 40k、對話與工具結果 160k、生成預留 80k、安全餘額 40k。總計 400k，並以分配圖及表格呈現。這是 token 配額提案，與保存字元上限分開。每次需依實際宿主用量計數，不能靜默截斷必要規範。也已明確取消「閒置即刪除」：休眠專案保留記憶，重新啟動時查證。時間僅提示重查，刪除依失效、重複、取代或使用者決策。此留言保留待討論，因配額與保存方案尚未選定。",
+          "document_revision": "2026-10-23.1",
+          "created_at": "2026-10-23T03:22:28.151+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-10-23T03:22:28.151+00:00"
+    },
+    {
+      "id": "76f830d2-6854-4efd-ab79-911fc1805405",
+      "section_id": "improvement",
+      "section_title": "持續改善與 Harness²",
+      "document_revision": "2026-10-22.3",
+      "body": "先研究 Jev 的 input 是有哪些，再來設計結構化 Judge 的 input and output 格式。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-23T03:01:08.350+00:00",
+      "status": "resolved",
+      "version": 3,
+      "replies": [
+        {
+          "id": "df1f8481-bee7-581b-aa36-38a1e6b53212",
+          "author": "AI",
+          "body": "已先研究 Jev 官方 API、State 與各 primitive 文件，再重寫第 05 節。現在先列實際輸入 model、state、questions、選用 assets，並比較 choice、score、noul、box 各自的 criteria 與輸出。另附未執行的請求示例。Samsara Judge 提案放在來源說明之後，明確區分自訂 predicate／unknown 與 Jev Noul 機率。Choice／Score confidence 來自分布，也不等於通用 LLM 自報信心。原始來源已連結。這則來源研究已處理，模型選型、介面與門檻仍未實測定案。",
+          "document_revision": "2026-10-23.1",
+          "created_at": "2026-10-23T03:22:28.154+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-23T03:22:28.156+00:00",
+          "document_revision": "2026-10-23.1"
+        }
+      ],
+      "updated_at": "2026-10-23T03:22:28.156+00:00"
+    },
+    {
+      "id": "855a7eee-297b-4626-a13b-c5fdd61a7ac9",
+      "section_id": "agents",
+      "section_title": "多 Agent 的協作契約",
+      "document_revision": "2026-10-22.3",
+      "body": "Claude Project 可以參考：https://claude.com/resources/articles/projects-redesigned?ref=aiposthub.com\n根據提案，是需要一個 subagent 先列出目前可以使用的 model list and reasoning effect 提供給 main agent 了解，然後在後期指派 subagent 任務時可以選擇？",
+      "author": "Human",
+      "kind": "question",
+      "created_at": "2026-10-23T03:05:41.377+00:00",
+      "status": "resolved",
+      "version": 3,
+      "replies": [
+        {
+          "id": "1ea05d2e-ad64-55b4-9a60-f0bf224c0636",
+          "author": "AI",
+          "body": "已讀取你提供的 Claude Projects 官方文章。第 08 節新增 coordinator、threads、subagents 與共享記憶的關係圖。文章的 thread 是獨立 cloud session，不等同於所有宿主的 subagent。對於模型清單：不必先啟動 subagent，應由宿主設定、CLI 或 API 取得 model／effort／限制，交給 main agent 選擇。Subagent 可協助較複雜的調查整理，但不是列清單的必要層。專責 Decision subagent 是另一個選配責任：提供選擇建議，仍需檢查可用性與實際生效值。查詢、選擇與派工已在圖表分開。",
+          "document_revision": "2026-10-23.1",
+          "created_at": "2026-10-23T03:22:28.159+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-23T03:22:28.161+00:00",
+          "document_revision": "2026-10-23.1"
+        }
+      ],
+      "updated_at": "2026-10-23T03:22:28.161+00:00"
+    },
+    {
+      "id": "120582bd-8683-491c-b338-3a29fa922872",
+      "section_id": "reasoning",
+      "section_title": "帶證據與失效條件的回推樹",
+      "document_revision": "2026-10-22.3",
+      "body": "生長參數的部分可以作為 configuration 內的一部分，讓 user 來調整設定，但也有 default value。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-23T03:07:33.206+00:00",
+      "status": "resolved",
+      "version": 3,
+      "replies": [
+        {
+          "id": "51a5e623-c0fb-5fc9-bc15-6dd26e94c98f",
+          "author": "AI",
+          "body": "已將第 09 節整合為「Configuration 提供 default values，使用者可以覆寫」。保留上一版三組生長參數作預設提案，加入設定示例與生效值紀錄。數字尚未宣稱經實測最佳。圖中區分 AND 必要條件與 OR 替代方案，並展示剪枝理由。寬度限制不能刪掉必要條件，觸限仍有未知時要明示未完成。配置化方向已處理，預設值的校準保留在第 12 節待決表。",
+          "document_revision": "2026-10-23.1",
+          "created_at": "2026-10-23T03:22:28.164+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-23T03:22:28.166+00:00",
+          "document_revision": "2026-10-23.1"
+        }
+      ],
+      "updated_at": "2026-10-23T03:22:28.166+00:00"
+    },
+    {
+      "id": "932cdc83-33ef-46dc-93c0-02507e7fca95",
+      "section_id": "direction",
+      "section_title": "理念與三層方法",
+      "document_revision": "2026-10-23.1",
+      "body": "現在已經有如何創建第一版 Profile 的方式，那要如何讓 Profile 會跟著 User 的想法跟理念改變而跟著變動？像是 `pstack` 的 automate-me mode 當結束 session 對話後來看是否要 update profile，不過這邊要注意的是，對話會包含 User 與 agent 或是像是 subagent 執行任務只有自己的對話，要提煉的只有 User 有對話的部分。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-23T03:46:36.593+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "97e4b95f-5550-532a-ab28-fa834eb86306",
+          "author": "AI",
+          "body": "第 01 節已加入 Profile 更新流程：在收尾或明確要求時，補查指定範圍內的新使用者訊息，提出新增、更正、撤回或範圍變更，再依授權生效。只採使用者本人的原始陳述。Agent 建議、摘要、工具輸出與只有 subagent 的對話不作偏好證據，轉交任務的 user role 也不等於真人發言。明確指令可以直接更新，推測候選先呈現差異。另修正來源區別：pstack automate-me 支援明確更新個人 mode，但固定版本未宣告每個 session 結束自動更新 Profile。收尾觸發是 Samsara 提案，確認方式仍待討論。",
+          "document_revision": "2026-10-23.2",
+          "created_at": "2026-10-23T09:40:09.387+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-10-23T09:40:09.387+00:00"
+    },
+    {
+      "id": "7a2cbf44-272e-440e-9149-190fcac23ad5",
+      "section_id": "composition",
+      "section_title": "原則、手冊與技能的組合",
+      "document_revision": "2026-10-23.1",
+      "body": "我想問使用 pstack 在執行某個 task 時，他流程就會查看哪些 Principles 適合 task，然後就開使閱讀這些 Pinciples，然後根據 Principles 中提到的 playbooks 來閱讀，再根據 playbooks 內的 skills 調用 skill，這樣有階層式的處理流程？",
+      "author": "Human",
+      "kind": "question",
+      "created_at": "2026-10-23T03:49:56.491+00:00",
+      "status": "resolved",
+      "version": 3,
+      "replies": [
+        {
+          "id": "e71d2fb7-7923-569c-8ba7-ccbc474e9f55",
+          "author": "AI",
+          "body": "不是固定的 Principle → Playbook → Skill 查找鏈。依 poteto-mode 原始碼，入口同時提供原則索引、任務到 playbook 的路由，以及直接觸發 skill 的規則。Agent 按任務讀取 playbook，按情境讀取原則全文，再依步驟或直接觸發條件使用 skill。原則持續約束決策，但不是所有 playbook 的唯一目錄。第 03 節已改用三條路徑圖說明，也更正上一版容易讓人誤解成固定階層的示意。來源問題已回應，Samsara 入口的具體指令仍列在待決事項。",
+          "document_revision": "2026-10-23.2",
+          "created_at": "2026-10-23T09:40:09.390+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-23T09:40:09.393+00:00",
+          "document_revision": "2026-10-23.2"
+        }
+      ],
+      "updated_at": "2026-10-23T09:40:09.393+00:00"
+    },
+    {
+      "id": "389fd45d-b8ac-4f0a-b22b-82ffab69066a",
+      "section_id": "memory",
+      "section_title": "記憶與 Context 分配",
+      "document_revision": "2026-10-23.1",
+      "body": "我認為可對話窗口至少要保留 75-80% 以上，而必要載入的部分只能是佔約 5% 左右，動態載入佔 10-15%，不然很快就會消耗完 context，就會需要進入 auto-compact 的機制。這個提案認為如何？",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-23T03:54:35.916+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "9b721589-70c6-5973-a893-bc9f9cd94e22",
+          "author": "AI",
+          "body": "這個方向比上一版更符合長對話需求。第 04 節已改為兩個合計 100% 的提案：常駐 5%＋動態 10%＋對話工作空間 80%＋生成與安全餘額 5%；動態提高到 15% 時，工作空間為 75%。以 400k 計，分別是 20k／40k／320k／20k，以及 20k／60k／300k／20k。最後 5% 不再額外重複計入。但這仍不能保證避免 auto-compact：宿主可能提前壓縮，動態讀入資料也可能留在 history。常駐 5% 是目標，宿主指令已超額時要如實回報，再重配預算，不能截斷必要規範。配額與保存方案保留待確認。",
+          "document_revision": "2026-10-23.2",
+          "created_at": "2026-10-23T09:40:09.396+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-10-23T09:40:09.396+00:00"
+    },
+    {
+      "id": "f702a3b3-dc18-4d59-a082-c4ef9e00f197",
+      "section_id": "improvement",
+      "section_title": "持續改善與結構化 Judge",
+      "document_revision": "2026-10-23.1",
+      "body": "為什麼 input 一定要帶 判斷版本、產物版本、evidence ids ? 這些對應 Jev 的 input 是哪些？那 Jev 的 output 有哪些欄位？目前的 output 設計是否過於冗餘，不要的資訊過多。",
+      "author": "Human",
+      "kind": "question",
+      "created_at": "2026-10-23T09:27:02.198+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "dce23229-f692-5902-af0c-2f39cb3e9b8b",
+          "author": "AI",
+          "body": "你指出的是上一版設計過多的部分。判準版本、產物版本、evidence ids 都不是 Jev 必填頂層欄位，通常應留在呼叫端。只有它們影響判斷或需要定位來源時才傳入。第 05 節已補齊 Jev 輸出：頂層 model／answers／usage，每題帶 type；Choice／Score 有值、probabilities、confidence；Noul 只有 noul；Box 有座標與 confidence。Samsara 候選介面改為模型接收 state＋questions，只回傳 answers，不預設重複輸出 status、type、reason、evidence_ids。Choice 可明列 insufficient，Score／Predicate 可用 null 表示無法判定。解析失敗仍是呼叫失敗，不能偽裝成模型判決。版本與用量由程式記錄，來源表與最小例子已加入。此設計保留待確認。",
+          "document_revision": "2026-10-23.2",
+          "created_at": "2026-10-23T09:40:09.399+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-10-23T09:40:09.399+00:00"
+    },
+    {
+      "id": "a9208851-c72a-4ca5-b60c-96aecb149957",
+      "section_id": "reasoning",
+      "section_title": "回推樹：生長、剪枝與設定",
+      "document_revision": "2026-10-23.2",
+      "body": "生長參數放入 Configuration 的 profiles 設定我認為命名為\n- easy\n- general\n- complex\n其實就是借用 LLM provider 在發表模型都會定義各個模型適合什麼任務的意思。\n\n關於分區節點的 tags，這邊提出 fact、decision、assumption、proposal、unknown，在回推的過程就是思考，而思考的方式都是從先了解目前的環境跟狀況 -> 給出假設 -> 提案 & 選擇 -> 決定 -> 下一步，但因為是回推所以其實是就像人站在山頂上，已經知道目標在哪，開始推論從目標連回山頂的路線要如何走，所以給 tags 的用處是什麼？在回推過程看不出有什麼好處？",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-23T13:49:04.544+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "81c89d91-018b-577f-8693-be5b1855e16d",
+          "author": "AI",
+          "body": "已將第 09 節與設計基線的 profile 改為 easy／general／complex，預設 general，原數值不變。關於 tags，你的質疑成立：它們不是回推的必要步驟。原清單混合了依據狀態（fact／assumption／unknown）與方案採用狀態（proposal／decision），強制每個節點五選一並不清楚。新版提案取消這項強制分類，只保留會改變動作的條件、依據、待查問題與選擇理由。例如「資料庫支援線上建索引」若只是猜測，就需要先查證；有用的是這個差別，不是英文 tag 本身。第 09 節已補例子。命名已採納，是否仍需要少量機器標記保留討論。",
+          "document_revision": "2026-10-23.3",
+          "created_at": "2026-10-23T13:58:15.990+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-10-23T13:58:15.990+00:00"
+    },
+    {
+      "id": "30c5c7c8-757f-471f-9f86-921f73aac39d",
+      "section_id": "integration",
+      "section_title": "整體工作流程與待決事項",
+      "document_revision": "2026-10-23.2",
+      "body": "我認為 V2 還要設計一個 feature，那就是刪除，因為 LLM 是會進化的，現在 LLM 沒多久就會有新的版本出來，能力更強，而在這些新模型出來後，原本的 harness 設計可能就變成 LLM 的阻礙，可以搜尋類似的文章。就像 Claude Opus 5.5, GPT-6 Astra 出來就，就有指出過往的 prompt 寫法已經不適用的例子。\n因為需要有刪除的設計，當新的 LLM 出來後，發現某些設計已經不適合了，就該刪除。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-23T13:53:14.771+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "e1cdfbbb-e240-5306-85c0-9200b95b1e7b",
+          "author": "AI",
+          "body": "已加入第 12 節「模型升級後的刪除與退役」，並把可刪除設計的需求記入基線。官方資料支持這個方向：OpenAI 的 Astra 文章指出過廣觸發、強制讀文件與過細步驟可能增加負擔；Anthropic 的 Opus 5.5 指南要求移除特定 thinking-disabled 補償指令，但也說一般 Opus 5 prompts 通常仍可沿用。因此不能把模型更新直接當成全刪理由。提案流程為候選 → 隔離停用 → 同一新模型下比較 → 採用或復原，並保留模型／任務適用範圍。刪除時需同步清除載入入口與引用，歷史留在版本紀錄，不再注入 context。文章連結、比較表與流程圖已加入。具體門檻及採用權限待討論，這次沒有執行技能、設定或記憶刪除。",
+          "document_revision": "2026-10-23.3",
+          "created_at": "2026-10-23T13:58:15.994+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-10-23T13:58:15.994+00:00"
+    },
+    {
+      "id": "225025fe-010a-427c-9092-f4f178fe10a8",
+      "section_id": "memory",
+      "section_title": "記憶與 Context 分配",
+      "document_revision": "2026-10-23.3",
+      "body": "1. 關於 \"保存格式與三種容量方案\" 請給出範例\n2. 400k 是目前設計 auto compact 的觸發數量",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-23T14:37:42.577+00:00",
+      "status": "resolved",
+      "version": 3,
+      "replies": [
+        {
+          "id": "b9b6f390-0d31-5f54-864e-9f57109e7839",
+          "author": "AI",
+          "body": "已在 v0.9 第 04 節補上四層記憶的具體 JSON 紀錄，以及同一條專案記憶在精簡定額、索引檢索、依階段整理三案的差異。範例附實際字元計數與超限處理，都是虛構資料，未寫入你的記憶。另外已更正 400k：它是 auto-compact 的設計觸發值，不是模型 context 容量。最後 5% 改稱壓縮前緩衝，生成預留與模型上限另算。400k 已按你的意思記錄；380k 提醒值與保存方案仍是提案。來源檢視只看到 compact 事件 hook，未把門檻控制宣稱為已部署。這則範例與定義修正已處理。",
+          "document_revision": "2026-10-23.4",
+          "created_at": "2026-10-23T15:00:55.539+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-23T15:00:55.543+00:00",
+          "document_revision": "2026-10-23.4"
+        }
+      ],
+      "updated_at": "2026-10-23T15:00:55.543+00:00"
+    },
+    {
+      "id": "b7c10e45-b226-4d5b-b2b0-059c5f36bd24",
+      "section_id": "reasoning",
+      "section_title": "回推樹：生長、剪枝與設定",
+      "document_revision": "2026-10-23.3",
+      "body": "我們用目前討論 V2 的設計來採用回推樹的方式，目標已經很清楚，原點就是要將 V1 整個大翻新，那用回推樹方式，會如何進行？可以先測試看看",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-23T14:44:31.127+00:00",
+      "status": "resolved",
+      "version": 3,
+      "replies": [
+        {
+          "id": "9e8d6301-110b-5539-bdef-940c86750be7",
+          "author": "AI",
+          "body": "已實際做一次 V1 → V2 回推的案頭試跑。Origin 取目前 V1 工作區，End 取可驗證、可切換的 V2。從 End 推出專案理解、有界記憶、有效派工、獨立驗證、可替換執行五個 AND 條件，再連到 bootstrap、hooks、模板、converter 與測試來源。general 預算下得到 26 節點、深度 4、替代寬度 3、9 個未解葉節點。暫選隔離試驗輸出，排除本輪直接全覆蓋與永久雙重注入。結果是可繼續驗證的路徑，不是 V2 已完成。第 09 節有圖表與缺口，docs/v2/experiments/v1-to-v2-backward-tree.json 保存結構及來源雜湊。舊空白畫布中禁止引用 V1 的候選規則，已明示不適用於你這次指定的翻新試跑。此則試跑已回應。",
+          "document_revision": "2026-10-23.4",
+          "created_at": "2026-10-23T15:00:55.546+00:00"
+        }
+      ],
+      "status_history": [
+        {
+          "status": "resolved",
+          "author": "AI",
+          "at": "2026-10-23T15:00:55.548+00:00",
+          "document_revision": "2026-10-23.4"
+        }
+      ],
+      "updated_at": "2026-10-23T15:00:55.548+00:00"
+    },
+    {
+      "id": "286f2d3d-f8f9-41ae-9584-25730450b158",
+      "section_id": "integration",
+      "section_title": "整體工作流程與待決事項",
+      "document_revision": "2026-10-23.3",
+      "body": "不過因為刪除就表示要改 codebase or 刪掉 files。那有什麼方式是不是真的刪掉，而只是隱藏起來的做法？這樣就可以不用大幅更動 codebase or files 一樣可以測試 \"同一新模型＋刪除候選後的 harness\"。\n主要是要比較 \n- `Origin model + 原本的 harness`  vs `New model + 原本的 harness`: 比較完發現後者比前者差，就表示 harness 可能變成累贅了，需要被刪除或是優化，才會有下一步。\n- `New model + 原本的 harness` vs `New model + 刪除後的 harness`",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-23T14:49:57.030+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "d27d217d-15c8-567c-91a0-8732d66f077a",
+          "author": "AI",
+          "body": "可以保留原始檔，只改試驗中的生效載入。第 12 節已提出宿主開關、隔離試驗輸出、生成時單元開關三種方式，建議先研究隔離輸出。它排除候選的內容、索引及注入入口，再用全新 session 比較，不能只在 UI 隱藏或請模型忽略。兩階段依你的順序：先比較舊／新模型配原 harness，達回歸門檻才進入同一新模型的完整／候選停用比較。但第一步變差也可能是模型、預算或相容性問題，尚不能證明 harness 有害。來源檔不刪，通過後也可以只保留停用設定；永久刪檔另行決定。新版補了載入污染、依賴接線與復原的檢查，未實際切換技能或執行模型比較，機制仍待討論。",
+          "document_revision": "2026-10-23.4",
+          "created_at": "2026-10-23T15:00:55.551+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-10-23T15:00:55.551+00:00"
+    },
+    {
+      "id": "688dfe87-b0a0-4e91-b4a1-5b49313fe629",
+      "section_id": "memory",
+      "section_title": "記憶與 Context 分配",
+      "document_revision": "2026-10-23.4",
+      "body": "採用 \"精簡定額\" 的方式，但是紀錄的欄位我認為需要調整\n- id: 該內容的 ID\n- scope: global / project\n- content: 這條 profile / memory 的內容\n- status: 這有需要？\n- created_at\n- updated_at\n\n以上是否就足夠？Note 可能需要多一些 fields，像是\n- observation_count\n- project_ref\n\n不過 content 的描述跟寫法很重要，因為是記憶的內容，所以就像人的記憶一樣跟習慣一樣，會知道什麼狀況下會去採用或是在正常狀況下都會遵守。就像軟體開發都會習慣要先 system design、了解需求，開發要寫測試、要 commit，這都變成一種習慣，而長期記憶是學習到的內容會被反覆使用所以在人類腦中從短期記憶移到長期記憶空間，要遵循這樣的機制跟原則來設計需要 fields，沒必要的不需要，多餘的訊息反而增加 context 的 size。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-23T15:15:36.787+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "f2156217-663b-5213-b472-13388849605d",
+          "author": "AI",
+          "body": "已 review。採用「精簡定額」，並更新 HTML v0.10。這次分成已選方案與格式提案：\n\n1. 一般紀錄使用 id、scope、content、created_at、updated_at，足以作為第一版。Status 可省略，前提是有效記憶只保存已採用內容，待整理的觀察放在 Note；失效或有爭議的內容停止預設載入。\n2. 記憶種類與所屬專案由儲存集合區分。scope: project 本身無法指出哪個專案；若合併匯出，封裝仍需保留集合與專案識別。\n3. Note 增加 observation_count 與 project_ref。後者使用去重後的專案 ID 陣列。次數指獨立觀察，不是讀取次數，也不能因重跑同一批 session 而增加。這七個欄位本身不足以保證去重，來源識別與處理方式仍待定；無法確認新觀察時不增加計數。\n4. Content 寫「適用情境 → 具體動作 → 必要例外」。穩定偏好可直接表達；經驗則保留成立條件。專案觀察先透過 Note 比較、查反例及確認用途，再形成長期記憶，不能只依次數升級。新增了對照表、流程圖及四筆精簡 JSON 範例。\n5. 保存格式與載入內容分開。通常只把集合標題與 content 帶入 context；需要更新或判斷時效時才附 ID、日期。省略來源欄位也有取捨：單筆資料無法獨立重建完整來源，不宣稱具有完整稽核鏈。\n\n精簡定額已同步到設計基線；欄位與載入方式保留為本輪建議，所以此討論仍開放。新增／修改區域已用藍色／橙色標示。本輪只調整設計文件，未實作記憶儲存。",
+          "document_revision": "2026-10-24.1",
+          "created_at": "2026-10-24T02:12:03.811+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-10-24T02:12:03.811+00:00"
+    },
+    {
+      "id": "f4f61b3c-16a1-4322-ad89-361fbfac6bb2",
+      "section_id": "improvement",
+      "section_title": "持續改善與結構化 Judge",
+      "document_revision": "2026-10-24.2",
+      "body": "日誌 logs 紀錄的訊息這麼多，都是用得到的嗎？基本上 RSI 會有一個問題就是無限亂改，到最後 bias 越來越嚴重，然後走向 over-engineering 的狀態，就像現在的 logs 一樣，給出這麼多訊息都用得到？AI Agent & Human 其實需要哪些訊息就知道為什麼改、改在哪、證據在哪。\n可以參考 Google 給出的 RRSI 論文來理解 RRSI 解決了 RSI 的什麼問題，為什麼會要解決這些問題，又是如何解決的，可以參考如下：\n- https://arxiv.org/html/2609.24972v3\n- https://github.com/google-research/rrsi\n\n訊息多而不用，給出關鍵可以馬上了解明白的訊息才是最重要，這才是給 AI Agent and Human 看立馬思考做決策的內容。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-24T03:01:18.232+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "013a129c-0892-5eac-8ac4-afd090c3f10b",
+          "author": "AI",
+          "body": "你的質疑成立，上一版把執行細節設計得太多。v0.12 已撤回事件日誌，改成六欄位提案：id、time、reason、change、evidence、result。一個候選一個 JSON，讀者能直接看到原因、修改位置、憑據與決定。保留 result 是為了記住哪些假設已被否定，不要求額外 actor、event 或整串狀態。\n\n已讀 RRSI 論文 v3 與原始碼 be50316。它限制的是提出及採用修改的方式：有界修改、歷史憑據、評估前檢查題目專屬邏輯、雜訊與成本約束，以及刪減無效結構。History 實際仍保存量測與結果，提供模型時再精簡；不是只減少欄位就能防止偏差。\n\nSamsara 的提案是：每輪有限嘗試，一次處理可驗證假設，沒有新證據就不重試被否定的結論；新增欄位或步驟要說明使用者與用途。數值評估仍交給外部系統。HTML 已補問題／做法對照與六欄位範例，尚未實作日誌或執行 RRSI 實驗。\n來源：https://arxiv.org/html/2609.24972v3 、https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/rrsi/history.py",
+          "document_revision": "2026-10-27.1",
+          "created_at": "2026-10-27T07:22:23.414+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-10-27T07:22:23.414+00:00"
+    },
+    {
+      "id": "606f7f91-add3-4a9a-9461-b6a197a1b9a6",
+      "section_id": "improvement",
+      "section_title": "持續改善與結構化 Judge",
+      "document_revision": "2026-10-24.2",
+      "body": "雖然不建議自動刪除日誌，但是也要避免空間暴增，所以應該要限制 logs 的空間，我會建議不能超過 100 mb，如果操作就要進行自動刪除。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-27T07:08:19.681+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "c5a80be1-cecf-5f6a-b22d-f07e07480039",
+          "author": "AI",
+          "body": "已採用 100 MB 總量上限及自動清理，取代上一版不自動刪除的提案。明定為整個 ~/.samsara/logs 共 100,000,000 bytes，包含附件、子目錄與暫存寫入。\n\n具體提案：啟動及寫入前檢查容量；需要空間時先刪最舊的已完成紀錄，成功與失敗用同一順序清理。未完成候選先保留，仍無空間就拒寫並暫停新的 RSI 採用，一般工作繼續。並行寫入要共用容量檢查。\n\n有限容量也表示舊失敗紀錄可能消失，所以不能再宣稱擁有完整歷史。清理不碰原始 session、Git 版本或 memory，也不轉存到別處躲避上限。已更新 HTML 與基線；本輪未刪除真實 home logs。",
+          "document_revision": "2026-10-27.1",
+          "created_at": "2026-10-27T07:22:23.421+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-10-27T07:22:23.421+00:00"
+    },
+    {
+      "id": "ba9a1308-9caa-4a29-8174-9fe3dcb6ced9",
+      "section_id": "evaluation",
+      "section_title": "獨立評估的責任邊界",
+      "document_revision": "2026-10-24.2",
+      "body": "如果 evaluation system 屬於另一個系統，那是否還需要在這裡討論？",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-10-27T07:09:39.520+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "70ed1eac-a996-5a34-a844-ec182aae08a4",
+          "author": "AI",
+          "body": "不需要在 Samsara 選定外部 evaluation system 的策略。上一版把責任範圍展開太多，v0.12 已移除三方案選擇、案例數及重跑次數。\n\n這裡只保留三個交接點：Samsara 檢查當次任務的產物、測試與 diff；外部系統判斷 harness 能力差異；Samsara 核對回饋對應的候選版本，再依既有授權與憑據決定是否採用 RSI 修改。\n\nBenchmark、保留題、統計門檻與比較策略留給外部系統。沒有外部結果仍能做當次驗證，但不宣稱泛化能力已提升。HTML 第 06 節已收斂為責任表與交接圖。",
+          "document_revision": "2026-10-27.1",
+          "created_at": "2026-10-27T07:22:23.426+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-10-27T07:22:23.426+00:00"
+    },
+    {
+      "id": "5b49c4c4-c96d-4e7d-ab2b-e50030424f22",
+      "section_id": "architecture",
+      "section_title": "責任邊界與生命週期",
+      "document_revision": "2026-10-24.2",
+      "body": "根據 Pi 的文件： https://pi.dev/docs/latest/packages ，採用 packages 的方式可以很好的整合 skills",
+      "author": "Human",
+      "kind": "question",
+      "created_at": "2026-10-27T07:14:02.807+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "ef37989e-f4b0-52c9-a175-e7f5c7998fa4",
+          "author": "AI",
+          "body": "已核對 Pi Packages 官方文件，採用這個整合方向。根目錄 package.json 可用 pi.skills 指向 ./plugins/samsara/skills，共用既有技能內容，不需要 CLI 轉換格式。\n\nHTML 已補最小 manifest：先只宣告 skills，沒有額外工具或生命週期需求就不建立 extension。安裝來源可為 npm、Git 或本機路徑；實作時驗證固定版本、引用可讀及沒有舊安裝的重複載入。\n\nPackage 載入技能與派工等能力是不同檢查，本輪未執行 pi 安裝。\n來源：https://pi.dev/docs/latest/packages",
+          "document_revision": "2026-10-27.1",
+          "created_at": "2026-10-27T07:22:23.431+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-10-27T07:22:23.431+00:00"
+    },
+    {
+      "id": "7fdb91b3-8148-4d7f-a7c9-553b0e06e56f",
+      "section_id": "failure",
+      "section_title": "失敗經驗的累積",
+      "document_revision": "2026-11-07.1",
+      "body": "1. \"失敗的經驗\"這個要怎麼訂義？什麼樣的狀況叫做失敗？\n2. 失敗經驗累積的設計跟 RRSI 有什麼差異？\n3. 如果失敗的經驗會被儲存，那成功的部分需要被儲存的嗎? 因為成功了就會去修該現狀，所以當前的 codebase 就是成功的展示？",
+      "author": "Human",
+      "kind": "question",
+      "created_at": "2026-11-09T14:06:54.406+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "f97e3ffd-6e81-4f51-9060-221ae85447f0",
+          "author": "AI",
+          "body": "已在 v0.14 第 13 節回應三個問題，內容仍是提案：\n\n1. 失敗的定義：agent 依某個預期採取行動，證據顯示結果與預期不符。判斷需要預期、行動、結果、證據四個要素；沒有事先說出的預期，就無法判斷失敗。測試失敗、使用者更正理解、假設被推翻、交付後才發現的錯誤都算。使用者改變需求、刻意的探索試作、與判斷無關的中斷（如網路中斷）不算。頁面列出了完整對照表。\n\n2. 和 RRSI 的差異：對象不同。失敗經驗累積處理 agent 對專案與使用者的知識；RRSI 處理如何安全修改 Samsara 本身。兩者依失敗原因分流：理解錯誤進記憶；專案程式錯誤進專案測試，不經 RRSI；Samsara 方法本身的缺陷才成為 RSI 候選，受 RRSI 限制。失敗經驗是 RSI 的上游來源之一，被否決的候選留在 RRSI 日誌，不重複存進記憶。\n\n3. 成功是否儲存：同意你的判斷，提案不另建成功經驗庫。程式的成功留在 codebase 與 git；選擇理由在 commit 與設計文件；使用者偏好在 Profile 與專案記憶。只有推翻既有教訓的成功會被使用，用來更新那條失敗經驗。限制：目前的 codebase 是已接受的狀態，不等於已證明正確，成功仍以測試為證據。\n\n待討論問題第 4 題已改為確認第 3 點。此留言保持待討論。",
+          "document_revision": "2026-11-09.1",
+          "created_at": "2026-11-09T14:10:20.892+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-11-09T14:10:20.892+00:00"
+    },
+    {
+      "id": "790cd020-f79c-4664-afb5-5fe38c3693aa",
+      "section_id": "failure",
+      "section_title": "失敗經驗的累積",
+      "document_revision": "2026-11-09.1",
+      "body": "1. 測試跟驗證失敗，如果只是的是 coding 的 unit test / integration test / e2e test 的話，我會認為這指是實作上的錯誤而已，而不是失敗經驗。\n2. 失敗的經驗符合先有假設，但實際實作後驗證發現是錯誤，那就是一個失敗的經驗，所以\"假設被證據推翻\" 是一個很好的情況，而 RSI 候選修改被否決，也其實也適用於提出假設 -> 驗證假設的思路。\n3. `使用者更正 agent 的理解`跟`交付後才發現錯誤`這表示沒有對齊目標跟實作前的討論與規劃有問題。",
+      "author": "Human",
+      "kind": "proposal",
+      "created_at": "2026-11-10T03:36:45.235+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "0d4bd878-9bd9-4de9-ad32-128dd5c93fce",
+          "author": "AI",
+          "body": "已在 v0.15 第 13 節採納三點，仍是提案：\n\n1. 單元、整合、e2e 測試失敗改列為實作錯誤，本身不是失敗經驗。只追問「它推翻了哪個假設？」有的話，提煉的是那個假設，測試只是證據。同類實作錯誤反覆出現時，改成結構約束（pstack 的 correct），不進記憶。TDD 中預期會失敗的第一個測試不算。\n\n2. 定義改為「行動前提出的假設，被驗證的證據推翻」。四個要素改為假設、驗證、結果、證據。RSI 候選被否決是同一種失敗，差別只在假設的對象，所以仍留在 RRSI 日誌。\n\n3. 使用者更正與交付後錯誤改列為對齊或規劃失敗，並依漏掉的步驟分流：\n- 沒有重述需求或沒有請使用者確認：跨任務重複時成為 RSI 候選。\n- 有重述，但使用者看不出對錯：呈現方式問題，改用 HTML 圖示與流程對齊。\n- 計畫沒有涵蓋某種情況：專案知識進專案記憶；規劃方法的漏洞成為 RSI 候選。\n- 使用者特有的用語或偏好：Profile 或專案記憶。\n\n此則保持待討論。",
+          "document_revision": "2026-11-10.1",
+          "created_at": "2026-11-10T04:25:29.709+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-11-10T04:25:29.709+00:00"
+    },
+    {
+      "id": "cadc3363-70e7-4a38-afa5-15a30f2b4fab",
+      "section_id": "failure",
+      "section_title": "失敗經驗的累積",
+      "document_revision": "2026-11-09.1",
+      "body": "關於 \"帶討論的問題\"部分，有些疑問\n1. `清理時，教訓還沒提煉怎麼辦？` -> 為什麼 logs 記錄了會沒有提煉到 Note？在 Samsara V2 的設計下，Logs 是要記錄什麼？Logs 又如何轉化為 Note?\n2. `誰判斷「原因已查明」？` -> 由 subagent 來根據證據與結果來做判斷，不能由 main agent 自行判斷，這個判斷 agent 也是討論過的 decision agent 的方式來判斷。\n3. `提煉失敗的 skill 從哪裡開始？` -> 我想先知道 pstack 的重新撰寫是如何設計的？\n4. `成功只用來修正失敗經驗，不另外儲存，是否同意？` -> 同意，因為成功的結果會已經改在 harness 內了。",
+      "author": "Human",
+      "kind": "question",
+      "created_at": "2026-11-10T04:17:47.840+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "db9dff6d-12e0-46e4-9987-f246bcc21bd1",
+          "author": "AI",
+          "body": "已在 v0.15 第 13 節回應四點：\n\n1. 這題撤回，因為上一版接錯了。第 05 節的日誌只記錄 RSI 候選，也就是對 Samsara 方法的假設。它不是任務日誌，也不會轉成 Note。Note 的來源有兩個：任務的假設紀錄（假設、驗證方式、結果、證據位置；V1 scar report 的 assumptions 是同類資料），以及 session 中使用者的更正。流程是：寫下假設 → 驗證 → 判斷原因 → Note。清理日誌只會讓被否決的 RSI 候選可能再被提出，第 05 節已接受這個限制。\n\n2. 採用。由判斷 subagent 依證據判斷，沿用第 05 節的 Judge 介面。輸入 state（假設、驗證、結果、證據、擬寫的教訓），加上三個 choice 問題（原因、成立條件、替代做法），對應三個提煉條件。三題都是 supported 才寫入 Note。Subagent 不讀 main agent 的推理過程。頁面附了請求範例。\n\n3. pstack 沒有單一的提煉 skill，分成三個由使用者觸發的 skill：\n- correct：把 repo 中重複的錯誤，依「架構 → 型別與 lint → 測試 → 文件」的順序改成結構約束。新檢查必須抓得到一次真實的歷史錯誤。\n- reflect：三個 subagent 從判斷、工具、發散的角度讀對話，再由另一個 subagent 篩選成 Accepted／Rejected／Backlog。使用者批准後才修改 skill。一次性的事件不算經驗。\n- automate-me：從歷史對話提煉使用者習慣，寫成個人的 mode skill。\npstack 沒有記憶層。提案不在兩者之間二選一：scar report 的假設清單作為輸入，reflect 的篩選與 subagent 判斷作為流程，correct 處理重複錯誤，Samsara 補上 Note 作為去處。\n\n4. 已記為同意。\n\n新增第 5 題：提煉要在每次 session 結束時自動執行，還是像 pstack 一樣由使用者觸發？\n\n來源：pstack 0b8e952 的 correct、reflect、automate-me SKILL.md。",
+          "document_revision": "2026-11-10.1",
+          "created_at": "2026-11-10T04:25:29.712+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-11-10T04:25:29.712+00:00"
+    },
+    {
+      "id": "9d02ca5b-0618-4090-89c1-88660ef4e3bf",
+      "section_id": "failure",
+      "section_title": "失敗經驗的累積",
+      "document_revision": "2026-11-10.1",
+      "body": "提煉的部分都會是在 session 結束時自動執行，這是需要 subagent 的成本沒錯。",
+      "author": "Human",
+      "kind": "support",
+      "created_at": "2026-11-10T07:50:03.078+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "92fb3cfc-2d7d-4d46-94f3-ddfe3b261e34",
+          "author": "AI",
+          "body": "已在 v0.16 第 13 節記為決定：提煉在每次 session 結束時自動執行，接受 subagent 的成本。\n\n- 觸發方式沿用第 01 節 Profile 收尾的做法：有可靠的 session 結束事件就用它；沒有時，用明確的收尾命令，或下次啟動時補查。\n- 這次 session 沒有被推翻的假設或使用者更正時，不呼叫判斷 subagent，沒有候選就沒有成本。\n- 「pstack 怎麼處理教訓」補上第二個差異：pstack 由使用者觸發，Samsara 自動執行。\n\n第 13 節剩第 3 題：提煉 skill 的組成（scar report 假設清單 → reflect 篩選 → 判斷 subagent → correct 分流 → Note），是否同意？\n\n此則保持待討論。",
+          "document_revision": "2026-11-10.2",
+          "created_at": "2026-11-10T07:52:58.569+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-11-10T07:52:58.569+00:00"
+    },
+    {
+      "id": "fe39c801-2ec6-45a6-9c6d-de301d998ade",
+      "section_id": "failure",
+      "section_title": "失敗經驗的累積",
+      "document_revision": "2026-11-10.2",
+      "body": "對於提煉 skill 的組成，當中有一個點要更正，那就是不考慮任何 V1 的內容，所以沒有要參考 V1 scar report。\nV2 是全新的設計，這點已經強調過很多次了。\n對於提煉 skill 目前應該沒有討論這件事過對嗎?! 關於\"提煉 skill\" 是指一個全新的 skill 還是要 update skill? 屬於哪部分？",
+      "author": "Human",
+      "kind": "question",
+      "created_at": "2026-11-10T08:02:30.730+00:00",
+      "status": "open",
+      "version": 2,
+      "replies": [
+        {
+          "id": "e81b4031-a771-4aa8-bd8d-22e6417aee12",
+          "author": "AI",
+          "body": "已在 v0.17 第 13 節更正，仍是提案：\n\n1. 移除所有 V1 參考：V1 對照表、scar report、V1 README 來源都已刪除。任務的假設紀錄改以第 07 節「選擇方案時寫下假設與驗證方式」為來源。\n\n2. 對，「提煉 skill」沒有和你討論過。它是 v0.13 由我在三層表中直接提出的，沒有經過確認，也不在設計基線中。\n\n3. 建議不新增 skill，併入第 04 節 session 結束的整理。V2 已在 session 結束時安排兩件整理工作：第 01 節的 Profile 候選、第 04 節的 Note 整理與升級候選。失敗經驗讀的是同一段 session、寫入同一個 Note，所以只要在第 04 節的整理多讀兩種來源（被推翻的假設、使用者更正），並在寫入 Note 前加上判斷 subagent 這道關卡。另一個選項是新增獨立 skill，但會和第 04 節的整理重疊。\n\nSession 結束的整理要以 skill、hook 或 playbook 步驟實作，第 04 節還沒決定；這是整個整理流程的問題。\n\n請確認第 3 題：併入第 04 節（建議），還是新增 skill？\n\n此則保持待討論。",
+          "document_revision": "2026-11-10.3",
+          "created_at": "2026-11-10T08:05:23.324+00:00"
+        }
+      ],
+      "status_history": [],
+      "updated_at": "2026-11-10T08:05:23.324+00:00"
+    },
+    {
+      "id": "57ff9791-77fd-45ad-9450-d7b75eba427e",
+      "section_id": "reasoning",
+      "section_title": "回推樹：生長、剪枝與設定",
+      "document_revision": "2026-11-10.4",
+      "body": "五個標籤是哪五個？我怎麼沒看到？",
+      "author": "Human",
+      "kind": "question",
+      "created_at": "2026-11-11T02:25:00.899+00:00",
+      "status": "open",
+      "version": 1,
+      "replies": [],
+      "status_history": []
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "trial": "V1-to-V2 backward-tree desk trial",
+  "document_revision": "2026-10-23.4",
+  "head": "88f1e1f19577182af93286b286b69c112c9c52d7",
+  "working_tree_has_uncommitted_changes": true,
+  "profile": {
+    "name": "general",
+    "max_depth": 5,
+    "max_alternatives": 3,
+    "max_nodes": 40
+  },
+  "root": "v2-goal",
+  "sources": [
+    {
+      "path": "skills/samsara-bootstrap/SKILL.md",
+      "sha256": "4ddeea8bcba5206abc57c03c7df40be8151f7db826b7812993caa7162e161afb"
+    },
+    {
+      "path": "hooks/session-start",
+      "sha256": "f555aa7bb685861501a39cb831d33441982a7ab3bf188c4280603b21a6da6e8f"
+    },
+    {
+      "path": "hooks/hooks.json",
+      "sha256": "c90eed8f3eaf72468d30bdf168079053880cf8cf9d6b18915f0fc37d919181de"
+    },
+    {
+      "path": "samsara_cli/config/templates/codex/agent.toml.j2",
+      "sha256": "4def2d122af4dbb68b378523b9f0983507926ad94c36c2d27998de753129eb20"
+    },
+    {
+      "path": "samsara_cli/config/platform/claude-code.yaml",
+      "sha256": "f31b8e84fd279dda09efe2ac0313d9931248816bdbdcf99acbeb1af7df6e1eb6"
+    },
+    {
+      "path": "samsara_cli/config/platform/codex.yaml",
+      "sha256": "8acf170b56d47d2940283b3eef4dde1fecf95a119c44057f81361e0e46966a35"
+    },
+    {
+      "path": "samsara_cli/converter/engine.py",
+      "sha256": "ea08d798bbc287a4c41220a0441c36d84fd90b092244420fb80b36f73329309f"
+    },
+    {
+      "path": "samsara_cli/installer/install.py",
+      "sha256": "00ff4d9e1f518a724a4b1c5a955800e8cc73caf717f44a61b794994d48c77d34"
+    },
+    {
+      "path": "tests/test_converter/test_skill.py",
+      "sha256": "2c46c96b29ac1f914857ae709fc2a90822f3684f959741f02abdc65b540c4f8e"
+    },
+    {
+      "path": "tests/test_installer/test_owned_manifest.py",
+      "sha256": "33e7dc1b73e3fa3d62c900f7ab744fd7e882136ec2a7bd748a3224e0d520d9bf"
+    },
+    {
+      "path": "docs/v2/07-design-baseline.md",
+      "sha256": "c13cd4c069ba763986e2e6c5454ea2d51c9f914310e97b7113d48353365b0abb"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "v2-goal",
+      "condition": "以 V2 方法完成任務，並可替換 V1 的生效工作方式。",
+      "all_of": [
+        "project-understanding",
+        "bounded-memory",
+        "model-dispatch",
+        "independent-verification",
+        "replaceable-runtime"
+      ]
+    },
+    {
+      "id": "project-understanding",
+      "condition": "任務有可查證的目標、現況與方法。",
+      "all_of": [
+        "origin-bootstrap",
+        "target-design",
+        "gap-entry-contract"
+      ]
+    },
+    {
+      "id": "origin-bootstrap",
+      "condition": "V1 已有入口與任務路由。",
+      "evidence": [
+        "skills/samsara-bootstrap/SKILL.md:96"
+      ]
+    },
+    {
+      "id": "target-design",
+      "condition": "V2 已確認專案理解與責任方向。",
+      "evidence": [
+        "docs/v2/07-design-baseline.md"
+      ]
+    },
+    {
+      "id": "gap-entry-contract",
+      "condition": "V2 入口能選擇適合的方法。",
+      "unresolved": "原則、playbook 與直接 skill 觸發的最小契約尚未實作。"
+    },
+    {
+      "id": "bounded-memory",
+      "condition": "記憶有界、來源可靠，能在壓縮後續接。",
+      "all_of": [
+        "origin-injection",
+        "gap-memory",
+        "gap-compaction"
+      ]
+    },
+    {
+      "id": "origin-injection",
+      "condition": "V1 已有啟動及 compact 後注入。",
+      "evidence": [
+        "hooks/session-start:11",
+        "hooks/hooks.json"
+      ]
+    },
+    {
+      "id": "gap-memory",
+      "condition": "四層記憶保存與載入符合需求。",
+      "unresolved": "保存方案、Profile 更新與合併權限仍待選定。"
+    },
+    {
+      "id": "gap-compaction",
+      "condition": "400k 觸發與壓縮後保全可驗證。",
+      "unresolved": "宿主計數、有效容量與觸發接點尚未確認。"
+    },
+    {
+      "id": "model-dispatch",
+      "condition": "在支援宿主上選可用模型並確認生效。",
+      "all_of": [
+        "origin-model-fields",
+        "origin-platform-config",
+        "gap-runtime-check"
+      ]
+    },
+    {
+      "id": "origin-model-fields",
+      "condition": "Codex 模板已有 model 與 effort 欄位。",
+      "evidence": [
+        "samsara_cli/config/templates/codex/agent.toml.j2:10"
+      ]
+    },
+    {
+      "id": "origin-platform-config",
+      "condition": "目前配置目錄有 claude-code 與 codex。",
+      "evidence": [
+        "samsara_cli/config/platform/claude-code.yaml",
+        "samsara_cli/config/platform/codex.yaml"
+      ]
+    },
+    {
+      "id": "gap-runtime-check",
+      "condition": "Claude Code、Codex、pi 的查詢與派工可驗證。",
+      "unresolved": "現有配置存在不證明 V2 動態路由已完成。pi 仍需選實際接點。"
+    },
+    {
+      "id": "independent-verification",
+      "condition": "任務驗證與外部能力評估可以交接。",
+      "all_of": [
+        "origin-tests",
+        "gap-eval-material",
+        "gap-review-contract"
+      ]
+    },
+    {
+      "id": "origin-tests",
+      "condition": "V1 有轉換與安裝的測試來源。",
+      "evidence": [
+        "tests/test_converter/test_skill.py",
+        "tests/test_installer/test_owned_manifest.py"
+      ]
+    },
+    {
+      "id": "gap-eval-material",
+      "condition": "外部評估能提供可信比較。",
+      "unresolved": "代表案例、判準與正式門檻未選定。"
+    },
+    {
+      "id": "gap-review-contract",
+      "condition": "Commit 審查可回連任務目的。",
+      "unresolved": "需實作目的、diff 與驗證結果的最小交接。"
+    },
+    {
+      "id": "replaceable-runtime",
+      "condition": "V1 可以受控替換，V2 能停用與復原。",
+      "all_of": [
+        "migration-choice",
+        "gap-effective-loading",
+        "gap-rollback"
+      ]
+    },
+    {
+      "id": "migration-choice",
+      "condition": "選一條可控制回歸的切換路徑。",
+      "any_of": [
+        "isolated-build",
+        "replace-all",
+        "permanent-double"
+      ],
+      "selected": "isolated-build",
+      "selection_reason": "暫選可隔離驗證的候選，尚未驗證可交付。"
+    },
+    {
+      "id": "isolated-build",
+      "condition": "隔離產生 V2 試驗輸出，再驗證切換。",
+      "all_of": [
+        "origin-converter",
+        "gap-new-entry"
+      ]
+    },
+    {
+      "id": "origin-converter",
+      "condition": "現有 converter 可作輸出邊界研究起點。",
+      "evidence": [
+        "samsara_cli/converter/engine.py:256"
+      ]
+    },
+    {
+      "id": "gap-new-entry",
+      "condition": "試驗輸出有自己的入口與完整依賴。",
+      "unresolved": "需確認可不載入 V1 注入、全域設定與相同候選。"
+    },
+    {
+      "id": "replace-all",
+      "condition": "一次覆蓋全部 V1 生效內容。",
+      "excluded_reason": "本輪缺少 V2 行為證據，難以定位回歸。不是永遠禁止。"
+    },
+    {
+      "id": "permanent-double",
+      "condition": "讓 V1 與 V2 永久同時注入。",
+      "excluded_reason": "不能清楚歸因，且持續重複載入。不符合替換目的。"
+    },
+    {
+      "id": "gap-effective-loading",
+      "condition": "停用的候選不再進入實際請求。",
+      "unresolved": "需查 bootstrap、skills 索引、hooks、agents、全域安裝與對話快取。"
+    },
+    {
+      "id": "gap-rollback",
+      "condition": "能回復原本的生效配置。",
+      "unresolved": "有安裝 ownership 紀錄，但還需 V2 切換與復原驗證。"
+    }
+  ],
+  "summary": {
+    "nodes": 26,
+    "max_depth": 4,
+    "max_alternatives": 3,
+    "unresolved_leaves": 9,
+    "excluded_candidates": 2
+  },
+  "result": "incomplete: structural budget satisfied; required leaves unresolved",
+  "not_executed": [
+    "V2 runtime",
+    "model comparison",
+    "production skill disabling"
+  ]
+}

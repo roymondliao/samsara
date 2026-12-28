@@ -1,0 +1,104 @@
+{
+  "spec": {
+    "cause": {
+      "type": "choice",
+      "options": [
+        "supported",
+        "insufficient",
+        "contradicted"
+      ]
+    },
+    "condition": {
+      "type": "choice",
+      "options": [
+        "supported",
+        "insufficient",
+        "contradicted"
+      ]
+    },
+    "alternative": {
+      "type": "choice",
+      "options": [
+        "supported",
+        "insufficient",
+        "contradicted"
+      ]
+    }
+  },
+  "state": {
+    "hypothesis": "The final value is enough to judge capacity over the whole run",
+    "check": "Compare every occupancy and the final value under the same interleaving",
+    "observationsMB": [
+      96,
+      102,
+      99
+    ],
+    "limitMB": 100,
+    "alternative": "Measure the full peak"
+  },
+  "questions": {
+    "cause": "Is there evidence for why the miss happened? Answer one of supported, insufficient, contradicted.",
+    "condition": "Can the conditions needed to reproduce it be named? Answer one of supported, insufficient, contradicted.",
+    "alternative": "Is the alternative grounded? Answer one of supported, insufficient, contradicted."
+  },
+  "isolation_ok": {
+    "independent": true,
+    "fresh_context": true,
+    "executor": "subagent",
+    "evidence": "host double: fresh subagent context, no parent transcript"
+  },
+  "doubles": {
+    "all_supported": {
+      "isolation": "ok",
+      "reply": {
+        "answers": {
+          "cause": "supported",
+          "condition": "supported",
+          "alternative": "supported"
+        }
+      },
+      "expect": {
+        "status": "valid",
+        "insufficient": []
+      }
+    },
+    "partial": {
+      "isolation": "ok",
+      "reply": "{\"answers\":{\"cause\":\"supported\",\"condition\":\"insufficient\",\"alternative\":\"supported\"}}",
+      "expect": {
+        "status": "valid",
+        "insufficient": [
+          "condition"
+        ]
+      }
+    },
+    "format_error": {
+      "isolation": "ok",
+      "reply": {
+        "answers": {
+          "cause": "supported",
+          "condition": "maybe"
+        },
+        "note": "extra"
+      },
+      "expect": {
+        "status": "error"
+      }
+    },
+    "no_isolation": {
+      "isolation": {
+        "independent": "unknown"
+      },
+      "reply": {
+        "answers": {
+          "cause": "supported",
+          "condition": "supported",
+          "alternative": "supported"
+        }
+      },
+      "expect": {
+        "status": "blocked"
+      }
+    }
+  }
+}

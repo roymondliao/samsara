@@ -1,0 +1,1 @@
+Implement a GET /health endpoint that returns HTTP 200 and a JSON body of `{"status":"ok"}`. Keep other routes unchanged. Verify both outcomes.
