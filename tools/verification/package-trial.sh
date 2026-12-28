@@ -14,11 +14,21 @@ if [ "$2" = baseline ]; then
     exit 0
 fi
 echo keep > "$HOME/control"
+version=$(node -p 'require("/tmp/src/.claude-plugin/marketplace.json").metadata.version')
+update_version=$(node -e '
+    const [major, minor, patch] = process.argv[1].split(/[+-]/)[0].split(".")
+    console.log([major, minor, Number(patch) + 1].join(".") + "-test")
+' "$version")
 mark_b() {
     sha256sum --check --status /tmp/inputs
     echo 'Test B' >> /tmp/src/skills/samsara/tools/compare-observations/TOOL.md
     for file in /tmp/src/.claude-plugin/plugin.json /tmp/src/.codex-plugin/plugin.json; do
-        node -e 'const f=process.argv[1], p=require(f); p.version="1.0.2-test";require("fs").writeFileSync(f, JSON.stringify(p))' "$file"
+        node -e '
+            const [file, version] = process.argv.slice(1)
+            const plugin = require(file)
+            plugin.version = version
+            require("fs").writeFileSync(file, JSON.stringify(plugin))
+        ' "$file" "$update_version"
     done
 }
 check_runtime() (
@@ -78,12 +88,11 @@ claude)
     claude plugin marketplace add /tmp/src
     claude plugin install "$name"
     claude plugin list | grep -F "$name"
-    version=$(node -p 'require("/tmp/src/.claude-plugin/plugin.json").version')
     check_install "$HOME/.claude/plugins/cache/samsara-marketplace/samsara/$version/skills"
     mark_b
     claude plugin update "$name"
-    claude plugin list | grep -F "Version: 1.0.2-test"
-    updated="$HOME/.claude/plugins/cache/samsara-marketplace/samsara/1.0.2-test/skills"
+    claude plugin list | grep -F "Version: $update_version"
+    updated="$HOME/.claude/plugins/cache/samsara-marketplace/samsara/$update_version/skills"
     check_install "$updated"
     grep -Fx 'Test B' "$updated/samsara/tools/compare-observations/TOOL.md"
     claude plugin uninstall "$name"
@@ -94,12 +103,11 @@ codex)
     codex plugin marketplace add /tmp/src
     codex plugin add "$name"
     codex plugin list -m samsara-marketplace | grep 'installed, enabled'
-    version=$(node -p 'require("/tmp/src/.codex-plugin/plugin.json").version')
     check_install "$HOME/.codex/plugins/cache/samsara-marketplace/samsara/$version/skills"
     mark_b
     codex plugin add "$name"
-    codex plugin list -m samsara-marketplace | grep -F '1.0.2-test'
-    updated="$HOME/.codex/plugins/cache/samsara-marketplace/samsara/1.0.2-test/skills"
+    codex plugin list -m samsara-marketplace | grep -F "$update_version"
+    updated="$HOME/.codex/plugins/cache/samsara-marketplace/samsara/$update_version/skills"
     check_install "$updated"
     grep -Fx 'Test B' "$updated/samsara/tools/compare-observations/TOOL.md"
     codex plugin remove "$name"
