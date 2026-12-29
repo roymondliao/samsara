@@ -68,6 +68,14 @@ check_install() {
     test -s "$root/samsara/playbooks/verification.md"
     test -s "$root/samsara/references/oracle-testing.md"
     test -s "$root/samsara/references/scenario-expansion.md"
+    for guide in principles/domain-modeling principles/module-boundaries \
+        principles/foundational-thinking principles/vertical-slicing \
+        principles/incremental-delivery playbooks/project-kickoff \
+        playbooks/architecture-design playbooks/delivery-planning \
+        references/project-structure references/vertical-slice-examples \
+        references/dependency-planning references/project-tracking; do
+        test -s "$root/samsara/$guide.md" || { echo "Missing guide: $guide.md" >&2; exit 1; }
+    done
     test -s "$root/samsara/scripts/observations.py"
     test -s "$root/samsara/tools/formal-verification/TOOL.md"
     test -s "$root/samsara/tools/formal-verification/scripts/verify.py"

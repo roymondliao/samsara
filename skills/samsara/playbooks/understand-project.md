@@ -10,7 +10,7 @@ When the user supplies a rule or an example, [expand scenarios](../references/sc
 
 | Context | Add only what is missing |
 |---|---|
-| Kickoff | Audience, purpose, example outcomes, initial responsibilities and decisions actually made |
+| Kickoff | Confirm whether this is a blank start, an extension or still unknown. Identify the audience, purpose, first observable outcome, initial responsibilities and decisions actually made |
 | Feature | Behaviors added, changed or removed and affected contracts |
 | Bug | Trigger, expected and observed results, impact and cause. Stay in investigation if unreproduced |
 | Performance | Fixed conditions, bottleneck, measurement cost and before/after |
@@ -19,4 +19,4 @@ When the user supplies a rule or an example, [expand scenarios](../references/sc
 | Integration | Interface versions, error behavior, permissions and compatibility |
 | Small edit | Minimal diff, impact and verification |
 
-Combine relevant rows. When the user is away continue reversible checks within scope. Leave changes to public promises or goals pending for their owner. Reopen Clarify when new evidence invalidates the goal. [Return](../principles/handoff.md) the shared Base, conflicts, next decision and evidence locations.
+Combine relevant rows. When the user is away continue reversible checks within scope. Leave changes to public promises or goals pending for their owner. Reopen Clarify when new evidence invalidates the goal. [Return](../principles/handoff.md) the shared Base, conflicts, next decision and evidence locations. Clarification alone stops here, even for an empty repository.

@@ -146,6 +146,40 @@ def test_scenario_expansion_is_available_on_demand_in_the_release(tmp_path):
     } <= links(guide)
 
 
+def test_project_delivery_is_reachable_on_demand_in_the_release(tmp_path):
+    from tools.verification.release import stage
+
+    stage(ROOT / "skills", "local", {}, tmp_path)
+    root = tmp_path / "release/samsara"
+    entry = root / "SKILL.md"
+    change = root / "playbooks/change.md"
+    delivery = root / "playbooks/delivery-planning.md"
+    kickoff = root / "playbooks/project-kickoff.md"
+    architecture = root / "playbooks/architecture-design.md"
+    dependencies = {
+        change: {delivery, kickoff, architecture},
+        root / "playbooks/context.md": {root / "references/project-tracking.md"},
+        kickoff: {root / "principles/foundational-thinking.md"},
+        architecture: {
+            root / "principles/domain-modeling.md",
+            root / "principles/module-boundaries.md",
+            root / "references/project-structure.md",
+        },
+        delivery: {
+            root / "principles/vertical-slicing.md",
+            root / "principles/incremental-delivery.md",
+            root / "references/dependency-planning.md",
+            root / "references/project-tracking.md",
+            root / "references/vertical-slice-examples.md",
+        },
+    }
+    assert change in routes(entry)
+    for reader, targets in dependencies.items():
+        assert targets <= links(reader), reader
+        assert all(target.is_file() for target in targets), targets
+        assert targets.isdisjoint(links(entry)), reader
+
+
 def test_verification_composes_installed_tools_and_native_workflows(tmp_path):
     from tools.verification.release import stage
 

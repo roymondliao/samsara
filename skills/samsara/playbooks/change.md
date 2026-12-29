@@ -1,6 +1,6 @@
 # Plan and execute a scoped change
 
-Start from the shared [Base](understand-project.md) (per [project alignment](../principles/project-alignment.md)), the [Plan](backward-planning.md) with its [effective budget](../principles/exploration-budget.md), authorized write scope, and target behavior.
+Start from the shared [Base](understand-project.md) (per [project alignment](../principles/project-alignment.md)), authorized scope and target behavior. For interacting conditions or alternatives, use [backward planning](backward-planning.md) with its [effective budget](../principles/exploration-budget.md).
 
 ## Gate authority first
 
@@ -12,7 +12,7 @@ Start from the shared [Base](understand-project.md) (per [project alignment](../
 
 | Context | Required additions beyond shared Base and Plan |
 |---|---|
-| Kickoff (`no base`) | Audience, purpose, success examples, initial requirements, system responsibilities, and ADRs only for real decisions |
+| Confirmed blank project | Use [project kickoff](project-kickoff.md) to propose a minimal launch and verification path for the first outcome |
 | Feature | Added, modified, and removed behaviors; update affected contracts and acceptance |
 | Performance | Fixed measurement conditions, bottleneck evidence, cost, and before/after delta |
 | Refactor | Structural burden, expected benefit, and pinned observable behaviors to preserve |
@@ -24,6 +24,10 @@ Start from the shared [Base](understand-project.md) (per [project alignment](../
 Combine applicable rows on one Base. For performance plus refactor, share the same input and verify both measured improvement and preserved behavior.
 
 Before choosing an implementation, [expand acceptance scenarios](../references/scenario-expansion.md) when the requested behavior leaves important cases unspecified. Carry confirmed outcomes and their sources into the plan. Hold only branches that depend on an unresolved decision.
+
+Choose the first outcome a consumer can demonstrate. If the origin is unclear, check for existing behavior before proposing a layout. If it stays unknown, state what cannot be established and keep dependent choices conditional.
+
+When boundaries change, use [architecture design](architecture-design.md) to map that outcome to existing or proposed paths. For a feature, break the work down by observable behavior with [delivery planning](delivery-planning.md). Use its ordering guidance for other phased changes. A single clear edit needs only its impact and check.
 
 ## Design and unit rules
 

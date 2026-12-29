@@ -1,5 +1,7 @@
 # Select context and hand off memory
 
+For a project progress question or a delivery handoff, use [project tracking](../references/project-tracking.md) with the authorized project records. A status-only request ends with the current evidence, blockers and next step. No persistent memory is required.
+
 Memory access requires a [trusted host caller](../references/runtime.md#host-only-operations) and an authorized isolated storage root. Without them, work from current evidence and leave proposed updates in the conversation. Do not access a live HOME store.
 
 Use at session start, on task switch, when resuming after interruption or compaction, or when context approaches host capacity. Apply [memory.md](../principles/memory.md), [evidence.md](../principles/evidence.md), and [handoff.md](../principles/handoff.md). Do not enable unapproved background hooks or persistent preference updates.

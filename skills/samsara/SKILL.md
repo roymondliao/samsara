@@ -1,6 +1,6 @@
 ---
 name: samsara
-description: Coordinate software work in the main conversation. Investigate, plan, implement, review, resume or evaluate a change. Expand examples, plan tests, verify behavior, compare measurements, check evidence or audit TLA+ models and Lean proofs.
+description: Coordinate software work in the main conversation. Plan a project kickoff, architecture or vertical slices. Investigate, implement, review, resume or evaluate a change. Expand examples, plan tests, verify behavior, compare measurements, check evidence or audit TLA+ models and Lean proofs.
 ---
 
 # Samsara
@@ -16,7 +16,9 @@ Keep the goal, constraints, authority and final answer in the main conversation.
 
 For Samsara environment setup, follow [runtime preparation](references/runtime.md). Probe the requested operation first. For setup alone, report readiness and stop. Do not start maintenance or project changes.
 
-For explicit requests to review or improve Samsara itself (RSI), use the [improvement playbook](playbooks/improvement.md). Listing pending items grants no work or adoption rights. Otherwise choose by the user's primary goal.
+For explicit requests to review or improve Samsara itself (RSI), use the [improvement playbook](playbooks/improvement.md). Listing pending items grants no work or adoption rights.
+
+For project status, a handoff or an authorized tracker update, use [context](playbooks/context.md). A question about progress ends with the current state, evidence gaps and next available action. Otherwise choose by the user's primary goal.
 
 | Requested outcome | Use | Stop at |
 |---|---|---|
@@ -27,7 +29,7 @@ For explicit requests to review or improve Samsara itself (RSI), use the [improv
 | Review a change | [Review](playbooks/review.md) | Regressions, existing problems and unknowns, read only |
 | Repair a defect | [Repair](playbooks/repair.md) | Reproduction, authorized fix and retest |
 | Clarify intent, expand examples, resolve conflicts or establish a missing baseline | [Understand project](playbooks/understand-project.md) | Shared Base, scenarios and open decisions |
-| Feature, migration, refactor or other scoped change | [Change](playbooks/change.md) | Design or verified change as authorized |
+| Project kickoff, architecture, feature delivery, dependency planning, migration, refactor or other scoped change | [Change](playbooks/change.md) | Requested design, delivery plan or verified change within scope |
 
 For mixed goals use one [shared Base](principles/project-alignment.md). Revisit it if new evidence invalidates the starting assumptions. A clear small edit needs only the change, impact and check. Use [backward planning](playbooks/backward-planning.md) for interacting conditions or alternatives. Report the effective [budget](principles/exploration-budget.md) and sources from [defaults](references/defaults.json) and applicable overrides. Flag invalid settings.
 

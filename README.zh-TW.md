@@ -10,12 +10,46 @@ Samsara 是協助人與 Coding Agent 共同開發軟體的框架。
 
 Coding Agent 運用專案的語言、框架與工具完成實作。Samsara 透過 Principles 提供判準、Playbooks 組合工作、Skills 提供可重用的工具。
 
-**開發預覽**　[Samsara](skills/samsara/SKILL.md) 是唯一公開入口。直接要求比較觀察或核對證據即可。原生 Plugin 與在專案根目錄執行 `npx skills add . --skill samsara` 都會一併安裝比較、證據核對與形式化驗證的工具說明和腳本。技能以英文撰寫，回覆沿用使用者語言。原生宿主訂閱試驗仍待驗證，詳見[實作審查](changes/2026-12-25_samsara-v2/implementation-review.md)。
+**開發預覽**　[Samsara](skills/samsara/SKILL.md) 是唯一公開入口。原生 Plugin 與獨立安裝的 Skill 都包含比較、證據核對與形式化驗證的工具說明和腳本。技能以英文撰寫，回覆沿用使用者語言。原生宿主訂閱試驗仍待驗證，詳見[實作審查](changes/2026-12-25_samsara-v2/implementation-review.md)。
+
+## 透過 `npx skills` 安裝
+
+準備 Node.js 22.20 以上版本與 `npx`，選擇一種安裝範圍即可。[skills CLI](https://github.com/vercel-labs/skills#quick-start) 可以直接從 GitHub 取得 Samsara。
+
+**只在目前專案使用。** 進入要使用 Samsara 的專案根目錄。以下以 Codex 為例，安裝後確認清單中出現 `samsara`。
+
+```sh
+npx skills add roymondliao/samsara --skill samsara --agent codex
+npx skills list
+```
+
+**目前使用者的所有專案。** 加上 `-g` 即可全域安裝。以下以 Claude Code 為例。
+
+```sh
+npx skills add roymondliao/samsara --skill samsara --agent claude-code -g
+npx skills list -g
+```
+
+兩種範圍都可以指定 `--agent codex` 或 `--agent claude-code`。省略 `--agent` 可互動選擇。安裝後開啟新 Session，選擇 `samsara`，試試下方的規劃範例。
+
+**測試本機分支。** 上述 GitHub 指令會安裝預設分支的版本。若要試用尚未合併的變更，請在目標專案執行下列指令，將路徑換成本機 Samsara 儲存庫內的技能目錄。
+
+```sh
+npx skills add /path/to/samsara/skills/samsara --skill samsara --agent codex
+```
+
+## 設計與驗收
 
 - [驗收結果與已知缺口](changes/2026-12-25_samsara-v2/acceptance.md)
 - [產品需求與驗收條件](changes/2026-12-25_samsara-v2/requirements.md)
 - [系統設計與實作順序](changes/2026-12-25_samsara-v2/system-design.md)
 - [設計基線](docs/v2/07-design-baseline.md)與[討論頁](docs/v2/html/README.md)
+
+## 從需求到交付
+
+可以先說「我們要做會議室預約 API，請規劃第一個合作夥伴能試用的行為，先不要改檔」。Samsara 會[按可驗收的行為拆分工作](skills/samsara/playbooks/delivery-planning.md)，說明呼叫者應看到什麼，以及同時搶訂時必須維持的條件。新專案可以要求[最小起始結構](skills/samsara/playbooks/project-kickoff.md)，既有系統則可追查[受影響的模組與寫入路徑](skills/samsara/playbooks/architecture-design.md)。
+
+接手時可以問「建立預約的 PR 已合併。能開始做取消嗎？還缺哪些驗證？」[交接指引](skills/samsara/references/project-tracking.md)會分開核對識別碼契約與並發安全的證據。只問進度不會改動看板。
 
 ## 工具執行環境
 
