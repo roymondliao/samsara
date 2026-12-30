@@ -49,6 +49,8 @@ npx skills add /path/to/samsara/skills/samsara --skill samsara --agent codex
 
 Try “We need a room booking API. Plan the first behavior a partner can try. No edits.” Samsara starts with a [demonstrable slice](skills/samsara/playbooks/delivery-planning.md), including what a caller should see and what must stay true when requests compete. For a new project, ask for a [minimal starting structure](skills/samsara/playbooks/project-kickoff.md). For an existing app, ask which [modules and writers](skills/samsara/playbooks/architecture-design.md) are affected.
 
+Try “The booking was saved but the reply timed out. Do we need a new queue?” Samsara [checks what the current design can guarantee](skills/samsara/principles/right-sized-engineering.md) and [traces the retry](skills/samsara/principles/idempotency.md). A useful check counts actual bookings after a retry and verifies that a separate request still works.
+
 Later, ask “Creation merged. Can we start cancellation, and what still needs checking?” The [handoff](skills/samsara/references/project-tracking.md) distinguishes a usable ID contract from evidence of concurrent safety. A status question leaves the tracker unchanged.
 
 ## Security and privacy
@@ -64,6 +66,8 @@ Planning and discussion require no Python setup. On macOS and Linux the bundled 
 ## Improving Samsara
 
 Ask Samsara to “list pending RSI items for this project.” The default `suggest` mode only flags items. Choose `manual` to skip automatic checks. With explicit grants and host support, `delegate` can send one item to a read-only background worker on the first eligible task. Each item has one owner across sessions. See [requirements and recovery](skills/samsara/references/rsi.md).
+
+Try “Two reviews missed the same side effect. Do we need another rule?” Samsara [checks the cause](skills/samsara/references/improvement-strategies.md) before suggesting a change. It can recommend keeping or retiring guidance. A shorter prompt alone cannot establish that a safeguard still works.
 
 ## Verification
 

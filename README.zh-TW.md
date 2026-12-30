@@ -49,6 +49,8 @@ npx skills add /path/to/samsara/skills/samsara --skill samsara --agent codex
 
 可以先說「我們要做會議室預約 API，請規劃第一個合作夥伴能試用的行為，先不要改檔」。Samsara 會[按可驗收的行為拆分工作](skills/samsara/playbooks/delivery-planning.md)，說明呼叫者應看到什麼，以及同時搶訂時必須維持的條件。新專案可以要求[最小起始結構](skills/samsara/playbooks/project-kickoff.md)，既有系統則可追查[受影響的模組與寫入路徑](skills/samsara/playbooks/architecture-design.md)。
 
+也可以問「預約已寫入，但回覆逾時。需要另外建一個佇列嗎？」Samsara 會[確認現有設計能提供哪些保證](skills/samsara/principles/right-sized-engineering.md)，再[追查重送的效果](skills/samsara/principles/idempotency.md)。驗證時要核對重送後實際建立幾筆預約，也要確認另一筆合法請求仍能成功。
+
 接手時可以問「建立預約的 PR 已合併。能開始做取消嗎？還缺哪些驗證？」[交接指引](skills/samsara/references/project-tracking.md)會分開核對識別碼契約與並發安全的證據。只問進度不會改動看板。
 
 ## 安全與隱私
@@ -64,6 +66,8 @@ npx skills add /path/to/samsara/skills/samsara --skill samsara --agent codex
 ## 改善 Samsara
 
 在統一入口說「列出本專案待處理的 RSI 項目」。預設 `suggest` 只提示。選 `manual` 可停用主動檢查。選 `delegate` 並授權後，宿主支援時可在首次符合條件的任務背景派一位唯讀 worker 提案。每項同時只能由一個 session 處理。詳見[使用條件與中斷復原](skills/samsara/references/rsi.md)。
+
+也可以問「兩次審查都漏看同一種副作用，需要再加一條規則嗎？」Samsara 會先[查明原因](skills/samsara/references/improvement-strategies.md)，也可能建議保留現況或退役指引。只憑提示詞變短，無法證明原有保護仍然有效。
 
 ## 驗證策略
 

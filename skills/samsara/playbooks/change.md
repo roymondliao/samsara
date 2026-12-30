@@ -33,9 +33,9 @@ When boundaries change, use [architecture design](architecture-design.md) to map
 
 For changes to access, data flows, external inputs or executable dependencies, reuse or build a focused [threat model](threat-modeling.md). With implementation authority, trace each required control to an actual enforcement point, reuse or implement it in the project's stack, and add or run the relevant checks. If enforcement depends on a missing grant or deployment, keep the affected path unexposed and report the gap.
 
-1. Question requirements, delete unnecessary work, simplify what remains, then accelerate and automate. For repeated changes, establish a known-good state, change one unit and verify it before proceeding.
-2. For shared or stateful resources, name who creates, holds, releases, and recovers each resource before editing.
-3. When comparing candidates, record benefit, comprehension and maintenance cost, rejection reason, and what evidence would reverse the choice.
+1. Question requirements, remove unnecessary work and simplify before automating. For repeated changes, establish a known-good state, change one unit and verify it before proceeding.
+2. For shared or stateful resources, name who creates, holds, releases, and recovers each resource before editing. If retries or interruptions can repeat or lose an effect, [define identity and recovery](../principles/idempotency.md) at the point it takes effect.
+3. When adding lasting complexity or simplifying a design, [compare the smallest sufficient options](../principles/right-sized-engineering.md). Explain what each necessary part protects and what would change the choice.
 4. Stop splitting once a unit is verifiable in one step. Each work unit specifies baseline snapshot, allowed changes, behaviors to preserve, candidate approach, and counterexample.
 5. Record a pre-action Hypothesis (assumption, verification method, falsifier) before executing. After acting, report expected vs. observed results and evidence locations; never backfill the hypothesis from the outcome. If evidence refutes it, withdraw only your own changes that depended on it, preserving concurrent work.
 6. When implementing, [read the changed path without its comments](../principles/readable-code.md). Keep the boundary condition and the effect it guards easy to trace.

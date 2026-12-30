@@ -8,7 +8,7 @@ For changes to trust, permissions, sensitive data, dependencies or material inte
 2. Check both versions under the same conditions. Attribute a new regression only if the change caused a previously passing case to fail. If both fail, label it pre-existing and check for worsening with [compare-observations](../tools/compare-observations/TOOL.md) when comparable. Without a baseline keep attribution open.
 3. For a PR, test the merged state against shared resources, permissions and invariants. [Match checks to risks](verification.md) within the read-only scope.
    Inspect evidence that the target state was reached and the checker detects the intended error. For a suspected [blind spot](../references/oracle-testing.md), distinguish a demonstrated product defect from missing coverage. Report the discriminating case without editing.
-4. For code changes, [trace the control flow without comments](../principles/readable-code.md). Flag ambiguity with a concrete input and its impact. Respect project conventions.
+4. For code changes, [trace the control flow without comments](../principles/readable-code.md). Flag ambiguity with a concrete input and its impact. Respect project conventions. For new machinery or removed safeguards, [check the tradeoff](../principles/right-sized-engineering.md). Show a concrete burden or lost guarantee before recommending a change.
 5. Use [check-evidence](../tools/check-evidence/TOOL.md) and [hand off](../principles/handoff.md) findings by impact, with location, trigger, consequence and unknowns. Stop before repair.
 
 Revisit only claims affected by new evidence. If the snapshot and evidence are unchanged, reference the earlier disposition and retain unresolved disagreement.

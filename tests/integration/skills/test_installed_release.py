@@ -182,6 +182,41 @@ def test_project_delivery_is_reachable_on_demand_in_the_release(tmp_path):
         assert targets.isdisjoint(links(entry)), reader
 
 
+@pytest.mark.parametrize(
+    ("guide", "readers"),
+    [
+        (
+            "principles/right-sized-engineering.md",
+            ("playbooks/change", "playbooks/architecture-design", "playbooks/review"),
+        ),
+        (
+            "principles/idempotency.md",
+            ("playbooks/change", "playbooks/repair", "playbooks/verification"),
+        ),
+        (
+            "references/improvement-strategies.md",
+            ("playbooks/improvement", "references/session-end", "references/judge"),
+        ),
+    ],
+)
+def test_decision_guides_are_available_only_on_demand(tmp_path, guide, readers):
+    from tools.verification.release import stage
+
+    stage(ROOT / "skills", "local", {}, tmp_path)
+    root = tmp_path / "release/samsara"
+    entry = root / "SKILL.md"
+    target = root / guide
+    assert target.is_file()
+    reachable = closure(entry)
+    for reader in readers:
+        source = root / f"{reader}.md"
+        assert source in reachable
+        assert target in links(source), reader
+    assert target not in links(entry)
+    for tool in (root / "tools").glob("*/TOOL.md"):
+        assert target not in links(tool)
+
+
 def test_security_and_privacy_guides_are_available_on_demand(tmp_path):
     from tools.verification.release import stage
 

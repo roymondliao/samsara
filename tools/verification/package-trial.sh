@@ -70,10 +70,12 @@ check_install() {
     test -s "$root/samsara/references/scenario-expansion.md"
     for guide in principles/domain-modeling principles/module-boundaries \
         principles/foundational-thinking principles/vertical-slicing \
+        principles/right-sized-engineering principles/idempotency \
         principles/incremental-delivery playbooks/project-kickoff \
         playbooks/architecture-design playbooks/delivery-planning \
         references/project-structure references/vertical-slice-examples \
         references/dependency-planning references/project-tracking \
+        references/improvement-strategies \
         principles/security-by-design principles/least-privilege \
         principles/trust-boundaries principles/sensitive-data \
         playbooks/threat-modeling playbooks/security-review \
