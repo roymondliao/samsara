@@ -76,6 +76,8 @@ check_install() {
         references/project-structure references/vertical-slice-examples \
         references/dependency-planning references/project-tracking \
         references/improvement-strategies \
+        principles/delegation playbooks/delegate playbooks/resume \
+        references/collaboration-patterns references/worker \
         principles/security-by-design principles/least-privilege \
         principles/trust-boundaries principles/sensitive-data \
         playbooks/threat-modeling playbooks/security-review \

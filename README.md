@@ -63,6 +63,10 @@ For a read-only check, ask “Review the outgoing commits and release files for 
 
 Planning and discussion require no Python setup. On macOS and Linux the bundled launcher uses local CPython 3.12–3.14 for comparison and evidence checks, and 3.14 for the other data operations. No third-party Python packages are needed. If Python is missing, ask Samsara to prepare the environment and resume the comparison. Downloads require permission. The launcher never installs software. Storage and background work also need a trusted host integration. See the [runtime contract](skills/samsara/references/runtime.md).
 
+## Working with other agents
+
+Try “Have two workers propose approaches to cancellation. Compare their failure cases and combine the strongest parts.” Samsara provides [collaboration guidance](skills/samsara/playbooks/delegate.md). Your harness manages agents and permissions. Ordinary delegation needs no Python setup. The main conversation checks the combined result.
+
 ## Samsara memory
 
 With trusted host support, the first authorized update creates [Samsara memory](skills/samsara/principles/memory.md) under `~/.samsara/memory/`. Samsara sessions using the same home share this store. Project records are scoped by project ID. Native harness memory stays separate. Installation alone creates no memory files.

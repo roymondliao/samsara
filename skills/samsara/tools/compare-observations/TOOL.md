@@ -1,6 +1,6 @@
 # Compare observations
 
-Use for measured observations or an explicit tool request. Plain arithmetic belongs at the entry. Never substitute arithmetic for a blocked or incomplete comparison.
+Use when asked to verify measurement comparability or run this tool. For a difference between supplied numbers alone, answer at the entry. Never substitute arithmetic for a blocked or incomplete comparison.
 
 Take a baseline and a candidate. Each needs a retrievable source, snapshot, metric, unit, conditions and finite numeric value. Take an optional list of explicitly controlled condition keys.
 

@@ -18,7 +18,7 @@ Only a trusted host caller may use the [Inbox API](../scripts/rsi/workflow.py) o
 
 The caller binds `box = Inbox(logs_root, project_id)` and checks `box.enter(main_agent=True, mode=mode)` within existing grants.
 
-- For an explicit list use `explicit=True`. Read an authorized item with `box.inspect(item)`. If empty, use only [current authorized evidence](session-end.md). Never reconstruct a lost transcript.
+- For a list only, use `box.enter(main_agent=True, mode=mode, explicit=True)` without an item or delegation. Return the authorized metadata and stop. An inaccessible inbox is unknown, not empty. For an authorized detail request use `box.inspect(item)`. Never reconstruct a lost transcript.
 - With a capture grant call `box.capture(source, snapshot=version, environment=fingerprint, authorized=True)`. Supply a stable original event ID in `source_ref`, a short redacted `observation`, replayable `evidence_refs` and `kind` of `method_defect` or `authorized_feedback`. The latter also requires verified `authorized=True` in the source. Never store credentials, transcripts or raw prompts. Keep originals in their authorized location.
 - Bind the version to the actual artifact including local changes and the environment to the harness, model, runtime and tool versions. The trusted caller's `replay(source_ref, evidence_refs)` checks original evidence and returns `verified`, `snapshot` and `environment` from current observations. Do not echo saved fields as proof. Run expensive work only after claiming.
 
@@ -27,7 +27,7 @@ The caller binds `box = Inbox(logs_root, project_id)` and checks `box.enter(main
 Call `box.enter(main_agent=True, mode=mode, session=owner, item=item, replay=replay, ...)` once for a selected item. The owner must be stable and unique to the main session.
 
 - Explicit foreground work adds `explicit=True`. Only `claimed` starts [an improvement](../playbooks/improvement.md).
-- For background work choose exactly one of the following host paths. Pass `delegation` with `background=True`, `model`, `effort`, positive integer `budget`, current `capabilities`, `grants` and `active` from [delegation](../playbooks/delegate.md). Require `rsi-propose` and read permission. Without an explicit item the inbox selects one pending observation.
+- For RSI background work choose exactly one host path below. Supply `delegation` with `background=True`, `model`, `effort`, positive integer `budget` and the host's [dispatch data](runtime.md#dispatch-data). Require `rsi-propose` and read permission. Without an explicit item the inbox selects one pending observation.
 - A native host sets `native=True` in delegation. Only a fresh `dispatch_ready` authorizes one host call. Send the returned request and selected settings to a fresh read-only subagent with just the scoped evidence. Ask for a hypothesis, proposed diff, falsifier, controls and cost. No source edits, scheduling, adoption or self-judging. Bind the job handle with `box.acknowledge(item, operation_id, session=owner, receipt=handle)`.
 - Alternatively pass a nonblocking `submit(request, selected, observation)` that enqueues that same work and returns the handle. For `submitted` or `unconfirmed`, never dispatch again. Keep the main task moving. `busy` means another claim or write won. Leave that item alone.
 

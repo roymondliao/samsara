@@ -1,6 +1,6 @@
 # Select context and hand off memory
 
-For a project progress question or a delivery handoff, use [project tracking](../references/project-tracking.md) with the authorized project records. A status-only request ends with the current evidence, blockers and next step. No persistent memory is required.
+For an existing backlog, project status or delivery handoff, use [project tracking](../references/project-tracking.md) with authorized project records. Listing ends with known items and gaps. It requires no persistent memory and grants no tracker updates.
 
 Use when prior state matters or context approaches host capacity. Follow [Samsara memory isolation](../principles/memory.md), [evidence](../principles/evidence.md) and [handoff](../principles/handoff.md). Without authorized storage, resume from available task evidence only. Do not enable unapproved hooks or persistent updates.
 

@@ -63,6 +63,10 @@ npx skills add /path/to/samsara/skills/samsara --skill samsara --agent codex
 
 規劃與討論無須先安裝 Python。在 macOS 與 Linux 上，比較與證據核對使用本機 CPython 3.12–3.14，其餘資料操作與形式化驗證入口使用 3.14。無須第三方 Python 套件。缺少 Python 時可以說「請幫我準備環境，然後繼續比較」。啟動檔只做離線查找，Agent 取得授權後才會協助下載。儲存與背景工作另需可信宿主整合。詳見[使用條件](skills/samsara/references/runtime.md)。
 
+## 多 Agent 協作
+
+可以說「請兩位 Worker 各自提出取消預約的做法，比較失敗情境，再整合兩案的優點」。Samsara 提供[協作指引](skills/samsara/playbooks/delegate.md)，由各家 Harness 管理 Agent 與權限。一般委派無須設定 Python，主對話負責核對整合結果。
+
 ## Samsara 記憶
 
 可信宿主首次執行獲授權的更新時，才會建立 [Samsara 記憶](skills/samsara/principles/memory.md)目錄 `~/.samsara/memory/`。使用同一 HOME 的 Samsara 共用這個儲存區，專案記憶按專案識別碼分隔。各家 Harness 的原生記憶獨立運作。只安裝 Skill 不會建立記憶檔案。

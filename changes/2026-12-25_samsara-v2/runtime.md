@@ -141,7 +141,7 @@ stdout 與退出碼矛盾、輸出遭截斷或 Shell 本身拒絕執行時，不
 | 既有模組 | 交付邊界 |
 |---|---|
 | `compare.py`、`check.py` | 首批提供 `compare-observations` 與 `check-evidence`。後者輸入為 requirements、criteria、evidence、snapshot 及可選 traces，回傳逐項 verdicts、overall、gaps |
-| `dispatch/preflight.py` | `dispatch-preflight`、`dispatch-record-reply` 只核對資料。真正派工由宿主執行，結果須有可重查的宿主來源 |
+| `dispatch/preflight.py` | `dispatch-preflight`、`dispatch-record-reply` 僅核對既有資料，RSI 背景提案保留相關檢查。一般協作直接使用宿主原生能力，無須調用這兩項操作 |
 | `judge/validate.py`、`evaluation/exchange.py` | `judge-validate` 只驗回答格式，`evaluation-prepare`、`evaluation-match` 只準備及比對資料。獨立 Judge 與對外傳送另需宿主能力 |
 | `memory/store.py` | 可信宿主以 `memory_root()` 取得 `~/.samsara/memory/`，依作用域、授權與版本操作。HOME 內只允許這個根，試驗另外隔離 |
 | `rsi/workflow.py` | 主對話持有待辦、認領、交接與復原。僅允許已確認的共用儲存根。操作須經下述宿主核對 |

@@ -17,27 +17,27 @@ Keep goals, constraints, authority and the answer in the main conversation. Use 
 Trace the result back to its prerequisites, invariants and current evidence. Load only what the gap requires.
 
 - **Advice only.** Apply the relevant principle (e.g. idempotency for product retries). Explain the deciding condition or gap and stop before acting.
-- **Arithmetic only.** With matching units and clear order, give a labeled arithmetic difference without performance claims. Verified comparisons and named tools retain their full contracts.
+- **Arithmetic only.** If only the difference between supplied values is wanted, give it directly with matching units and clear order. Make no performance claim. Use the full tool contract for verification or an explicit tool request.
 - **Local edit.** Exclude uncertain impact, contract changes, permissions, sensitive flows and external effects. For a clear low-risk edit with one sufficient check, make the authorized change, verify and report impact. Skip playbooks, budget reporting and maintenance. If the check fails, reassess below.
 
 ## Choose one route
 
 For [setup](references/runtime.md), probe the requested operation first. Setup alone ends at readiness.
 
-For explicit Samsara improvement (RSI) or assessment, use [Improvement](playbooks/improvement.md). Listing grants no work or adoption rights.
+For Samsara itself, list the [RSI inbox](references/rsi.md) or [assess and improve its methods](playbooks/improvement.md) as requested. Listing grants no work or adoption rights.
 
-Use [context](playbooks/context.md) for handoffs, status or authorized tracker updates. Status alone ends with progress, gaps and next action.
+For existing project backlog, handoffs, status or authorized tracker updates, use [context](playbooks/context.md). For new findings, review the relevant artifact. Clarify an ambiguous target before accessing any inbox. Status alone ends with progress, gaps and next action.
 
 | Requested outcome | Use | Stop at |
 |---|---|---|
-| Compare measurements only | [compare-observations](tools/compare-observations/TOOL.md) | Delta or gaps, no verdict |
+| Verify measurement comparability or explicitly use the comparison tool | [compare-observations](tools/compare-observations/TOOL.md) | Delta or gaps, no verdict |
 | Judge supplied evidence only | [check-evidence](tools/check-evidence/TOOL.md) | Verdicts and gaps |
 | Check only a supplied TLA+ model or Lean theorem | [Verifier](tools/formal-verification/TOOL.md) | Scoped result, counterexample or trust gaps |
 | Plan tests, add checks or verify a feature | [Verification](playbooks/verification.md) | Plan or scoped findings and gaps |
-| Review security, privacy or material intended for sharing | [Security review](playbooks/security-review.md) | Scoped findings, safe evidence and unchecked surfaces, read only |
+| Review existing behavior, a diff or outgoing material for security or privacy | [Security review](playbooks/security-review.md) | Scoped findings, safe evidence and unchecked surfaces, read only |
 | Review a change | [Review](playbooks/review.md) | Regressions, existing problems and unknowns, read only |
 | Repair a defect | [Repair](playbooks/repair.md) | Reproduction, authorized fix and retest |
-| Model threats or plan security and privacy controls | [Threat modeling](playbooks/threat-modeling.md) | Affected paths, proposed controls, checks and open decisions |
+| Assess risks of a proposed design, model threats or plan controls | [Threat modeling](playbooks/threat-modeling.md) | Affected paths, proposed controls, checks and open decisions |
 | Clarify intent, expand examples, resolve conflicts or establish a missing baseline | [Understand project](playbooks/understand-project.md) | Shared Base, scenarios and open decisions |
 | Project kickoff, architecture, feature delivery, dependency planning, migration, refactor or other scoped change | [Change](playbooks/change.md) | Requested design, delivery plan or verified change within scope |
 
@@ -48,10 +48,10 @@ For mixed goals use one [shared Base](principles/project-alignment.md). For inte
 Each task has its own scope and grants.
 
 - On entry, task switch or compaction, use [context](playbooks/context.md) and [memory](principles/memory.md) only if prior state matters. Recheck inherited claims. Distinguish corrections from new goals.
-- [Delegate](playbooks/delegate.md) only with authorization and [preflight approval](principles/delegation.md). Keep requested and effective settings distinct.
+- [Delegate](playbooks/delegate.md) through the harness only when authorized. Follow [delegation boundaries](principles/delegation.md) and verify the integrated result.
 - For an interrupted operation or uncertain outcome, [resume](playbooks/resume.md) under [write conflict rules](principles/write-conflicts.md). Reconcile effects before retrying.
 - For durable Samsara preferences, propose a [Profile diff](references/profile.md). Persist only confirmed, authorized changes.
-- Once per project and session, the main conversation may check the [RSI inbox](references/rsi.md) on first eligible entry with a trusted host and grants. Default to `suggest`. Respect `manual` and explicitly authorized `delegate`. Skip direct answers, local edits, direct tools, read-only tasks, workers and retries. Never delay delivery.
+- Once per project and session, the main conversation may check the RSI inbox on first eligible entry with a trusted host and grants. Default to `suggest`. Respect `manual` and explicitly authorized `delegate`. Skip automatic checks for direct answers, local edits, direct tools, read-only tasks, workers and retries. Never delay delivery.
 - Only for new, sourced feedback or a method defect, [triage the evidence](references/session-end.md). Use an isolated [Judge](references/judge.md) for reusable failures. Never self-judge. No hooks, close events, daemons or automatic adoption.
 
 ## Capability boundaries

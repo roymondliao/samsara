@@ -88,6 +88,7 @@ samsara/
 │       │   ├── context.md                           載入與壓縮（T15）
 │       │   └── improvement.md                       改善試驗與決策（T20、T26）
 │       ├── references/                              只有相關分支才查閱
+│       │   ├── worker.md、collaboration-patterns.md  交接範例、並行分工與同題多案
 │       │   ├── defaults.json                        回推與 RSI 預設（T10、T27）
 │       │   ├── profile.md                           個人理念來源與差異（T14A）
 │       │   ├── judge.md                             Judge 契約（T15A）
@@ -128,7 +129,7 @@ samsara/
 |---|---|---|
 | 唯一 SKILL.md 與兩份 TOOL.md | [入口](low-level-design.md#t00)、[比較](low-level-design.md#t01)、[核對](low-level-design.md#t02) | 宿主只發現 samsara，主對話按需讀取內部工具 |
 | principles、playbooks、references | [專案基準](low-level-design.md#t09)、[回推配置](low-level-design.md#t10)、[變更](low-level-design.md#t10a) | 從入口根按需讀取，不由宿主另行註冊 |
-| scripts/dispatch | [派工](low-level-design.md#t12)、[接續](low-level-design.md#t13) | 程式先核對，再交給宿主；遺失回覆先核對 Effect |
+| scripts/dispatch | [結構化資料核對](low-level-design.md#t12)與 RSI 背景提案 | 一般協作沿用宿主機制。資料核對不會派工或授權 |
 | scripts/memory、scripts/judge | [分區](low-level-design.md#t14)、[偏好](low-level-design.md#t14a)、[載入](low-level-design.md#t15)、[Judge](low-level-design.md#t15a)、[收尾](low-level-design.md#t15b) | 收尾整理只提出有來源的觀察，寫入前再核對作用域與版本 |
 | scripts/evaluation、scripts/rsi | [外部結果](low-level-design.md#t16)、[配額](low-level-design.md#t17)、[清理](low-level-design.md#t18)、[候選](low-level-design.md#t19)、[採用](low-level-design.md#t20) | 候選由同一容量交易保存。清理策略只選檔，不另起寫入者 |
 | tools/experiments | [載入成本](low-level-design.md#t08)、[升級試驗](low-level-design.md#t21) | 在開發工作區比較隔離副本，不隨入口讀入 |
@@ -145,7 +146,7 @@ samsara/
 
 [T30–T34 設計](runtime.md)在 `skills/samsara/` 中新增 `scripts/run`、`scripts/runtime.py` 和 `references/runtime.md`。公開入口維持一個。一般任務不探測 Runtime。需要計算時，由主對話找到實際安裝根，將一次操作的資料經 stdin 交給內部啟動檔，驗證回應後再交付。啟動檔不註冊全域命令，也不管理 Plugin。缺少必要 Python 時，由主 Agent 依[使用者授權](runtime.md#由-agent-協助準備環境)準備並重查，背景工作不得觸發安裝。
 
-純資料操作與宿主授權分離。涉及記憶、派工、RSI 或修改受測版本的操作沿用原有控制。無法提供可信來源、受限目錄與回查能力時停止該分支。[驗收矩陣](evaluation-environment.md#工具執行環境)區分模組、安裝副本和真實宿主的證據。
+純資料操作與宿主授權分離。涉及記憶、RSI 背景派工或修改受測版本的操作沿用原有控制。無法提供可信來源、受限目錄與回查能力時停止該分支。[驗收矩陣](evaluation-environment.md#工具執行環境)區分模組、安裝副本和真實宿主的證據。
 
 [T38](low-level-design.md#t38) 在比較與判定工具目錄各放一份 `input.schema.json`，由對應 TOOL.md 指向。操作名由啟動命令指定，Agent 只讀選中操作的輸入契約。安裝時隨工具分發，開發測試離線交叉驗證。Python 執行器仍在執行前檢查輸入，工具自行核對證據。Schema 合法不能證明測量完整或取得操作授權。
 
@@ -311,9 +312,9 @@ C1 規劃、C2 追溯、C3 工具、C4 脈絡、C5 驗證、C6 控制、C7 互�
 
 ### 模型與副作用
 
-宿主查詢需記來源、時間和宿主版本。主 Agent 依角色、風險、工具、成本與預算選 model 和 effort；派出前由程式重新核對可用性、範圍和權限。可選的分配建議者使用預設配置，不遞迴選擇自己。同名 effort 不構成等價證據。記錄請求與實況，不可見標 unknown。
+一般協作遵循[宿主分工](../2026-12-30_harness-collaboration/README.md)。主 Agent 依目標、權限與風險決定是否委派。模型和 effort 沿用宿主能力與使用者設定。同名 effort 不構成等價證據。要求特定配置時區分請求與實況，不可見標 unknown。
 
-建立、停止與復原 Agent 歸宿主。委派附目的、基準版本、輸入、可寫位置、預算和完成證據。重疊寫入先隔離或排序。回覆遺失時先查可觀察的副作用，確認未發生才可依授權重試。版本已變時先重查，不能覆蓋使用者後續修改。無法證實隔離就不能宣稱獨立複核。
+建立、停止與復原 Agent 歸宿主。委派附目的、基準版本、輸入、可寫位置、適用限制和完成證據。重疊寫入先隔離或排序。回覆遺失時先查可觀察的副作用。確認已停止且無副作用的本機唯讀檢查，可在原授權和相同條件下重跑。版本已變時先重查，不能覆蓋使用者後續修改。無法證實隔離就不能宣稱獨立複核。
 
 ## 驗證與結果
 

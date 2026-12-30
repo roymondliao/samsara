@@ -15,15 +15,22 @@ The envelope is `{"v":1,"input":{...}}`. Only use the named operations below. Su
 |---|---|---|
 | `compare-observations` | [Two observations and traces](../tools/compare-observations/TOOL.md) | Delta only |
 | `check-evidence` | [Rules, sources and snapshot](../tools/check-evidence/TOOL.md) | Scoped verdicts |
-| `dispatch-preflight` | [request, capabilities, grants, active](../playbooks/delegate.md) | Check current host data. No dispatch |
+| `dispatch-preflight` | [request, capabilities, grants, active](#dispatch-data) | Check supplied data only. No dispatch |
 | `dispatch-record-reply` | request, selected, reply (null if lost) | Compare requested and effective settings |
 | `judge-validate` | [spec, response](judge.md) | Validate answers. Cannot certify independence |
 | `evaluation-prepare` | [snapshot, allowed, artifacts](../scripts/evaluation/exchange.py) | Prepare approved references locally |
 | `evaluation-match` | snapshot, response, optional local | Match a result. No external calls |
 
+## Dispatch data
+
+These compatibility checks validate supplied records. They never start a worker or grant authority. Ordinary native collaboration needs neither operation. The RSI inbox uses the same [checks](../scripts/dispatch/preflight.py) internally for background proposals.
+
+- The host supplies `capabilities` (source, host_version, queried_at, candidates with model, effort and tools), `grants` (source, actions, tools, paths and budget) and `active` operations (operation_id and writes). Keep missing or stale information unknown.
+- A structured `request` identifies operation_id, snapshot, action, role, model, effort, tools, writes, budget and evidence. For RSI the inbox builds it. An allowed request proves no execution.
+
 ## Prepare only when needed
 
-- For general setup probe `dispatch-preflight` (3.14) and the requested tools. If only comparison or evidence checking is requested, probe just that operation. A compatible 3.12 or 3.13 installation needs no upgrade for those two tools.
+- Probe only requested operations. For general setup check comparison and evidence checking. A compatible 3.12 or 3.13 installation needs no upgrade for those two tools.
 - Use `/bin/sh "$SKILL_ROOT/scripts/run" --probe <operation>` for explicit setup and after a change. Require exit 0, `probe: true` and the actual CPython version. This checks loading, not the business result.
 - macOS and Linux require a POSIX shell. Comparison and evidence checks accept CPython 3.12, 3.13 or 3.14. Other operations require 3.14. The launcher searches standard system locations on the host PATH and, if available, local uv-managed installations offline. It never installs dependencies, activates a project venv or modifies the plugin.
 - If a foreground task needs a missing interpreter, confirm the gap and explain the proposed download, provider and destination. Use existing explicit permission if it covers the change. Otherwise offer assisted setup, self-setup or skipping. Do not prompt during background maintenance or after a refusal.
@@ -37,4 +44,4 @@ For an authorized standalone model or theorem use [formal verification](../tools
 
 ## Host-only operations
 
-[Samsara memory](../principles/memory.md), independent judging, dispatch, RSI claims, trials and recovery require a trusted host caller with scoped storage, grants and verifiable callbacks. The shell interface cannot supply them. Do not construct Python snippets, invent receipts, or assert authorization in JSON. Without a trusted caller, return a scoped finding or proposal without side effects. Keep uncertain jobs claimed and reconcile before retrying.
+[Samsara memory](../principles/memory.md), independent judging and RSI claims, background dispatch, trials and recovery require a trusted host caller with scoped storage, grants and verifiable callbacks. The shell interface cannot supply them. Do not construct Python snippets, invent receipts, or assert authorization in JSON. Without a trusted caller, return a scoped finding or proposal without side effects. Keep uncertain jobs claimed and reconcile before retrying.

@@ -290,6 +290,8 @@ T04、T05、T07 各自交付同樣可供 T08 使用的觀察。T03 可提供本�
 
 ## T12
 
+> 2026-12-30 更新。以下資料契約適用於結構化核對與 RSI 背景提案。一般委派依[宿主原生協作指引](../2026-12-30_harness-collaboration/README.md)，無須先呼叫這些程式。
+
 **[委派前核對能力與授權](tasks/T12.md)**
 
 - **位置**　`skills/samsara/playbooks/delegate.md`、`skills/samsara/principles/delegation.md`、`skills/samsara/scripts/dispatch/`
@@ -311,6 +313,8 @@ T04、T05、T07 各自交付同樣可供 T08 使用的觀察。T03 可提供本�
 同一 operation_id 已送出而未知結果，交 T13。沒有可靠排他保證就由主 Agent 串行派發。preflight 不直接呼叫宿主。
 
 ## T13
+
+> 2026-12-30 更新。下列操作識別與回執適用於有此契約的工作。其他操作依[復原手冊](../../skills/samsara/playbooks/resume.md)核對實際狀態，唯讀本機檢查不要求委派資料。
 
 **[中斷後接續與衝突處理](tasks/T13.md)**　另讀[派工與接續的共同邊界](#派工與接續的共同邊界)。
 

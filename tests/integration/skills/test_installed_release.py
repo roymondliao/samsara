@@ -217,6 +217,32 @@ def test_decision_guides_are_available_only_on_demand(tmp_path, guide, readers):
         assert target not in links(tool)
 
 
+def test_native_collaboration_guides_are_self_contained_and_on_demand(tmp_path):
+    from tools.verification.release import stage
+
+    stage(ROOT / "skills", "local", {}, tmp_path)
+    root = tmp_path / "release/samsara"
+    entry = root / "SKILL.md"
+    delegate = root / "playbooks/delegate.md"
+    resume = root / "playbooks/resume.md"
+    worker = root / "references/worker.md"
+    patterns = root / "references/collaboration-patterns.md"
+    assert {delegate, resume} <= links(entry)
+    assert {worker, patterns}.isdisjoint(links(entry))
+    assert {worker, patterns, resume} <= links(delegate)
+    assert root / "references/rsi.md" in links(resume)
+    for guide in (
+        delegate,
+        root / "principles/delegation.md",
+        worker,
+        patterns,
+        resume,
+    ):
+        assert guide.is_file()
+        assert all(target.suffix == ".md" for target in links(guide, ANY_LINK))
+        assert root / "references/runtime.md" not in links(guide)
+
+
 def test_security_and_privacy_guides_are_available_on_demand(tmp_path):
     from tools.verification.release import stage
 

@@ -1,6 +1,8 @@
 # Test one improvement in isolation
 
-Use only with a sourced method defect or explicitly authorized feedback. Follow the [RSI inbox](../references/rsi.md) to list, capture or exclusively claim one observation. Without a claim, stop at a read-only assessment. Keep the claim through worker completion, verification and recovery. Leave production sources, installed caches and original sessions untouched.
+Use for Samsara's own methods. For a list only, read authorized [RSI inbox](../references/rsi.md) metadata and stop. No new evidence or claim is needed to list existing items.
+
+Proposals require a sourced method defect or explicitly authorized feedback. Capture or exclusively claim one observation through the inbox. Without a claim, stop at a read-only assessment. Keep the claim through worker completion, verification and recovery. Leave production sources, installed caches and original sessions untouched.
 
 Only a [trusted host caller](../references/runtime.md#host-only-operations) can run proposals, decisions, trials or recovery. Without it, stop at a text-only proposal. Use `evaluation-prepare` and `evaluation-match` for local data checks only. Neither transmits data nor authorizes a trial.
 

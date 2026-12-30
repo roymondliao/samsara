@@ -1,10 +1,8 @@
-# Verify authority and capability before delegating
+# Keep responsibility with the main conversation
 
-Delegation never expands authority. Grants come from the caller or host, never from the delegated worker.
+Delegate when authorized and when a separate owner, independent perspective or parallel work improves the outcome. Keep a small, coupled task together. The main agent owns the decision, integration and final evidence.
 
-- **Fresh capability list**: Every host capability query must record `source`, `host_version`, and `queried_at`. Re-check candidates and grants immediately before dispatch; reject stale or revoked entries.
-- **No recursive allocator**: The main conversation selects `role`, `model`, `effort`, `tools`, `writable_scope`, and `budget`. An optional allocator uses the default configuration and never recursively selects itself.
-- **Normalize before checking overlap**: Compare normalized paths and ancestor/descendant relationships against grants and active operations. Without reliable exclusivity, dispatch conflicting writes serially from the main conversation.
-- **Recheck fallbacks**: If a request is denied and you downgrade model, effort, or scope, run the adjusted request through preflight again to confirm it still satisfies every grant and budget limit.
-- **Separate requested from effective**: Record requested and effective `role`, `model`, and `effort` separately. Same-named effort across models is not equivalence evidence. If the host does not report an effective value, mark it `unknown`; never copy the requested value.
-- **Allow is not completion**: A preflight `allow` only permits the host to accept dispatch. When a reply is lost or uncertain, keep the original `operation_id` and reconcile observed side effects before any retry. If isolation cannot be verified, do not claim an independent review.
+- Use the harness's native capabilities and permission model. It manages agent creation, model selection, isolation, progress and termination. Respect user constraints on tools, cost and roles. Distinguish requested settings from confirmed ones. Never guess a missing value or silently substitute a required capability.
+- A worker inherits at most the granted scope. Share only the inputs it needs. Where independence or isolation matters, require evidence that the harness provides it. A role label or a promise in a prompt cannot enforce a boundary.
+- Give each shared resource one writer at a time. Check [write conflicts](write-conflicts.md) across aliases and overlapping paths. Isolate alternatives or serialize dependent changes.
+- Treat reports as leads. Inspect the resulting artifacts, verify the combined behavior and name any gaps. Agreement alone cannot establish correctness.
