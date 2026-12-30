@@ -53,6 +53,16 @@ Try “The booking was saved but the reply timed out. Do we need a new queue?”
 
 Later, ask “Creation merged. Can we start cancellation, and what still needs checking?” The [handoff](skills/samsara/references/project-tracking.md) distinguishes a usable ID contract from evidence of concurrent safety. A status question leaves the tracker unchanged.
 
+## Check a shared understanding
+
+Use the same `samsara` entry for [knowledge transfer](skills/samsara/playbooks/knowledge-transfer.md). Try these requests separately or together.
+
+- “We call both steps ‘booked’. [Reframe the terms](skills/samsara/references/reframe.md) using our API and glossary.”
+- “In your own words, [restate the goal](skills/samsara/references/in-your-own-words.md). What if the request is accepted but the room is unavailable?”
+- “I lost track of the plan. [Draw the prerequisites](skills/samsara/references/visual-explanation.md#draw-a-backward-plan) for sending a confirmation. Mark alternatives and missing evidence.”
+
+An explanation leaves the project unchanged. A short answer can stand on its own.
+
 ## Security and privacy
 
 Try “Only owners may download their exports. Trace the web and background paths. Plan only.” [Threat modeling](skills/samsara/playbooks/threat-modeling.md) follows the data to its recipients. When you authorize implementation, the agent uses the project's own controls and tests both permitted and denied outcomes, including downstream effects.

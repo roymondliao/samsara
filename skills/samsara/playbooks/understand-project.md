@@ -2,7 +2,7 @@
 
 Use for unclear intent, conflicting requirements or missing project context. Skip for a well-defined tool request. Build one [Base](../principles/project-alignment.md) from the request and authorized evidence.
 
-**Clarify.** Identify the user, reason, goal, limits and acceptance examples. Resolve upstream questions first. When two interpretations fit, [contrast them](../principles/presentation.md) on the same input and check the original source.
+**Clarify.** Identify the user, reason, goal, limits and acceptance examples. Resolve upstream questions first. If words are ambiguous, [reframe them](../references/reframe.md). If the expected outcome is disputed, [restate the goal](../references/in-your-own-words.md) and [contrast the predictions](../principles/presentation.md) on the same input. Check the original source. For explanation alone, stop with [knowledge transfer](knowledge-transfer.md).
 
 For protected actions or [sensitive data](../principles/sensitive-data.md), distinguish the permitted actor, purpose, fields, audience and lifetime. Mark missing policy as an open decision. A working example cannot grant new access.
 

@@ -1,6 +1,6 @@
 ---
 name: samsara
-description: Coordinate software work in the main conversation. Plan projects, architecture and vertical slices. Model threats and review security or privacy. Investigate, implement, review, resume or evaluate changes. Expand scenarios, plan tests, verify behavior, compare measurements, check evidence or audit TLA+ models and Lean proofs.
+description: Coordinate software work in the main conversation. Align terminology, restate goals, explain changes and visualize plans. Plan projects, architecture and vertical slices. Model threats and review security or privacy. Investigate, implement, review, resume or evaluate changes. Expand scenarios, plan tests, verify behavior, compare measurements, check evidence or audit TLA+ models and Lean proofs.
 ---
 
 # Samsara
@@ -16,7 +16,7 @@ Keep goals, constraints, authority and the answer in the main conversation. Use 
 
 Trace the result back to its prerequisites, invariants and current evidence. Load only what the gap requires.
 
-- **Advice only.** Apply the relevant principle (e.g. idempotency for product retries). Explain the deciding condition or gap and stop before acting.
+- **Simple fact or advice.** Use the relevant principle (e.g. idempotency for product retries). Give the supported answer and decisive caveat. Stop before acting.
 - **Arithmetic only.** If only the difference between supplied values is wanted, give it directly with matching units and clear order. Make no performance claim. Use the full tool contract for verification or an explicit tool request.
 - **Local edit.** Exclude uncertain impact, contract changes, permissions, sensitive flows and external effects. For a clear low-risk edit with one sufficient check, make the authorized change, verify and report impact. Skip playbooks, budget reporting and maintenance. If the check fails, reassess below.
 
@@ -33,6 +33,7 @@ For existing project backlog, handoffs, status or authorized tracker updates, us
 | Verify measurement comparability or explicitly use the comparison tool | [compare-observations](tools/compare-observations/TOOL.md) | Delta or gaps, no verdict |
 | Judge supplied evidence only | [check-evidence](tools/check-evidence/TOOL.md) | Verdicts and gaps |
 | Check only a supplied TLA+ model or Lean theorem | [Verifier](tools/formal-verification/TOOL.md) | Scoped result, counterexample or trust gaps |
+| Explain how or why, catch up on changes, reframe terms, restate intent or illustrate a plan | [Knowledge transfer](playbooks/knowledge-transfer.md) | Read-only explanation, key distinction and gaps |
 | Plan tests, add checks or verify a feature | [Verification](playbooks/verification.md) | Plan or scoped findings and gaps |
 | Review existing behavior, a diff or outgoing material for security or privacy | [Security review](playbooks/security-review.md) | Scoped findings, safe evidence and unchecked surfaces, read only |
 | Review a change | [Review](playbooks/review.md) | Regressions, existing problems and unknowns, read only |

@@ -2,6 +2,8 @@
 
 Use this when asked about delivery status, resuming a plan or updating a project record. Lead with what can start, what is blocked and the next check or decision, naming the owner if known. For a status request, stop after reporting. No work, assignment or publication follows from readiness.
 
+If asked why a decision changed or how it affects a user, [explain the change](../playbooks/knowledge-transfer.md) from the same record and evidence. A status label alone cannot establish the reason.
+
 ## Reconstruct the current state
 
 1. Identify the project, current grants, requested outcome and team-designated record. Read the relevant issue, board or plan and follow its links to the actual changes and observations. Use the current snapshot including local edits. If access is missing, distinguish last known status from current unknowns.

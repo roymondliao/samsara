@@ -74,6 +74,8 @@ check_install() {
         principles/incremental-delivery playbooks/project-kickoff \
         playbooks/architecture-design playbooks/delivery-planning \
         references/project-structure references/vertical-slice-examples \
+        playbooks/knowledge-transfer references/reframe \
+        references/in-your-own-words references/visual-explanation \
         references/dependency-planning references/project-tracking \
         references/improvement-strategies \
         principles/delegation playbooks/delegate playbooks/resume \

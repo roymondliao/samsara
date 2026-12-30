@@ -1,8 +1,32 @@
 # Knowledge Transfer｜讓人跟得上系統的變化
 
-2026-12-30 · [開啟 Samsara 實例的五張互動圖](samsara.html) · [查閱觀察與重播方法](acceptance.md#samsara)
+2026-12-30 · [使用手冊](../../skills/samsara/playbooks/knowledge-transfer.md) · [五張歷史快照互動圖](samsara.html) · [本輪驗收](acceptance.md)
 
-## 主案例｜我的 Samsara 有安全審查手冊嗎？
+## 這輪實例｜已經安裝 Samsara，就能使用新手冊嗎？
+
+**要看目前啟用的副本。** 本機已安裝的副本沒有 Knowledge Transfer 路由。本次工作樹有這條路由，也有三份能按需查閱的參考文件。這兩項觀察都無法證明使用者的 Session 已經載入新手冊。
+
+**釐清術語**　「有了」可能代表已打包、能從入口找到，或已被 Agent 讀取。對應的證據依序是發行清單、同一副本內的連結與檔案、該次 Session 的實際讀取紀錄。
+
+**用自己的話重述**　我理解你要確認的是「現在這個對話能不能用新手冊解釋規劃」。假設剛更新了儲存庫，但對話仍使用原來的安裝版，打包測試全過仍無法回答你的問題。
+
+**從結果往回看**　下圖每條箭頭表示「需要」。同一層的 AND 表示缺一不可，OR 表示選擇一種有證據的方式即可。測試環境的成功不能代替實際使用者的觀察。
+
+```mermaid
+flowchart TD
+    Goal["能確認本次對話使用了新手冊嗎？"] --> Required{"AND"}
+    Required --> Source["定位本次啟用的副本"]
+    Required --> Route["同一副本的入口與手冊可達"]
+    Required --> Read["該次對話實際讀取手冊<br/>使用者 Session 未驗"]
+    Source --> Evidence{"OR"}
+    Evidence --> Plugin["原生 Plugin 的實際載入位置"]
+    Evidence --> Standalone["獨立安裝的實際載入位置"]
+    Route --> Check["核對入口連結與四份文件<br/>工作樹具備，本機舊副本缺少"]
+```
+
+若只問「舊版有這個檔嗎」，查檔即可。若問「能否正確解釋」，還要看 Agent 如何回答和處理反例。若問「人有沒有理解」，必須另有人的直接回饋。
+
+## 先前的實例｜我的 Samsara 有安全審查手冊嗎？
 
 **這個專案安裝的 v2.0.0 有一般審查。專用安全審查目前只在開發工作區。** 這是對當時三份檔案的觀察。圖解以相同問題切換副本，讓讀者看到為什麼不能用開發中的功能回答安裝版的問題。
 
@@ -37,7 +61,7 @@ flowchart TD
 
 **人可以怎麼質疑**　若人指出「我問的是這個專案安裝的版本」，保留工作區的觀察，但撤回它對安裝版的推論。交給下一位的是副本位置、當時版本、核對過的檔案、未驗項及下一個可執行的檢查。更正查詢範圍並未授權更新或發布。
 
-這份導讀實際運用既有的 [Presentation](../../skills/samsara/principles/presentation.md)、[Evidence](../../skills/samsara/principles/evidence.md) 和 [Handoff](../../skills/samsara/principles/handoff.md)。專用 Knowledge Transfer 手冊仍屬下方的設計任務。
+這份歷史導讀使用 [Presentation](../../skills/samsara/principles/presentation.md)、[Evidence](../../skills/samsara/principles/evidence.md) 和 [Handoff](../../skills/samsara/principles/handoff.md)。圖中工作區為當時快照，與本輪候選分開驗收。
 
 ## 預約案例
 

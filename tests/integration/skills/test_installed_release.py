@@ -17,6 +17,7 @@ LINK = re.compile(r"\]\(([^)#\s]+\.md)(?:#[^)]*)?\)")
 ANY_LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 ROW = re.compile(r"^\|([^|]+)\|([^|]+)\|([^|]+)\|\s*$", re.M)
 ROUTES = {
+    "samsara/playbooks/knowledge-transfer.md",
     "samsara/playbooks/threat-modeling.md",
     "samsara/playbooks/security-review.md",
     "samsara/playbooks/verification.md",
@@ -146,6 +147,34 @@ def test_scenario_expansion_is_available_on_demand_in_the_release(tmp_path):
         root / "playbooks/verification.md",
         root / "references/session-end.md",
     } <= links(guide)
+
+
+def test_knowledge_transfer_composes_only_the_requested_guides(tmp_path):
+    from tools.verification.release import stage
+
+    stage(ROOT / "skills", "local", {}, tmp_path)
+    root = tmp_path / "release/samsara"
+    entry = root / "SKILL.md"
+    books = root / "playbooks"
+    principles = root / "principles"
+    transfer = books / "knowledge-transfer.md"
+    vocabulary = root / "references/reframe.md"
+    restatement = root / "references/in-your-own-words.md"
+    visual = root / "references/visual-explanation.md"
+    guides = {vocabulary, restatement, visual}
+    assert transfer in routes(entry)
+    assert all(path.is_file() for path in guides | {transfer})
+    assert guides.isdisjoint(links(entry))
+    assert guides <= links(transfer)
+    assert vocabulary in links(principles / "project-alignment.md")
+    assert {vocabulary, restatement} <= links(books / "understand-project.md")
+    assert visual in links(principles / "presentation.md")
+    assert visual in links(books / "backward-planning.md")
+    for name in ("change", "context"):
+        assert transfer in links(books / f"{name}.md")
+    assert principles / "handoff.md" in links(transfer)
+    for tool in (root / "tools").glob("*/TOOL.md"):
+        assert links(tool).isdisjoint(guides | {transfer})
 
 
 def test_project_delivery_is_reachable_on_demand_in_the_release(tmp_path):

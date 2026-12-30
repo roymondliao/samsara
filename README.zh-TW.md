@@ -53,6 +53,16 @@ npx skills add /path/to/samsara/skills/samsara --skill samsara --agent codex
 
 接手時可以問「建立預約的 PR 已合併。能開始做取消嗎？還缺哪些驗證？」[交接指引](skills/samsara/references/project-tracking.md)會分開核對識別碼契約與並發安全的證據。只問進度不會改動看板。
 
+## 確認彼此的理解
+
+從同一個 `samsara` 入口提出[知識傳遞](skills/samsara/playbooks/knowledge-transfer.md)需求。以下三種問法可單獨使用或組合。
+
+- 「我們把兩個步驟都叫做『訂好了』。請依 API 和 Glossary [釐清術語](skills/samsara/references/reframe.md)。」
+- 「請[用自己的話重述目標](skills/samsara/references/in-your-own-words.md)。如果申請已受理，最後卻沒訂到房間呢？」
+- 「我跟不上這個計畫了。請從寄出確認信[往回畫出必要條件](skills/samsara/references/visual-explanation.md#draw-a-backward-plan)，標出替代方案和還缺的證據。」
+
+只要求說明時不改動專案。能用一句話回答時就直接回答。
+
 ## 安全與隱私
 
 可以先說「只有本人能下載匯出檔。請追查網頁與背景工作兩條路徑，只做規劃」。[威脅建模](skills/samsara/playbooks/threat-modeling.md)會追到資料實際交給誰。授權實作後，Agent 依照專案的機制落實保護，核對合法操作、拒絕結果及後續副作用。
