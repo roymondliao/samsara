@@ -628,7 +628,7 @@ T23–T28 是 T22 之後的新增工作。T15B 與 T21A 保留原交付邊界。
 
 **[離線尋找可用的 Python](tasks/T30.md)**　另讀[執行契約](runtime.md)。
 
-- **位置**　`skills/samsara/scripts/run`、`skills/samsara/scripts/runtime.py`、`tools/verification/release.py`
+- **位置**　`skills/samsara/scripts/run.sh`、`skills/samsara/scripts/runtime.py`、`tools/verification/release.py`
 - **輸入**　T29 唯一入口副本、操作名、宿主可信的安裝根與直譯器來源。
 - **處理**　以 /bin/sh 啟動。先核對操作及必要版本，再找可信 CPython 或已由 uv 管理的環境。採獨立 probe，不讀業務 stdin。執行層用 -I -S -B，領域模組延遲載入。
 - **輸出**　隨套件發行的啟動檔、最小執行入口、版本檢查及結構化缺口。
@@ -639,7 +639,7 @@ T23–T28 是 T22 之後的新增工作。T15B 與 T21A 保留原交付邊界。
 
 **[接通比較與證據核對](tasks/T31.md)**　另讀[執行契約](runtime.md)。
 
-- **位置**　`skills/samsara/scripts/run`、`skills/samsara/scripts/runtime.py`、`skills/samsara/tools/compare-observations/TOOL.md`、`skills/samsara/tools/check-evidence/TOOL.md`
+- **位置**　`skills/samsara/scripts/run.sh`、`skills/samsara/scripts/runtime.py`、`skills/samsara/tools/compare-observations/TOOL.md`、`skills/samsara/tools/check-evidence/TOOL.md`
 - **輸入**　T30 啟動入口、T01 與 T02 的既有函式及共用序列。
 - **處理**　只接受固定操作名與 v1 JSON。按白名單解析同一安裝內的檔案，將已驗證欄位傳給既有 compare 或 check。未知操作、路徑和任意函式名稱都不得執行。
 - **輸出**　兩份英文調用契約、對應可執行命令與可從 stdout 重查的結果。
@@ -650,7 +650,7 @@ T23–T28 是 T22 之後的新增工作。T15B 與 T21A 保留原交付邊界。
 
 **[隔離純資料操作與宿主權限](tasks/T32.md)**　另讀[執行契約](runtime.md)。
 
-- **位置**　`skills/samsara/scripts/run`、`skills/samsara/scripts/runtime.py`、`tools/verification/release.py`
+- **位置**　`skills/samsara/scripts/run.sh`、`skills/samsara/scripts/runtime.py`、`tools/verification/release.py`
 - **輸入**　T31 的操作表與結果契約、T12–T26 的現有模組、授權與回執反例。
 - **處理**　增加 dispatch-preflight、dispatch-record-reply、judge-validate、evaluation-prepare 與 evaluation-match。只接受資料，映射到既有函式。分開驗證純計算、獨立觀察及已授權的副作用。
 - **輸出**　固定操作清單與宿主能力矩陣，交 T33 說明哪些操作需要受信任呼叫端。
@@ -683,7 +683,7 @@ T23–T28 是 T22 之後的新增工作。T15B 與 T21A 保留原交付邊界。
 
 **[按需驗證 TLA+ 模型與 Lean 定理](tasks/T35.md)**
 
-- **位置**　`skills/samsara/tools/formal-verification/`、`skills/samsara/scripts/run` 及既有入口、手冊與發行清單。
+- **位置**　`skills/samsara/tools/formal-verification/`、`skills/samsara/scripts/run.sh` 及既有入口、手冊與發行清單。
 - **輸入**　T34 發行副本、已核准的規格與設定或獨立證明檔、明確的規則或定理、可信工具鏈。
 - **處理**　以固定命令在暫存副本檢查，版本不符、超時、結果不完整或規則不符均不得通過。以標準 JSON 回傳限定範圍的 pass、fail 或 unknown。TLC 要有實際可達狀態與完成證據。Lean 由第二個程序讀取剛編譯的模組核對定理與依賴。
 - **輸出**　綁定來源雜湊與工具版本的結果，附 TLC 反例或 Lean 公理，以及尚未覆蓋的實作行為。
@@ -718,7 +718,7 @@ T23–T28 是 T22 之後的新增工作。T15B 與 T21A 保留原交付邊界。
 - **位置**　`ENTRY/tools/{compare-observations,check-evidence}/input.schema.json`。每份聲明 JSON Schema Draft 2020-12，重用定義限檔案內 `$defs` 與本地引用。從發行副本讀取，不連網、不回讀原始碼目錄。
 - **封包**　對應 `{"v":1,"input":{…}}`。比較要求 baseline、candidate、traces，可選 allowed_changes。判定要求 requirements、criteria、evidence、snapshot，可選 traces。固定物件依現行欄位允許清單封閉。保留專案自訂的 conditions 鍵及動態 trace ID。
 - **分工**　Schema 描述可解析資料的結構。啟動器保留位元組上限、編碼、重複鍵、非有限數與版本的嚴格檢查。標明資料模型無法區分的表示法，例如 `1.0` 作為版本時仍由 Python 拒絕。值能否從原始序列重算、條件是否相符、判準是否獨立屬於證據核對。
-- **一致性**　開發測試先驗 Schema 本身，再從 TOOL.md 取出實際範例，透過同一安裝的 `scripts/run` 重播。用成對的有效與破壞輸入比對結構接受結果，並另查退出碼、封包與業務結果。任何差異須定位到操作與欄位，不能以修改業務判準消除差異。
+- **一致性**　開發測試先驗 Schema 本身，再從 TOOL.md 取出實際範例，透過同一安裝的 `scripts/run.sh` 重播。用成對的有效與破壞輸入比對結構接受結果，並另查退出碼、封包與業務結果。任何差異須定位到操作與欄位，不能以修改業務判準消除差異。
 
 | 驗收輸入 | Schema 預期 | 執行器與工具預期 |
 |---|---|---|

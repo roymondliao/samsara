@@ -36,7 +36,7 @@ check_runtime() (
     cd /tmp/proj
     checksum() { find "$skill" -type f -exec sha256sum {} + | sort | sha256sum; }
     before=$(checksum)
-    probe=$(PATH=/usr/local/bin /bin/sh "$skill/scripts/run" --probe compare-observations)
+    probe=$(PATH=/usr/local/bin /bin/sh "$skill/scripts/run.sh" --probe compare-observations)
     printf '%s' "$probe" | node -e '
         const result = JSON.parse(require("fs").readFileSync(0))
         if (!result.probe || !result.runtime.startsWith("3.14.")) process.exit(1)
@@ -49,7 +49,7 @@ check_runtime() (
             require("fs").writeFileSync("/tmp/expected", JSON.stringify(expected))
             process.stdout.write(JSON.stringify(input))
         ' "$skill/tools/$op/TOOL.md" > /tmp/input
-        PATH=/usr/local/bin /bin/sh "$skill/scripts/run" "$op" < /tmp/input > /tmp/output
+        PATH=/usr/local/bin /bin/sh "$skill/scripts/run.sh" "$op" < /tmp/input > /tmp/output
         node -e '
             const read = name => JSON.parse(require("fs").readFileSync("/tmp/" + name))
             require("node:assert/strict").deepEqual(read("output"), read("expected"))
@@ -96,7 +96,7 @@ cp -R /tmp/src/skills "/tmp/read only"
 chmod -R a-w "/tmp/read only"
 check_install "/tmp/read only"
 missing=0
-PATH=/tmp/proj /bin/sh "/tmp/read only/samsara/scripts/run" --probe check-evidence > /tmp/missing || missing=$?
+PATH=/tmp/proj /bin/sh "/tmp/read only/samsara/scripts/run.sh" --probe check-evidence > /tmp/missing || missing=$?
 test "$missing" = 127
 grep -Fx '{"v":1,"op":"check-evidence","status":"blocked","reason":"runtime_missing"}' /tmp/missing
 case "$1" in

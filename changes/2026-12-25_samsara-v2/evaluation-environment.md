@@ -148,7 +148,7 @@ SAMSARA_DOCKER_TEST=1 uv run pytest tests/e2e/verification/test_docker.py -k nat
 
 [T38](tasks/T38.md) 的[驗收矩陣](low-level-design.md#t38)使用上方兩條測試命令。開發環境以 `uv sync --locked` 準備 dev 相依，安裝端不需要 Schema 驗證器。
 
-1. 從暫存發行副本讀取兩份 Schema，確認符合 Draft 2020-12 且引用限同檔。將 TOOL.md 的原始請求同時交給 Schema 驗證器與安裝副本的 `scripts/run`，核對文件中的預期回應。
+1. 從暫存發行副本讀取兩份 Schema，確認符合 Draft 2020-12 且引用限同檔。將 TOOL.md 的原始請求同時交給 Schema 驗證器與安裝副本的 `scripts/run.sh`，核對文件中的預期回應。
 2. 交換操作、刪除必填結構或加入未允許欄位，兩邊都應拒絕。另測自訂條件、缺少量測證據、有效反例與不需序列的相等判定。保留原始位元組的拒絕案例，包括版本 `1.0`。
 3. 只在測試副本把觀察的 metric 型別改成布林，要求交叉測試指出發生分歧的操作與欄位。另驗漏打包任一份 Schema 時會被發行檢查攔截。Docker 逐一核對三種安裝路徑能讀取檔案及重播範例。
 
@@ -234,8 +234,8 @@ uv run pytest tests/unit/skills/test_check_evidence.py tests/unit/skills/test_co
 ```sh
 source .venv/bin/activate
 uv run pytest tests/unit/skills/test_formal.py tests/integration/skills/test_runtime.py
-/bin/sh "$PWD/skills/samsara/scripts/run" --formal tla-check "$PWD/tests/fixtures/formal/Claim.tla" "$PWD/tests/fixtures/formal/Claim.cfg" Exclusive
-/bin/sh "$PWD/skills/samsara/scripts/run" --formal lean-check "$PWD/tests/fixtures/formal/Capacity.lean" Samsara.reservedPeak
+/bin/sh "$PWD/skills/samsara/scripts/run.sh" --formal tla-check "$PWD/tests/fixtures/formal/Claim.tla" "$PWD/tests/fixtures/formal/Claim.cfg" Exclusive
+/bin/sh "$PWD/skills/samsara/scripts/run.sh" --formal lean-check "$PWD/tests/fixtures/formal/Capacity.lean" Samsara.reservedPeak
 ```
 
 輸出分兩層。先核對程序與封包，再讀 `result.status`。本機重播要對照 [Claim.tla](../../tests/fixtures/formal/Claim.tla) 的規則、[Capacity.lean](../../tests/fixtures/formal/Capacity.lean) 的命題及各檔案雜湊。測試另在暫存副本取消認領前的空集合檢查，確認能產生雙持有者反例。刻意引入間接 sorry 或自訂公理也必須被攔下。詳細證據見[驗收表](acceptance.md#形式化驗證)。

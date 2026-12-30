@@ -102,7 +102,7 @@ samsara/
 │       │   ├── compare-observations/{TOOL.md,input.schema.json,scripts/compare.py}
 │       │   └── check-evidence/{TOOL.md,input.schema.json,scripts/check.py}
 │       └── scripts/                                 需確定性執行的內部操作
-│           ├── run、runtime.py                       離線探測與資料操作（T30–T32）
+│           ├── run.sh、runtime.py                    離線探測與資料操作（T30–T32）
 │           ├── observations.py                      通用序列核對（T37）
 │           ├── dispatch/                            配置與授權檢查（T12）
 │           ├── memory/                              分區、配額、原子更新（T14）
@@ -144,7 +144,7 @@ samsara/
 
 ### 安裝後的工具執行
 
-[T30–T34 設計](runtime.md)在 `skills/samsara/` 中新增 `scripts/run`、`scripts/runtime.py` 和 `references/runtime.md`。公開入口維持一個。一般任務不探測 Runtime。需要計算時，由主對話找到實際安裝根，將一次操作的資料經 stdin 交給內部啟動檔，驗證回應後再交付。啟動檔不註冊全域命令，也不管理 Plugin。缺少必要 Python 時，由主 Agent 依[使用者授權](runtime.md#由-agent-協助準備環境)準備並重查，背景工作不得觸發安裝。
+[T30–T34 設計](runtime.md)在 `skills/samsara/` 中新增 `scripts/run.sh`、`scripts/runtime.py` 和 `references/runtime.md`。公開入口維持一個。一般任務不探測 Runtime。需要計算時，由主對話找到實際安裝根，將一次操作的資料經 stdin 交給內部啟動檔，驗證回應後再交付。啟動檔不註冊全域命令，也不管理 Plugin。缺少必要 Python 時，由主 Agent 依[使用者授權](runtime.md#由-agent-協助準備環境)準備並重查，背景工作不得觸發安裝。
 
 純資料操作與宿主授權分離。涉及記憶、RSI 背景派工或修改受測版本的操作沿用原有控制。無法提供可信來源、受限目錄與回查能力時停止該分支。[驗收矩陣](evaluation-environment.md#工具執行環境)區分模組、安裝副本和真實宿主的證據。
 
@@ -191,7 +191,7 @@ Agent 可以拓展操作序列和尋找反例。Human 或既有契約決定何�
 
 [T35](low-level-design.md#t35) 取用 [pstack statechart](https://github.com/cursor/plugins/tree/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/statechart) 的 TLC 訊息分類與 Lean 公理政策。保留原授權聲明。直接執行驗證器，省去 TypeScript 執行環境、圖形編譯、重播替身及自動下載。可按需以反例繪製流程圖。
 
-`skills/samsara/tools/formal-verification/` 由主入口和手冊共用。與純資料操作分開，只有主對話確認來源和執行權後才進入 `scripts/run --formal`。驗證在新的暫存目錄執行，使用既有工具鏈。暫存目錄不能隔離任意程式，未信任的輸入須交給隔離且有資源限制的宿主，否則停止。
+`skills/samsara/tools/formal-verification/` 由主入口和手冊共用。與純資料操作分開，只有主對話確認來源和執行權後才進入 `scripts/run.sh --formal`。驗證在新的暫存目錄執行，使用既有工具鏈。暫存目錄不能隔離任意程式，未信任的輸入須交給隔離且有資源限制的宿主，否則停止。
 
 ### 安裝和使用如何對應
 

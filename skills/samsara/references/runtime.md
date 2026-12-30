@@ -1,11 +1,11 @@
 # Run a bundled operation
 
-Use this for a selected structured operation or explicit setup. No probing on install, ordinary planning or unrelated work. Use the active host-provided installation, never a guessed checkout. The relative [launcher](../scripts/run) and [runner](../scripts/runtime.py) belong to that same copy.
+Use this for a selected structured operation or explicit setup. No probing on install, ordinary planning or unrelated work. Use the active host-provided installation, never a guessed checkout. The relative [launcher](../scripts/run.sh) and [runner](../scripts/runtime.py) belong to that same copy.
 
 ## Invoke
 
 1. Confirm command and data access. Resolve the directory containing the active SKILL.md to an absolute path. In the examples, `SKILL_ROOT` stands for that path, not a presumed environment variable. Pass paths as quoted arguments.
-2. Run `/bin/sh "$SKILL_ROOT/scripts/run" <operation>` with one UTF-8 JSON object on stdin, at most 1 MiB. Use a data channel, never interpolate input into shell syntax, argv or generated code. If the host cannot send it safely, report the gap. Do not create project files or copy sensitive data into diagnostics.
+2. Run `/bin/sh "$SKILL_ROOT/scripts/run.sh" <operation>` with one UTF-8 JSON object on stdin, at most 1 MiB. Use a data channel, never interpolate input into shell syntax, argv or generated code. If the host cannot send it safely, report the gap. Do not create project files or copy sensitive data into diagnostics.
 3. Require exactly one complete JSON response with `v: 1`, the same `op`, and an exit code consistent with its status. For exit 0 require `status: ok` and interpret `result`. A comparison can be incomparable, a verdict unknown or failed, a dispatch denied, or an exchange blocked. Verify the source and snapshot independently before using any result.
 4. Exit 2 means invalid input or operation. Exit 3 means a missing or unsafe resource. Exit 127 with a matching `blocked` response and `runtime_missing` means no compatible interpreter. A shell error, timeout, truncated output or mismatch is unverified. Never infer a verdict or repeat a possible side effect.
 
@@ -31,7 +31,7 @@ These compatibility checks validate supplied records. They never start a worker 
 ## Prepare only when needed
 
 - Probe only requested operations. For general setup check comparison and evidence checking. A compatible 3.12 or 3.13 installation needs no upgrade for those two tools.
-- Use `/bin/sh "$SKILL_ROOT/scripts/run" --probe <operation>` for explicit setup and after a change. Require exit 0, `probe: true` and the actual CPython version. This checks loading, not the business result.
+- Use `/bin/sh "$SKILL_ROOT/scripts/run.sh" --probe <operation>` for explicit setup and after a change. Require exit 0, `probe: true` and the actual CPython version. This checks loading, not the business result.
 - macOS and Linux require a POSIX shell. Comparison and evidence checks accept CPython 3.12, 3.13 or 3.14. Other operations require 3.14. The launcher searches standard system locations on the host PATH and, if available, local uv-managed installations offline. It never installs dependencies, activates a project venv or modifies the plugin.
 - If a foreground task needs a missing interpreter, confirm the gap and explain the proposed download, provider and destination. Use existing explicit permission if it covers the change. Otherwise offer assisted setup, self-setup or skipping. Do not prompt during background maintenance or after a refusal.
 - Example in the user's language — “I can use uv to download Python 3.14 into your user account without changing this project or PATH. May I do that and resume the comparison?” If the user prefers to prepare it themselves, give the applicable command and recheck when ready.

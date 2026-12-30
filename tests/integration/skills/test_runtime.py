@@ -87,7 +87,7 @@ def input_validator(root, op):
 
 
 def invoke(root, op, data=b"", *, probe=False, code=0):
-    cmd = ["/bin/sh", str(root / "scripts/run")]
+    cmd = ["/bin/sh", str(root / "scripts/run.sh")]
     if probe:
         cmd.append("--probe")
     cmd.append(op)
@@ -424,7 +424,7 @@ def test_data_never_becomes_an_operation(runtime):
     for op in (
         "rsi-claim",
         "memory-update",
-        "../scripts/run",
+        "../scripts/run.sh",
         "$(touch unexpected)",
         "apply_candidate",
     ):
@@ -513,7 +513,7 @@ requires_lean = pytest.mark.skipif(
 def formal(root, op, *args, code=0):
     before = manifest(root)
     run = subprocess.run(
-        ["/bin/sh", str(root / "scripts/run"), "--formal", op, *args],
+        ["/bin/sh", str(root / "scripts/run.sh"), "--formal", op, *args],
         stdin=subprocess.DEVNULL,
         capture_output=True,
         timeout=150,

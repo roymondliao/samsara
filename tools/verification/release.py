@@ -14,7 +14,7 @@ from tools.verification.sandbox import HOSTS
 REQUIRED = {
     "samsara": (
         "SKILL.md",
-        "scripts/run",
+        "scripts/run.sh",
         "scripts/runtime.py",
         "scripts/observations.py",
         "references/oracle-testing.md",

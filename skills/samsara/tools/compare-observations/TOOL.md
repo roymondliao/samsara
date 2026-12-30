@@ -16,7 +16,7 @@ Consult the [v1 input schema](input.schema.json) when composing a request. Send 
 
 ## Structured example
 
-Follow the [runtime contract](../../references/runtime.md). Run `/bin/sh "$SKILL_ROOT/scripts/run" compare-observations`.
+Follow the [runtime contract](../../references/runtime.md). Run `/bin/sh "$SKILL_ROOT/scripts/run.sh" compare-observations`.
 
 Input on stdin
 

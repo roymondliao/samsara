@@ -36,7 +36,7 @@ flowchart TD
     P -->|是| T[只讀選定操作的契約]
     T --> A{有執行及資料權限嗎}
     A -->|否| G[列出缺口，繼續其他工作]
-    A -->|純資料且已授權| L[scripts/run 離線尋找相容 Python]
+    A -->|純資料且已授權| L[scripts/run.sh 離線尋找相容 Python]
     L -->|不可用| G
     L -->|找到| R[runtime.py 驗證輸入與操作]
     R -->|純運算| F[現有 Python 函式]
@@ -53,7 +53,7 @@ skills/samsara/
 ├── SKILL.md                         唯一公開入口，只保留觸發條件與參照
 ├── references/runtime.md            共用執行與錯誤處理，按需讀取
 ├── scripts/
-│   ├── run                          POSIX 啟動檔，負責尋找直譯器
+│   ├── run.sh                       POSIX 啟動檔，負責尋找直譯器
 │   ├── runtime.py                   固定操作表、輸入驗證及回傳
 │   ├── observations.py              比較與判定共用的序列核對
 │   └── dispatch/ evaluation/ judge/ memory/ rsi/  既有領域模組
@@ -83,13 +83,13 @@ repo 開發與測試繼續遵守 [AGENTS.md](../../AGENTS.md) 的 venv、uv 及 
 
 ## 一次調用的契約
 
-[啟動檔](../../skills/samsara/scripts/run)與[執行器](../../skills/samsara/scripts/runtime.py)共用下列介面。由宿主將安裝根綁定至 `SKILL_ROOT`，或直接傳入等價的絕對路徑。無法解析時停止。這不是假設每個宿主都內建該變數。
+[啟動檔](../../skills/samsara/scripts/run.sh)與[執行器](../../skills/samsara/scripts/runtime.py)共用下列介面。由宿主將安裝根綁定至 `SKILL_ROOT`，或直接傳入等價的絕對路徑。無法解析時停止。這不是假設每個宿主都內建該變數。
 
 ```sh
-/bin/sh "$SKILL_ROOT/scripts/run" compare-observations
+/bin/sh "$SKILL_ROOT/scripts/run.sh" compare-observations
 ```
 
-只檢查是否準備好時使用 `/bin/sh "$SKILL_ROOT/scripts/run" --probe compare-observations`。成功會返回 `probe: true` 與實際版本，沒有業務結果。可用位置限宿主 PATH 中的 `/opt/homebrew/bin`、`/usr/local/bin`、`/usr/bin`、`/bin`。uv 也可來自 `~/.local/bin`。自訂安裝路徑可能無法被偵測。未找到版本時先核對位置，避免重複安裝。
+只檢查是否準備好時使用 `/bin/sh "$SKILL_ROOT/scripts/run.sh" --probe compare-observations`。成功會返回 `probe: true` 與實際版本，沒有業務結果。可用位置限宿主 PATH 中的 `/opt/homebrew/bin`、`/usr/local/bin`、`/usr/bin`、`/bin`。uv 也可來自 `~/.local/bin`。自訂安裝路徑可能無法被偵測。未找到版本時先核對位置，避免重複安裝。
 
 執行資料操作的命令只有固定操作名。宿主用 stdin 傳入一份 UTF-8 JSON，資料不得拼入命令、模板、程式碼或 argv。缺安全輸入通道時回報缺口。範例以既有 [比較函式](../../skills/samsara/tools/compare-observations/scripts/compare.py) 為準。
 
@@ -134,7 +134,7 @@ stdout 與退出碼矛盾、輸出遭截斷或 Shell 本身拒絕執行時，不
 
 ## 形式化驗證的執行邊界
 
-[T35](tasks/T35.md) 另以 `scripts/run --formal` 接受明確的檔案路徑與目標。這條路徑會啟動外部驗證器，須先核對來源、工具鏈與執行權限。只有這條路徑會載入形式化驗證程式。七個純資料操作不接受外部程式或工具鏈路徑。詳見[使用契約](../../skills/samsara/tools/formal-verification/TOOL.md)。
+[T35](tasks/T35.md) 另以 `scripts/run.sh --formal` 接受明確的檔案路徑與目標。這條路徑會啟動外部驗證器，須先核對來源、工具鏈與執行權限。只有這條路徑會載入形式化驗證程式。七個純資料操作不接受外部程式或工具鏈路徑。詳見[使用契約](../../skills/samsara/tools/formal-verification/TOOL.md)。
 
 ## 哪些操作可以執行
 
