@@ -2,6 +2,14 @@
 
 These are **mandatory execution constraints**, not suggestions. Do NOT invent workarounds that bypass these rules.
 
+## Dogfooding in this repository
+
+When developing Samsara, use the capability under development on a real task in this repository whenever it fits. Keep this convention and Samsara-specific examples out of the distributed `skills/` tree.
+
+1. Name the task and the expected outcome before trying the capability. For example, ask which copy of Samsara contains a new playbook, then check the answer against the actual files.
+2. Identify the copy exercised (installed skill, commit, or working tree). An older installed skill can help develop a new feature, but it cannot demonstrate behavior it does not contain.
+3. Check the outcome against independent evidence and a counterexample where applicable. Report what remains unverified. If the repository cannot exercise the behavior, use a representative fixture and state its limits.
+
 ## Python
 
 1. **MUST** use `uv` to manage dependencies and `pyproject.toml` for dependency declarations. NEVER use `pip install` directly.
