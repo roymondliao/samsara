@@ -531,6 +531,8 @@ def test_delegated_completion_and_release(inbox):
         ]
         == "blocked"
     )
+    assert inbox.inspect(item)["status"] == "claimed"
+    assert enter(inbox, session="two", submit=submit)["status"] == "busy"
     assert (
         inbox.finish(item, operation, **args, reply=reply | {"receipt": "job-2"})[
             "status"

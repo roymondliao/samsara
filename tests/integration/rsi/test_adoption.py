@@ -302,8 +302,18 @@ def test_interrupt_then_resume_writes_once(m, env, stage):
 
 def test_host_still_old_or_unknown_disables_candidate(m, env):
     c, trial, journal = env
-    out = run(m, c, trial, journal, host=lambda r: {"version": BASE, "behavior": {}})
-    assert out["status"] == "unconfirmed" and (trial / REL).read_text() == BEFORE
+    observed = []
+
+    def stale_host(root):
+        observed.append((root / REL).read_text())
+        return {"version": BASE, "behavior": dict.fromkeys(CHECKS, "pass")}
+
+    out = run(m, c, trial, journal, host=stale_host)
+    assert out["status"] == "unconfirmed"
+    assert observed[0] == AFTER
+    assert out["recovery"]["status"] == "recovered"
+    assert out["recovery"]["host_version"] == BASE
+    assert (trial / REL).read_text() == BEFORE
 
 
 def test_host_crash_counts_as_unknown(m, env):

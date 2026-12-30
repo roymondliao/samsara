@@ -33,13 +33,23 @@ Call `box.enter(main_agent=True, mode=mode, session=owner, item=item, replay=rep
 
 ## Reconcile and release
 
-Keep the operation ID. Inspect the current record and [reconcile](../playbooks/resume.md) with the host before interpreting a late result. No age-based takeover. A lost response, missing proof, storage failure or possible live job leaves the claim in force.
+Keep three questions separate when handing off work.
+
+| Question | Meaning |
+|---|---|
+| What does the evidence establish? | `pass`, `fail` or `unknown` for each claim. |
+| May the candidate enter an isolated trial? | `trial`, `reject` or `pending` from [the decision](../playbooks/improvement.md#work-on-a-candidate). A pending decision waits for prerequisites. |
+| Who can work on this item? | Read the inbox record. Only an inbox item marked `pending` is available to claim. Never copy a trial decision into the inbox. |
+
+Keep the operation ID. Inspect the current record and [reconcile](../playbooks/resume.md) with the host before interpreting a late result. No age-based takeover. Keep the claim if the response is lost, storage fails or the worker's stop or effects remain unconfirmed.
 
 Call `box.finish(item, operation_id, session=current_session, outcome=state, evidence_ref=ref, reply=reply)` only when work has stopped. A delegate reply must include the same operation ID, job receipt, terminal status and actual effective configuration. Choose a disposition only after checking the evidence.
 
 - `pending` permits another claim after a confirmed safe stop. A completed worker job cannot return to this state.
 - `rejected` closes the item with reasons.
 - `review` needs an immutable reference to the exact proposal and results. For delegated work, require a completed job with the expected role, model and effort.
+
+For example, a worker can finish its proposal while the trial decision stays pending for lack of load evidence. If the work and effects are reconciled and the review requirements hold, send the proposal and its documented gaps to `review`. Never requeue a completed job to collect missing evidence. If completion or recovery is uncertain, keep the claim and report the gap.
 
 For another owner's job or a delegation without a bound receipt, require explicit recovery authority and pass `recovery_authorized=True` with `reconcile=check`. The trusted `check(operation_id)` independently queries the host and returns the same `operation_id`, `stopped=True`, an `evidence_ref` and, for delegation, the job's `reply`. Anything else keeps the claim. Never remove lock files by hand.
 

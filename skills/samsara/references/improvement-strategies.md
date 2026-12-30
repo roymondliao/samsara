@@ -50,4 +50,6 @@ Before testing, freeze the required behavior, rejection conditions, cost limit a
 
 Replay the original failure or feedback case, a different task with the same risk, a valid case that must still work and an unrelated request that must stay unaffected. For removal, exercise the original protection through every affected route. Check the actual effects and any replacement control. A shorter prompt, one successful run or a model upgrade alone cannot justify deletion.
 
-Use observable checks first. Blind any remaining judgment. A regression rules out the candidate even with a cost saving. Missing load evidence, contamination or inconclusive benefit leaves the affected claim unknown. Return the evidence and limits to [Improvement](../playbooks/improvement.md) for the separate trial decision.
+Use observable checks first. Blind any remaining judgment. A regression rules out the candidate even with a cost saving. Missing load evidence, contamination or inconclusive benefit leaves the affected claim `unknown`.
+
+For example, a historical report says every test passed after a rule was removed, but gives no record of the instructions actually loaded. The removal's effect is unknown. Leave adoption pending and identify the missing load record. There is no basis to disable anything. Only an [applied trial](../playbooks/improvement.md#recover-an-applied-trial) can have changes to recover.
