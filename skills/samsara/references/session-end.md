@@ -2,7 +2,7 @@
 
 Apply [sensitive data handling](../principles/sensitive-data.md) before capture, judging or persistence. Keep private payloads out of summaries, notes and improvement records. If an authorized, minimized reference cannot support independent review, leave the item unjudged.
 
-Memory access requires a [trusted host caller](runtime.md#host-only-operations) and an authorized isolated storage root. Without them, work from current evidence and leave proposed updates in the conversation. Do not access a live HOME store.
+Follow [Samsara memory isolation](../principles/memory.md). Without authorized storage, limit triage to current evidence and leave proposals in the conversation.
 
 At a confirmed correction or before delivering a task, check only for new evidence. On explicit wrap-up or the next authorized Samsara entry, reconcile known unfinished work. No session-close notification is assumed. Never hold delivery for an improvement trial or scan other sessions.
 

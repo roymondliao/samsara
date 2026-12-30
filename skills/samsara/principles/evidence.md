@@ -1,6 +1,6 @@
 # Evidence bounds a claim
 
-Before declaring success, identify what would disprove the claim and how another person could check the same artifact.
+Before declaring success, identify what would disprove the claim and how another person could check the same artifact. Use native evidence directly when sufficient. Run a bundled checker when requested, required by the contract or useful for an unresolved structured comparison. Reformatting a result adds no independent evidence.
 
 1. Fix the expected behavior from requirements or an independent contract. If a check changes with the implementation, explain the change and demonstrate that the known defect still fails and normal behavior passes. Require authority to relax a criterion.
 2. Match the actual loaded version, local changes, inputs, environment and scope. Recheck affected claims when these change. A shared HEAD is insufficient.

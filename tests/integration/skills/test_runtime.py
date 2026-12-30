@@ -321,6 +321,23 @@ def test_malformed_input_cannot_run(runtime, raw):
     assert invoke(runtime, COMPARE, raw, code=2)["reason"] == "invalid_request"
 
 
+def test_numeric_difference_alone_is_not_a_verified_measurement(runtime):
+    data, _ = example(runtime, COMPARE)
+    for role, value in (("baseline", 50), ("candidate", 40)):
+        item = data[role]
+        item["value"] = value
+        data["traces"][item["source"].split("/")[-1]] = [value]
+    numbers = {
+        role: {field: data[role][field] for field in ("metric", "unit", "value")}
+        for role in ("baseline", "candidate")
+    }
+    for incomplete in (dict(numbers, traces={}), dict(data, traces={})):
+        result = invoke(runtime, COMPARE, incomplete)["result"]
+        assert not result["comparable"] and result["gaps"] and "delta" not in result
+    result = invoke(runtime, COMPARE, data)["result"]
+    assert result["comparable"] and result["delta"] == -10 and result["unit"] == "ms"
+
+
 def test_rejects_wrong_types_without_turning_missing_evidence_into_failure(runtime):
     data, _ = example(runtime, COMPARE)
     data["candidate"]["value"] = True

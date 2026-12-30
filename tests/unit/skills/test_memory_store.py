@@ -146,6 +146,63 @@ def test_note_fields_and_order(m, tmp_path, pa):
     assert rec["observation_count"] == 1 and rec["project_ref"] == [pa]
 
 
+def test_host_memory_is_lazy_and_separate_from_native_memory(
+    m, tmp_path, monkeypatch, pa
+):
+    home = tmp_path / "home"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    native = home / ".claude" / "memory"
+    native.parent.mkdir()
+    native.write_text("native preference")
+    root = m.memory_root()
+    assert root == home / ".samsara/memory"
+    records, revision = m.read(root, "profile")
+    assert not records and not (home / ".samsara").exists()
+
+    for forbidden in (
+        home,
+        home / ".samsara",
+        home / ".samsara/logs",
+        native.parent,
+        home / ".codex",
+    ):
+        with pytest.raises(m.MemoryStoreError):
+            m.read(forbidden, "profile")
+        with pytest.raises(m.MemoryStoreError):
+            m.update(
+                forbidden, "profile", None, revision, {"op": "add", "content": "x"}
+            )
+
+    assert add(m, root, "project", pa, "Local only")["status"] == "written"
+    assert (root / "projects" / pa / "memory.jsonl").is_file()
+    assert root.stat().st_mode & 0o077 == 0
+    assert add(m, root, "profile", None, "Samsara preference")["status"] == "written"
+    saved = m.export_snapshot(m.memory_root(), [("profile", None)])
+    assert saved["collections"][0]["records"][0]["content"] == "Samsara preference"
+    assert not (home / ".samsara/logs").exists()
+    assert native.read_text() == "native preference"
+    assert list(native.parent.iterdir()) == [native]
+
+
+@pytest.mark.parametrize(
+    "link", [".samsara", ".samsara/memory", ".samsara/memory/profile.jsonl"]
+)
+def test_host_memory_refuses_redirection(m, tmp_path, monkeypatch, link):
+    home = tmp_path / "home"
+    monkeypatch.setenv("HOME", str(home))
+    target = tmp_path / "other"
+    target.mkdir()
+    path = home / link
+    path.parent.mkdir(parents=True)
+    path.symlink_to(target / "profile.jsonl" if path.suffix else target)
+    with pytest.raises(m.MemoryStoreError):
+        m.read(m.memory_root(), "profile")
+    with pytest.raises(m.MemoryStoreError):
+        m.update(m.memory_root(), "profile", None, "", {"op": "add", "content": "x"})
+    assert not list(target.iterdir())
+
+
 def test_two_projects_same_term_isolated_and_exported(m, tmp_path, pa, pb):
     add(m, tmp_path, "project", pa, "共用術語")
     add(m, tmp_path, "project", pb, "共用術語")

@@ -260,7 +260,7 @@ Agent 可以拓展操作序列和尋找反例。Human 或既有契約決定何�
     acceptance.md                      當次整合結果，引用原始觀察
 ~/.samsara/                            使用者層，測試時換成隔離根
   config.json                          全域覆寫（建議）
-  memory/                              保存位置建議，見記憶與容量
+  memory/                              Samsara 專用記憶，與宿主原生記憶隔離
   logs/rsi/observations/<project>/obs-<source>.json   待辦、鎖與結案狀態
   logs/rsi/<id>.json                   改善紀錄格式提案，計入 logs 全域上限
 宿主 session／專案既有紀錄              對話、任務假設、查證與接續依據
@@ -360,9 +360,11 @@ C1 規劃、C2 追溯、C3 工具、C4 脈絡、C5 驗證、C6 控制、C7 互�
 
 ## 記憶與容量
 
-下表把[第 04 節](../../docs/v2/html/index.html#memory)的已選定額與本輪建議檔名分開。建議位置相對於可注入的 `~/.samsara/memory/`。測試必須換成臨時目錄。
+可信宿主透過[記憶程式](../../skills/samsara/scripts/memory/store.py)的 `memory_root()` 取得該使用者的 `~/.samsara/memory/`，傳給 read、update 或 export_snapshot。安裝與讀取不建檔，授權更新時才按需建立目錄。HOME 內只接受這個根，拒絕重新導向的連結。測試使用臨時 HOME 或另外注入隔離目錄。
 
-| 集合 | 建議位置 | 筆數／單筆／全部字元 | 讀取 |
+下表位置相對於 `~/.samsara/memory/`，定額見[第 04 節](../../docs/v2/html/index.html#memory)。同一 HOME 下共用這份 Samsara 記憶。各 Harness 原生記憶獨立運作，不能作為 Samsara 的替代儲存區。
+
+| 集合 | 相對位置 | 筆數／單筆／全部字元 | 讀取 |
 |---|---|---|---|
 | Profile | profile.jsonl | 100 / 512 / 4,000 | 啟動時取已生效的本人偏好 |
 | 長期記憶 | long-term.jsonl | 24 / 1,024 / 12,000 | 啟動時取已採用的跨任務做法 |

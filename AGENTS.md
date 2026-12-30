@@ -10,6 +10,10 @@ When developing Samsara, use the capability under development on a real task in 
 2. Identify the copy exercised (installed skill, commit, or working tree). An older installed skill can help develop a new feature, but it cannot demonstrate behavior it does not contain.
 3. Check the outcome against independent evidence and a counterexample where applicable. Report what remains unverified. If the repository cannot exercise the behavior, use a representative fixture and state its limits.
 
+## Writing Samsara instructions
+
+Keep the goal, constraints and observable outcome clear. Add a procedural step only when it protects a specific decision or prevents a concrete failure. Before removing one, check the affected task and a counterexample. Keep examples separate from defaults.
+
 ## Python
 
 1. **MUST** use `uv` to manage dependencies and `pyproject.toml` for dependency declarations. NEVER use `pip install` directly.

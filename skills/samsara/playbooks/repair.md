@@ -9,7 +9,7 @@ Before replaying a write, timeout or partial operation, [reconcile its effects](
    If an earlier check passed, investigate why it missed the defect separately from the product cause. Replay the failing input with the old checker, locate the [verification gap](../references/oracle-testing.md) and strengthen the project check within scope. Confirm it detects the old failure before judging the fix.
    If the defect suggests a wider class of failures, [vary the triggering scenario](../references/scenario-expansion.md). Preserve the smallest failing history and avoid changing unrelated behavior.
 3. Make the smallest justified change within scope. [Check readability](../principles/readable-code.md) at the failure branch. Update the snapshot and replay both cases under the same load, order and method. Reject fixes that merely disable all normal operations.
-4. Use [compare-observations](../tools/compare-observations/TOOL.md) only for comparable measurements. Keep the measurement method and scope fixed.
-5. Use [check-evidence](../tools/check-evidence/TOOL.md) for each required behavior, normal case and interaction. A smaller error can still violate the contract.
+4. Check each required behavior, normal case and interaction against the contract. Use native results directly where sufficient. A smaller error can still violate the contract.
+5. For structured checks as needed, [compare observations](../tools/compare-observations/TOOL.md) under fixed conditions or [evaluate explicit criteria](../tools/check-evidence/TOOL.md).
 
 [Hand off](../principles/handoff.md) the counterexample, results, limits and recovery steps. Do not declare success with missing evidence or publish automatically.

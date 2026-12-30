@@ -30,7 +30,7 @@ One serious incident can justify investigation. Claim recurrence only with indep
 
 Identify the durable decision a future agent should make differently. Prefer a single owner, a type that excludes an invalid state, or an existing lint rule or test when it can prevent recurrence. Verify the guard with a violation and a legitimate case. Route project changes through the project's own authority. Never change the evaluation to make a candidate pass.
 
-For guidance that still needs judgment, choose one reversible difference. Keep the reason and any exceptions a reader needs.
+For guidance that still needs judgment, choose one reversible difference. Test whether the goal, constraints and observable outcome suffice without prescribing the steps. Preserve the protections, reasons and exceptions that readers still need.
 
 | Evidence | Smallest candidate | What could regress? |
 |---|---|---|

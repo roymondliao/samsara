@@ -21,13 +21,13 @@ For executable tests, choose where to observe the effect. A unit can expose a lo
 | Off-by-one or unexpected input combination | Try values on both sides and at the boundary. For a large domain, generate inputs against an independent property. Keep the seed and smallest failing case. |
 | Wrong route, missing side effect or partial commit | Send real requests across the affected boundary. Check the caller's reply and resulting state, including a rejected request. |
 | Race, interruption or duplicate retry | [Check identity and recovery](../principles/idempotency.md). Force the relevant order with a barrier or interrupt an isolated fixture around the commit. Inspect both callers, durable state and downstream effects after restart. |
-| Latency or capacity regression | Fix the workload, units, sampling and threshold. Capture the relevant distribution or peak. Use [compare-observations](../tools/compare-observations/TOOL.md) for comparable measurements. |
+| Latency or capacity regression | Fix the workload, units, sampling and threshold. Capture the relevant distribution or peak. For a structured delta, [compare observations](../tools/compare-observations/TOOL.md) under matched conditions. |
 | The test accepts a broken implementation | Replay a known failure or mutate one behavior in an authorized disposable copy. Verify the intended assertion catches it and a legal case passes. |
 | A requirement calls for exhaustive exploration of a bounded model or proof under explicit assumptions | Use [formal verification](../tools/formal-verification/TOOL.md) for that property. Connect any implementation claim to native tests and report the two scopes separately. |
 
 ## Verify the check
 
-Use a project-native check when it already answers the question. Use the bundled comparison only for measured differences and the evidence checker for supported criteria. Neither tool collects observations or establishes their independence.
+Use a project-native check when it already answers the question. For a required or unresolved structured verdict, [check evidence](../tools/check-evidence/TOOL.md) against supported criteria. Neither bundled tool collects observations or establishes independence.
 
 1. Identify what proves reach. Confirm it in the actual events or trace, including the relevant intermediate steps. If reach is a prerequisite, track it separately from the outcome.
 2. Calibrate with a known legal case. Change one observation in a copy to violate the rule. Confirm the change took effect and that the intended assertion rejects it for the expected reason. Reuse existing controls when applicable.
@@ -37,7 +37,7 @@ Use a project-native check when it already answers the question. Use the bundled
 
 Use the project's native runner and conventions. Place tests beside the affected module or integration boundary. When adding a regression test, reproduce the defect first if possible. After an authorized fix, rerun the same trigger, normal case and affected suite. Preserve commands, evidence locations and any conditions needed for replay.
 
-Apply the [evidence principle](../principles/evidence.md). Use [check-evidence](../tools/check-evidence/TOOL.md) for supported observations. Report each required claim with its source, snapshot, expected and observed effects, scope and gaps. Lead with material failures.
+Apply the [evidence principle](../principles/evidence.md). Report each required claim with its source, snapshot, expected and observed effects, scope and gaps. Lead with material failures.
 
 - A valid counterexample fails the affected claim. Keep remaining gaps visible.
 - Missing required evidence leaves the claim unknown. Continue independent checks. Do not silently substitute another method for a required one.

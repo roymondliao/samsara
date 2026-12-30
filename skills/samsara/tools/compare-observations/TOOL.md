@@ -1,5 +1,7 @@
 # Compare observations
 
+Use for measured observations or an explicit tool request. Plain arithmetic belongs at the entry. Never substitute arithmetic for a blocked or incomplete comparison.
+
 Take a baseline and a candidate. Each needs a retrievable source, snapshot, metric, unit, conditions and finite numeric value. Take an optional list of explicitly controlled condition keys.
 
 1. Verify sources, snapshots and coverage independently. Each observation must reference an included numeric series by `#/traces/<id>`, name its collection method in `conditions.method` and specify `conditions.statistic` (`max`, `min` or `last`). The [calculation](scripts/compare.py) recomputes that statistic. Metric names are project-defined.

@@ -1,6 +1,6 @@
 # Run a bundled operation
 
-Use this only for a requested computation or explicit setup. No probing on install, ordinary planning or unrelated work. Use the active host-provided installation, never a guessed checkout. The relative [launcher](../scripts/run) and [runner](../scripts/runtime.py) belong to that same copy.
+Use this for a selected structured operation or explicit setup. No probing on install, ordinary planning or unrelated work. Use the active host-provided installation, never a guessed checkout. The relative [launcher](../scripts/run) and [runner](../scripts/runtime.py) belong to that same copy.
 
 ## Invoke
 
@@ -37,4 +37,4 @@ For an authorized standalone model or theorem use [formal verification](../tools
 
 ## Host-only operations
 
-Memory access, independent judging, dispatch, RSI claims, trials and recovery require a trusted host caller with scoped storage, grants and verifiable callbacks. The shell interface cannot supply them. Do not construct Python snippets, invent receipts, or assert authorization in JSON. Without a trusted caller, return a scoped finding or proposal without side effects. Keep uncertain jobs claimed and reconcile before retrying.
+[Samsara memory](../principles/memory.md), independent judging, dispatch, RSI claims, trials and recovery require a trusted host caller with scoped storage, grants and verifiable callbacks. The shell interface cannot supply them. Do not construct Python snippets, invent receipts, or assert authorization in JSON. Without a trusted caller, return a scoped finding or proposal without side effects. Keep uncertain jobs claimed and reconcile before retrying.

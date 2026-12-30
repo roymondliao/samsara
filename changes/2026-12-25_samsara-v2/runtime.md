@@ -143,7 +143,7 @@ stdout 與退出碼矛盾、輸出遭截斷或 Shell 本身拒絕執行時，不
 | `compare.py`、`check.py` | 首批提供 `compare-observations` 與 `check-evidence`。後者輸入為 requirements、criteria、evidence、snapshot 及可選 traces，回傳逐項 verdicts、overall、gaps |
 | `dispatch/preflight.py` | `dispatch-preflight`、`dispatch-record-reply` 只核對資料。真正派工由宿主執行，結果須有可重查的宿主來源 |
 | `judge/validate.py`、`evaluation/exchange.py` | `judge-validate` 只驗回答格式，`evaluation-prepare`、`evaluation-match` 只準備及比對資料。獨立 Judge 與對外傳送另需宿主能力 |
-| `memory/store.py` | 讀寫需要作用域、授權、已確認的儲存根與版本。現行程式拒用 HOME 下的根目錄。未決定正式儲存方式前維持隔離試驗 |
+| `memory/store.py` | 可信宿主以 `memory_root()` 取得 `~/.samsara/memory/`，依作用域、授權與版本操作。HOME 內只允許這個根，試驗另外隔離 |
 | `rsi/workflow.py` | 主對話持有待辦、認領、交接與復原。僅允許已確認的共用儲存根。操作須經下述宿主核對 |
 | `rsi/storage/quota.py`、`rsi/retention/policy.py` | 內部交易與清理規則。不得提供任意目標寫入、刪除或強制解鎖命令 |
 | `rsi/candidates/propose.py`、`rsi/decisions/apply.py` | 保留隔離提案、評估及復原。需要真實檢查回呼的操作不可由 JSON 代替，正式採用與發布沿用獨立授權 |
