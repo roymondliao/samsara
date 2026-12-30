@@ -81,6 +81,7 @@ INTERNAL_FILES = {
     "references/collaboration-patterns.md",
     "references/dependency-planning.md",
     "references/dependency-security.md",
+    "references/getting-started.md",
     "references/improvement-strategies.md",
     "references/in-your-own-words.md",
     "references/judge.md",

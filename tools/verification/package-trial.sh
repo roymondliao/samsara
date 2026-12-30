@@ -77,7 +77,7 @@ check_install() {
         playbooks/knowledge-transfer references/reframe \
         references/in-your-own-words references/visual-explanation \
         references/dependency-planning references/project-tracking \
-        references/improvement-strategies \
+        references/getting-started references/improvement-strategies \
         principles/delegation playbooks/delegate playbooks/resume \
         references/collaboration-patterns references/worker \
         principles/security-by-design principles/least-privilege \

@@ -30,13 +30,23 @@ npx skills add roymondliao/samsara --skill samsara --agent claude-code -g
 npx skills list -g
 ```
 
-兩種範圍都可以指定 `--agent codex` 或 `--agent claude-code`。省略 `--agent` 可互動選擇。安裝後開啟新 Session，選擇 `samsara`，試試下方的規劃範例。
+兩種範圍都可以指定 `--agent codex` 或 `--agent claude-code`。省略 `--agent` 可互動選擇。
 
 **測試本機分支。** 上述 GitHub 指令會安裝預設分支的版本。若要試用尚未合併的變更，請在目標專案執行下列指令，將路徑換成本機 Samsara 儲存庫內的技能目錄。
 
 ```sh
 npx skills add /path/to/samsara/skills/samsara --skill samsara --agent codex
 ```
+
+## 開始對話
+
+安裝後開啟新 Session，選擇 `samsara`。想[了解用法](skills/samsara/references/getting-started.md)或直接交辦任務，都用同一個入口。
+
+| 試著這樣開始 | 預期回應 |
+|---|---|
+| 只呼叫 `samsara` | 用一個問題提供幾個方向，也可以直接說自己的想法。 |
+| 「怎麼請 Samsara 驗證修復結果？」 | 簡短說明，提供一句可以直接用的提示詞，等你提出要求才執行驗證。 |
+| 「請規劃預約 API，先不要改檔。」 | 直接進入規劃，保留檔案原狀。 |
 
 ## 設計與驗收
 
