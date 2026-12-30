@@ -36,7 +36,7 @@ check_runtime() (
     cd /tmp/proj
     checksum() { find "$skill" -type f -exec sha256sum {} + | sort | sha256sum; }
     before=$(checksum)
-    probe=$(PATH=/usr/local/bin /bin/sh "$skill/scripts/run" --probe compare-observations)
+    probe=$(PATH=/usr/local/bin /bin/sh "$skill/scripts/run.sh" --probe compare-observations)
     printf '%s' "$probe" | node -e '
         const result = JSON.parse(require("fs").readFileSync(0))
         if (!result.probe || !result.runtime.startsWith("3.14.")) process.exit(1)
@@ -49,7 +49,7 @@ check_runtime() (
             require("fs").writeFileSync("/tmp/expected", JSON.stringify(expected))
             process.stdout.write(JSON.stringify(input))
         ' "$skill/tools/$op/TOOL.md" > /tmp/input
-        PATH=/usr/local/bin /bin/sh "$skill/scripts/run" "$op" < /tmp/input > /tmp/output
+        PATH=/usr/local/bin /bin/sh "$skill/scripts/run.sh" "$op" < /tmp/input > /tmp/output
         node -e '
             const read = name => JSON.parse(require("fs").readFileSync("/tmp/" + name))
             require("node:assert/strict").deepEqual(read("output"), read("expected"))
@@ -68,6 +68,25 @@ check_install() {
     test -s "$root/samsara/playbooks/verification.md"
     test -s "$root/samsara/references/oracle-testing.md"
     test -s "$root/samsara/references/scenario-expansion.md"
+    for guide in principles/domain-modeling principles/module-boundaries \
+        principles/foundational-thinking principles/vertical-slicing \
+        principles/right-sized-engineering principles/idempotency \
+        principles/incremental-delivery playbooks/project-kickoff \
+        playbooks/architecture-design playbooks/delivery-planning \
+        references/project-structure references/vertical-slice-examples \
+        playbooks/knowledge-transfer references/reframe \
+        references/in-your-own-words references/visual-explanation \
+        references/dependency-planning references/project-tracking \
+        references/improvement-strategies \
+        principles/delegation playbooks/delegate playbooks/resume \
+        references/collaboration-patterns references/worker \
+        principles/security-by-design principles/least-privilege \
+        principles/trust-boundaries principles/sensitive-data \
+        playbooks/threat-modeling playbooks/security-review \
+        references/agent-security references/secure-coding \
+        references/dependency-security references/security-verification; do
+        test -s "$root/samsara/$guide.md" || { echo "Missing guide: $guide.md" >&2; exit 1; }
+    done
     test -s "$root/samsara/scripts/observations.py"
     test -s "$root/samsara/tools/formal-verification/TOOL.md"
     test -s "$root/samsara/tools/formal-verification/scripts/verify.py"
@@ -79,7 +98,7 @@ cp -R /tmp/src/skills "/tmp/read only"
 chmod -R a-w "/tmp/read only"
 check_install "/tmp/read only"
 missing=0
-PATH=/tmp/proj /bin/sh "/tmp/read only/samsara/scripts/run" --probe check-evidence > /tmp/missing || missing=$?
+PATH=/tmp/proj /bin/sh "/tmp/read only/samsara/scripts/run.sh" --probe check-evidence > /tmp/missing || missing=$?
 test "$missing" = 127
 grep -Fx '{"v":1,"op":"check-evidence","status":"blocked","reason":"runtime_missing"}' /tmp/missing
 case "$1" in

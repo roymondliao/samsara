@@ -37,7 +37,7 @@ INPUT = ROOT / "tests/fixtures/observations.json"
         "tools/compare-observations/scripts/compare.py",
         "references/rsi.md",
         "references/runtime.md",
-        "scripts/run",
+        "scripts/run.sh",
         "scripts/runtime.py",
         "scripts/observations.py",
         "references/oracle-testing.md",

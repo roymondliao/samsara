@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "samsara-marketplace",
   "metadata": {
-    "version": "2.0.0",
+    "version": "2.1.0",
     "description": "Samsara V2 — composable tools for evidence-based agent collaboration (in development)."
   },
   "owner": {

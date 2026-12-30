@@ -88,6 +88,7 @@ samsara/
 │       │   ├── context.md                           載入與壓縮（T15）
 │       │   └── improvement.md                       改善試驗與決策（T20、T26）
 │       ├── references/                              只有相關分支才查閱
+│       │   ├── worker.md、collaboration-patterns.md  交接範例、並行分工與同題多案
 │       │   ├── defaults.json                        回推與 RSI 預設（T10、T27）
 │       │   ├── profile.md                           個人理念來源與差異（T14A）
 │       │   ├── judge.md                             Judge 契約（T15A）
@@ -101,7 +102,7 @@ samsara/
 │       │   ├── compare-observations/{TOOL.md,input.schema.json,scripts/compare.py}
 │       │   └── check-evidence/{TOOL.md,input.schema.json,scripts/check.py}
 │       └── scripts/                                 需確定性執行的內部操作
-│           ├── run、runtime.py                       離線探測與資料操作（T30–T32）
+│           ├── run.sh、runtime.py                    離線探測與資料操作（T30–T32）
 │           ├── observations.py                      通用序列核對（T37）
 │           ├── dispatch/                            配置與授權檢查（T12）
 │           ├── memory/                              分區、配額、原子更新（T14）
@@ -128,7 +129,7 @@ samsara/
 |---|---|---|
 | 唯一 SKILL.md 與兩份 TOOL.md | [入口](low-level-design.md#t00)、[比較](low-level-design.md#t01)、[核對](low-level-design.md#t02) | 宿主只發現 samsara，主對話按需讀取內部工具 |
 | principles、playbooks、references | [專案基準](low-level-design.md#t09)、[回推配置](low-level-design.md#t10)、[變更](low-level-design.md#t10a) | 從入口根按需讀取，不由宿主另行註冊 |
-| scripts/dispatch | [派工](low-level-design.md#t12)、[接續](low-level-design.md#t13) | 程式先核對，再交給宿主；遺失回覆先核對 Effect |
+| scripts/dispatch | [結構化資料核對](low-level-design.md#t12)與 RSI 背景提案 | 一般協作沿用宿主機制。資料核對不會派工或授權 |
 | scripts/memory、scripts/judge | [分區](low-level-design.md#t14)、[偏好](low-level-design.md#t14a)、[載入](low-level-design.md#t15)、[Judge](low-level-design.md#t15a)、[收尾](low-level-design.md#t15b) | 收尾整理只提出有來源的觀察，寫入前再核對作用域與版本 |
 | scripts/evaluation、scripts/rsi | [外部結果](low-level-design.md#t16)、[配額](low-level-design.md#t17)、[清理](low-level-design.md#t18)、[候選](low-level-design.md#t19)、[採用](low-level-design.md#t20) | 候選由同一容量交易保存。清理策略只選檔，不另起寫入者 |
 | tools/experiments | [載入成本](low-level-design.md#t08)、[升級試驗](low-level-design.md#t21) | 在開發工作區比較隔離副本，不隨入口讀入 |
@@ -143,9 +144,9 @@ samsara/
 
 ### 安裝後的工具執行
 
-[T30–T34 設計](runtime.md)在 `skills/samsara/` 中新增 `scripts/run`、`scripts/runtime.py` 和 `references/runtime.md`。公開入口維持一個。一般任務不探測 Runtime。需要計算時，由主對話找到實際安裝根，將一次操作的資料經 stdin 交給內部啟動檔，驗證回應後再交付。啟動檔不註冊全域命令，也不管理 Plugin。缺少必要 Python 時，由主 Agent 依[使用者授權](runtime.md#由-agent-協助準備環境)準備並重查，背景工作不得觸發安裝。
+[T30–T34 設計](runtime.md)在 `skills/samsara/` 中新增 `scripts/run.sh`、`scripts/runtime.py` 和 `references/runtime.md`。公開入口維持一個。一般任務不探測 Runtime。需要計算時，由主對話找到實際安裝根，將一次操作的資料經 stdin 交給內部啟動檔，驗證回應後再交付。啟動檔不註冊全域命令，也不管理 Plugin。缺少必要 Python 時，由主 Agent 依[使用者授權](runtime.md#由-agent-協助準備環境)準備並重查，背景工作不得觸發安裝。
 
-純資料操作與宿主授權分離。涉及記憶、派工、RSI 或修改受測版本的操作沿用原有控制。無法提供可信來源、受限目錄與回查能力時停止該分支。[驗收矩陣](evaluation-environment.md#工具執行環境)區分模組、安裝副本和真實宿主的證據。
+純資料操作與宿主授權分離。涉及記憶、RSI 背景派工或修改受測版本的操作沿用原有控制。無法提供可信來源、受限目錄與回查能力時停止該分支。[驗收矩陣](evaluation-environment.md#工具執行環境)區分模組、安裝副本和真實宿主的證據。
 
 [T38](low-level-design.md#t38) 在比較與判定工具目錄各放一份 `input.schema.json`，由對應 TOOL.md 指向。操作名由啟動命令指定，Agent 只讀選中操作的輸入契約。安裝時隨工具分發，開發測試離線交叉驗證。Python 執行器仍在執行前檢查輸入，工具自行核對證據。Schema 合法不能證明測量完整或取得操作授權。
 
@@ -190,7 +191,7 @@ Agent 可以拓展操作序列和尋找反例。Human 或既有契約決定何�
 
 [T35](low-level-design.md#t35) 取用 [pstack statechart](https://github.com/cursor/plugins/tree/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/statechart) 的 TLC 訊息分類與 Lean 公理政策。保留原授權聲明。直接執行驗證器，省去 TypeScript 執行環境、圖形編譯、重播替身及自動下載。可按需以反例繪製流程圖。
 
-`skills/samsara/tools/formal-verification/` 由主入口和手冊共用。與純資料操作分開，只有主對話確認來源和執行權後才進入 `scripts/run --formal`。驗證在新的暫存目錄執行，使用既有工具鏈。暫存目錄不能隔離任意程式，未信任的輸入須交給隔離且有資源限制的宿主，否則停止。
+`skills/samsara/tools/formal-verification/` 由主入口和手冊共用。與純資料操作分開，只有主對話確認來源和執行權後才進入 `scripts/run.sh --formal`。驗證在新的暫存目錄執行，使用既有工具鏈。暫存目錄不能隔離任意程式，未信任的輸入須交給隔離且有資源限制的宿主，否則停止。
 
 ### 安裝和使用如何對應
 
@@ -260,7 +261,7 @@ Agent 可以拓展操作序列和尋找反例。Human 或既有契約決定何�
     acceptance.md                      當次整合結果，引用原始觀察
 ~/.samsara/                            使用者層，測試時換成隔離根
   config.json                          全域覆寫（建議）
-  memory/                              保存位置建議，見記憶與容量
+  memory/                              Samsara 專用記憶，與宿主原生記憶隔離
   logs/rsi/observations/<project>/obs-<source>.json   待辦、鎖與結案狀態
   logs/rsi/<id>.json                   改善紀錄格式提案，計入 logs 全域上限
 宿主 session／專案既有紀錄              對話、任務假設、查證與接續依據
@@ -311,9 +312,9 @@ C1 規劃、C2 追溯、C3 工具、C4 脈絡、C5 驗證、C6 控制、C7 互�
 
 ### 模型與副作用
 
-宿主查詢需記來源、時間和宿主版本。主 Agent 依角色、風險、工具、成本與預算選 model 和 effort；派出前由程式重新核對可用性、範圍和權限。可選的分配建議者使用預設配置，不遞迴選擇自己。同名 effort 不構成等價證據。記錄請求與實況，不可見標 unknown。
+一般協作遵循[宿主分工](../2026-12-30_harness-collaboration/README.md)。主 Agent 依目標、權限與風險決定是否委派。模型和 effort 沿用宿主能力與使用者設定。同名 effort 不構成等價證據。要求特定配置時區分請求與實況，不可見標 unknown。
 
-建立、停止與復原 Agent 歸宿主。委派附目的、基準版本、輸入、可寫位置、預算和完成證據。重疊寫入先隔離或排序。回覆遺失時先查可觀察的副作用，確認未發生才可依授權重試。版本已變時先重查，不能覆蓋使用者後續修改。無法證實隔離就不能宣稱獨立複核。
+建立、停止與復原 Agent 歸宿主。委派附目的、基準版本、輸入、可寫位置、適用限制和完成證據。重疊寫入先隔離或排序。回覆遺失時先查可觀察的副作用。確認已停止且無副作用的本機唯讀檢查，可在原授權和相同條件下重跑。版本已變時先重查，不能覆蓋使用者後續修改。無法證實隔離就不能宣稱獨立複核。
 
 ## 驗證與結果
 
@@ -360,9 +361,11 @@ C1 規劃、C2 追溯、C3 工具、C4 脈絡、C5 驗證、C6 控制、C7 互�
 
 ## 記憶與容量
 
-下表把[第 04 節](../../docs/v2/html/index.html#memory)的已選定額與本輪建議檔名分開。建議位置相對於可注入的 `~/.samsara/memory/`。測試必須換成臨時目錄。
+可信宿主透過[記憶程式](../../skills/samsara/scripts/memory/store.py)的 `memory_root()` 取得該使用者的 `~/.samsara/memory/`，傳給 read、update 或 export_snapshot。安裝與讀取不建檔，授權更新時才按需建立目錄。HOME 內只接受這個根，拒絕重新導向的連結。測試使用臨時 HOME 或另外注入隔離目錄。
 
-| 集合 | 建議位置 | 筆數／單筆／全部字元 | 讀取 |
+下表位置相對於 `~/.samsara/memory/`，定額見[第 04 節](../../docs/v2/html/index.html#memory)。同一 HOME 下共用這份 Samsara 記憶。各 Harness 原生記憶獨立運作，不能作為 Samsara 的替代儲存區。
+
+| 集合 | 相對位置 | 筆數／單筆／全部字元 | 讀取 |
 |---|---|---|---|
 | Profile | profile.jsonl | 100 / 512 / 4,000 | 啟動時取已生效的本人偏好 |
 | 長期記憶 | long-term.jsonl | 24 / 1,024 / 12,000 | 啟動時取已採用的跨任務做法 |

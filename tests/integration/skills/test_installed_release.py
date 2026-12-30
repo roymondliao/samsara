@@ -17,6 +17,9 @@ LINK = re.compile(r"\]\(([^)#\s]+\.md)(?:#[^)]*)?\)")
 ANY_LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 ROW = re.compile(r"^\|([^|]+)\|([^|]+)\|([^|]+)\|\s*$", re.M)
 ROUTES = {
+    "samsara/playbooks/knowledge-transfer.md",
+    "samsara/playbooks/threat-modeling.md",
+    "samsara/playbooks/security-review.md",
     "samsara/playbooks/verification.md",
     "samsara/tools/formal-verification/TOOL.md",
     "samsara/tools/compare-observations/TOOL.md",
@@ -144,6 +147,177 @@ def test_scenario_expansion_is_available_on_demand_in_the_release(tmp_path):
         root / "playbooks/verification.md",
         root / "references/session-end.md",
     } <= links(guide)
+
+
+def test_knowledge_transfer_composes_only_the_requested_guides(tmp_path):
+    from tools.verification.release import stage
+
+    stage(ROOT / "skills", "local", {}, tmp_path)
+    root = tmp_path / "release/samsara"
+    entry = root / "SKILL.md"
+    books = root / "playbooks"
+    principles = root / "principles"
+    transfer = books / "knowledge-transfer.md"
+    vocabulary = root / "references/reframe.md"
+    restatement = root / "references/in-your-own-words.md"
+    visual = root / "references/visual-explanation.md"
+    guides = {vocabulary, restatement, visual}
+    assert transfer in routes(entry)
+    assert all(path.is_file() for path in guides | {transfer})
+    assert guides.isdisjoint(links(entry))
+    assert guides <= links(transfer)
+    assert vocabulary in links(principles / "project-alignment.md")
+    assert {vocabulary, restatement} <= links(books / "understand-project.md")
+    assert visual in links(principles / "presentation.md")
+    assert visual in links(books / "backward-planning.md")
+    for name in ("change", "context"):
+        assert transfer in links(books / f"{name}.md")
+    assert principles / "handoff.md" in links(transfer)
+    for tool in (root / "tools").glob("*/TOOL.md"):
+        assert links(tool).isdisjoint(guides | {transfer})
+
+
+def test_project_delivery_is_reachable_on_demand_in_the_release(tmp_path):
+    from tools.verification.release import stage
+
+    stage(ROOT / "skills", "local", {}, tmp_path)
+    root = tmp_path / "release/samsara"
+    entry = root / "SKILL.md"
+    change = root / "playbooks/change.md"
+    delivery = root / "playbooks/delivery-planning.md"
+    kickoff = root / "playbooks/project-kickoff.md"
+    architecture = root / "playbooks/architecture-design.md"
+    dependencies = {
+        change: {delivery, kickoff, architecture},
+        root / "playbooks/context.md": {root / "references/project-tracking.md"},
+        kickoff: {root / "principles/foundational-thinking.md"},
+        architecture: {
+            root / "principles/domain-modeling.md",
+            root / "principles/module-boundaries.md",
+            root / "references/project-structure.md",
+        },
+        delivery: {
+            root / "principles/vertical-slicing.md",
+            root / "principles/incremental-delivery.md",
+            root / "references/dependency-planning.md",
+            root / "references/project-tracking.md",
+            root / "references/vertical-slice-examples.md",
+        },
+    }
+    assert change in routes(entry)
+    for reader, targets in dependencies.items():
+        assert targets <= links(reader), reader
+        assert all(target.is_file() for target in targets), targets
+        assert targets.isdisjoint(links(entry)), reader
+
+
+@pytest.mark.parametrize(
+    ("guide", "readers"),
+    [
+        (
+            "principles/right-sized-engineering.md",
+            ("playbooks/change", "playbooks/architecture-design", "playbooks/review"),
+        ),
+        (
+            "principles/idempotency.md",
+            ("playbooks/change", "playbooks/repair", "playbooks/verification"),
+        ),
+        (
+            "references/improvement-strategies.md",
+            ("playbooks/improvement", "references/session-end", "references/judge"),
+        ),
+    ],
+)
+def test_decision_guides_are_available_only_on_demand(tmp_path, guide, readers):
+    from tools.verification.release import stage
+
+    stage(ROOT / "skills", "local", {}, tmp_path)
+    root = tmp_path / "release/samsara"
+    entry = root / "SKILL.md"
+    target = root / guide
+    assert target.is_file()
+    reachable = closure(entry)
+    for reader in readers:
+        source = root / f"{reader}.md"
+        assert source in reachable
+        assert target in links(source), reader
+    assert target not in links(entry)
+    for tool in (root / "tools").glob("*/TOOL.md"):
+        assert target not in links(tool)
+
+
+def test_native_collaboration_guides_are_self_contained_and_on_demand(tmp_path):
+    from tools.verification.release import stage
+
+    stage(ROOT / "skills", "local", {}, tmp_path)
+    root = tmp_path / "release/samsara"
+    entry = root / "SKILL.md"
+    delegate = root / "playbooks/delegate.md"
+    resume = root / "playbooks/resume.md"
+    worker = root / "references/worker.md"
+    patterns = root / "references/collaboration-patterns.md"
+    assert {delegate, resume} <= links(entry)
+    assert {worker, patterns}.isdisjoint(links(entry))
+    assert {worker, patterns, resume} <= links(delegate)
+    assert root / "references/rsi.md" in links(resume)
+    for guide in (
+        delegate,
+        root / "principles/delegation.md",
+        worker,
+        patterns,
+        resume,
+    ):
+        assert guide.is_file()
+        assert all(target.suffix == ".md" for target in links(guide, ANY_LINK))
+        assert root / "references/runtime.md" not in links(guide)
+
+
+def test_security_and_privacy_guides_are_available_on_demand(tmp_path):
+    from tools.verification.release import stage
+
+    stage(ROOT / "skills", "local", {}, tmp_path)
+    root = tmp_path / "release/samsara"
+    entry = root / "SKILL.md"
+    books = root / "playbooks"
+    principles = root / "principles"
+    refs = root / "references"
+    modeling = books / "threat-modeling.md"
+    review = books / "security-review.md"
+    operations = refs / "agent-security.md"
+    privacy = principles / "sensitive-data.md"
+    checks = refs / "security-verification.md"
+    entry_links = links(entry)
+    assert {modeling, review} <= routes(entry)
+    assert operations in entry_links
+    assert operations in links(books / "delegate.md")
+    assert review in links(operations)
+    assert review in links(books / "review.md")
+    for name in ("change", "architecture-design", "delivery-planning"):
+        assert modeling in links(books / f"{name}.md")
+    supporting_guides = {
+        operations: {
+            principles / "least-privilege.md",
+            principles / "trust-boundaries.md",
+            privacy,
+        },
+        books / "understand-project.md": {privacy},
+        books / "repair.md": {privacy},
+        principles / "handoff.md": {privacy},
+        refs / "session-end.md": {privacy},
+        modeling: {
+            principles / "security-by-design.md",
+            refs / "secure-coding.md",
+            refs / "dependency-security.md",
+        },
+        review: {checks, privacy},
+        books / "verification.md": {checks},
+    }
+    for reader, targets in supporting_guides.items():
+        assert targets <= links(reader), reader
+        assert all(target.is_file() for target in targets), targets
+        assert targets.isdisjoint(entry_links), reader
+    for tool in (root / "tools").glob("*/TOOL.md"):
+        assert links(tool).isdisjoint({modeling, review})
 
 
 def test_verification_composes_installed_tools_and_native_workflows(tmp_path):

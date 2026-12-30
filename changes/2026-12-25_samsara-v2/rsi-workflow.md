@@ -24,6 +24,26 @@ V2 不安裝 hooks，不引入排程、常駐程序或設定用 CLI。完全沒�
 
 模式本身不授予讀寫或付費權限。缺少可信的 Session 識別時只接受明示維護。缺少背景能力或授權時延後，主對話繼續使用者的任務。worker 不得再派工、修改來源、自評或自行採用。
 
+## 讀報告與復原試驗
+
+同一份「測試全部通過」的結果，先確認受測版本，再看現在是否有獲授權且已套用的試驗。報告本身不授權修改任何狀態。
+
+| 情境 | 可以下的結論 | 下一步與停止點 |
+|---|---|---|
+| 只審查舊報告，沒有當時的載入紀錄 | 無法確認候選效果，該主張為 `unknown` | 指出缺少哪一版的載入證據，停止。不要停用、復原、認領或重跑。 |
+| 已套用隔離候選，重載後仍是舊版 | 本次試驗為 `unconfirmed`。舊版通過或失敗都不能證明候選的行為 | 先核對程式回傳的復原結果。若已復原，核對版本即可。若復原不完整，保留認領，交代尚未排除的影響與衝突。 |
+| 已確認候選生效，觀察到有效反例 | 受影響的主張為 `fail`，即使其他主張未知也應拒絕候選 | 保留反例與其餘缺口。僅在已套用的隔離試驗內處理本次變更，不覆蓋他人修改。 |
+
+交接時把下列三個問題分開回答，不要只寫「pending」。
+
+| 問題 | 依據與狀態 |
+|---|---|
+| 證據支持哪個主張？ | [證據判定](../../skills/samsara/references/improvement-strategies.md#compare-the-effect)對各主張給出 `pass`、`fail` 或 `unknown`。 |
+| 候選能進入隔離試驗嗎？ | [試驗決策](../../skills/samsara/playbooks/improvement.md#work-on-a-candidate)的 `pending` 表示前提尚缺，`reject` 表示拒絕，`trial` 只允許進入本次隔離試驗。 |
+| 這項工作還能被其他 Session 認領嗎？ | [Inbox](../../skills/samsara/references/rsi.md#reconcile-and-release) 只有 `pending` 可供認領。試驗決策不直接改動這個狀態。 |
+
+例如 Worker 已完成提案，但缺少候選載入證據，試驗決策可以是 `pending`。若回執、實際設定和副作用都已核清，且提案與結果已有不可變的引用，便可將缺口一併送入 Inbox 的 `review`。已完成的委派不能退回 `pending` 讓其他 Session 重做。若工作是否停止仍不明，維持 `claimed`。
+
 ## 兩個 Session 同時發現同一個缺陷
 
 假設某次驗證只檢查收尾值 99 MB，漏掉過程中的峰值 102 MB。兩個 Session 都取得同一筆原始驗證紀錄。
@@ -43,6 +63,21 @@ V2 不安裝 hooks，不引入排程、常駐程序或設定用 CLI。完全沒�
 **中斷時**　如果 A 在第 3 步失聯，B 不能依時間推定工作已停止。先按 A1 查核宿主回執與實際效果。跨 Session 復原還需明示授權。確認可安全重試才釋鎖回到 `pending`。B 重新認領後會取得 B1，此後遲到的 A1 不得寫入結果或釋放 B1。查不到結果就保留鎖並呈報缺口。
 
 ## 如何驗收
+
+2026-12-30 補充。以 `e1943fa` 加本次指引和測試變更，在根目錄重播以下案例。
+
+```sh
+source .venv/bin/activate
+uv run pytest tests/integration/verification/test_evidence_pipeline.py::test_isolated_checker_improvement_and_recovery \
+  tests/integration/rsi/test_adoption.py::test_removing_an_instruction_requires_exposure_and_preserved_behavior \
+  tests/integration/rsi/test_adoption.py::test_host_still_old_or_unknown_disables_candidate \
+  tests/integration/rsi/test_adoption.py::test_host_crash_counts_as_unknown \
+  tests/integration/rsi/test_workflow.py::test_delegated_completion_and_release
+```
+
+五項通過。缺證時判定為 `unknown`，決策為 `pending`，認領及試驗目錄不變。宿主仍載入舊版且回報全數通過時，程式仍復原候選。宿主無法回覆時，檔案雖已還原，復原狀態仍為 `partial`。已完成的 Worker 無法退回待辦，第二個 Session 無法接手，核對後可送審。這些是程式與宿主替身的檢查，尚未重測 Agent 對新版文字的理解。
+
+### 原始工作流程驗收
 
 以 T22 的現有驗收報告為基準，依序派出六張新卡。T15B 的收尾試驗與 T21A 的入口整合保留原範圍。這次的觸發時機由 T27 接手。
 

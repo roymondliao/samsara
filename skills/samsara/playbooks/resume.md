@@ -1,10 +1,13 @@
-# Resume after interruption
+# Resume from observable state
 
-Recover the original [dispatch](delegate.md), operation ID, targets, before snapshot, expected changes and receipts. Reconfirm the current purpose and [authority](../principles/delegation.md). Follow [conflict rules](../principles/write-conflicts.md) before any retry.
+Reconfirm the goal, authority, version and remaining work. Inspect what actually happened. Reuse completed effects and valid checks. Keep attribution unknown when the source of a change cannot be confirmed.
 
-1. Inspect each target. If its content already includes the intended result, reuse that state without writing again. A missing receipt still leaves attribution open. Record any late reply, including a silently changed model or effort, and recheck the claims affected.
-2. If the effect is partial, unobservable or possibly still in flight, stop dependent actions. Identify the missing receipt, observation or completion signal. An unchanged file alone cannot prove a job never ran.
-3. Retry only after independently confirming non-execution, rechecking scope and budget, and passing preflight with the same operation ID. Do not create a new ID to bypass active work.
-4. If current and proposed changes diverge, compare both to the same base. Preserve unrelated edits. If disjoint, rebase the proposed change on the new snapshot, check authorization and verify the merge. If overlapping, report the path, base range and competing changes to the owner. Never reset the whole tree.
+| Interrupted work | Safe next step |
+|---|---|
+| Your own read-only check | When the process has stopped, the check has no side effects and scope and inputs still match, rerun it directly. An interrupted run proves no pass. |
+| Local writes | Compare the current files and intended changes to the same baseline. Preserve unrelated edits. Apply only the missing, authorized difference after checking [write conflicts](../principles/write-conflicts.md). Report overlapping edits to the owner. |
+| External or shared effects | Check the receiver's state and [retry contract](../principles/idempotency.md). A timeout or unchanged local file cannot prove non-execution. Resume only confirmed safe steps. |
+| Delegated work | Use the harness's native status, results and any original handle. Confirm the worker has stopped before reassigning its scope. Inspect its effects using the rows above. Recheck [delegation boundaries](../principles/delegation.md) before any new handoff. |
+| Claimed RSI work | Follow [inbox recovery](../references/rsi.md#reconcile-and-release). Keep the claim until the host confirms the stop and reconciles the result. |
 
-[Hand off](../principles/handoff.md) completed effects, missing [evidence](../principles/evidence.md), unresolved operations and the next check. Do not repeat settled work.
+When effects remain uncertain or work may still be running, stop dependent actions. [Hand off](../principles/handoff.md) what is known, what remains in doubt and the next check. Never invent a receipt, bypass a live job or reset the whole tree.

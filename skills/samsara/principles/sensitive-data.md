@@ -1,0 +1,8 @@
+# Keep data within its approved purpose
+
+Before collecting, processing, keeping or sharing a field, identify its purpose, permitted audience, necessary precision, approved storage and retention rule. Include credentials, personal identifiers, private project material and combinations that can identify a person. Access to a record does not authorize every field or use. Authorization to publish an attribution applies only to the approved fields and destination.
+
+- Omit unnecessary fields at the source. Prefer synthetic examples and field allowlists. Avoid opening secret stores or personal directories for a routine check. Use scoped host-managed credentials without reading or displaying their values.
+- Trace secondary copies through errors, telemetry, caches, exports, screenshots, test fixtures, command history, prompts, worker briefs, audit trails and memory. Protect access, lifetime and deletion as required by the project. Do not invent retention periods, broaden audiences or delete records without authority.
+- Share the smallest useful observation: category, safe location, affected operation and redacted outcome. Even a path, query string or signed URL may disclose data. Keep originals at an approved restricted source. If a safe substitute changes the result, mark the affected claim unknown.
+- If exposure is suspected, stop further distribution. Report the affected channel and scope privately to the authorized owner. Identify containment and, for credentials, revocation or rotation needs. Do not echo the value, rewrite history or rotate credentials uninvited. Removing one copy does not show that other copies are gone.

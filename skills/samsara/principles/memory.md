@@ -1,6 +1,8 @@
 # Memory serves the next decision, not the archive
 
-Memory access requires a [trusted host caller](../references/runtime.md#host-only-operations) and an authorized isolated storage root. Without them, work from current evidence and leave proposed updates in the conversation. Do not access a live HOME store.
+These rules govern Samsara memory only. Native harness memory follows its own policy. Never sync the two, use either as a fallback for the other or treat a grant for one as permission for both.
+
+Only a [trusted host caller](../references/runtime.md#host-only-operations) may access Samsara memory within its grants. Pass [store.memory_root()](../scripts/memory/store.py) to the store for `~/.samsara/memory/` on that host. Installation and reads create nothing. The first authorized update creates storage on demand. Use a separate temporary root for trials. Without host support, leave proposals in the conversation.
 
 Load only what changes this turn's behavior. Every loaded line costs reasoning room; every stored line can mislead a later task.
 

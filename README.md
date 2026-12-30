@@ -10,20 +10,82 @@ Samsara is a harness for collaboration between people and coding agents.
 
 The coding agent uses the project's language, framework and tools to implement the change. Samsara supplies decision criteria through Principles, coordinates work through Playbooks and offers reusable tools through Skills.
 
-**Development preview** — [Samsara](skills/samsara/SKILL.md) is the only public skill. Ask it to compare observations or check evidence directly. The plugin and `npx skills add . --skill samsara` from the checkout root include the data tools and the optional formal verification interface. Skills are authored in English and respond in the user’s language. Native subscription trials remain unverified. See the [implementation review](changes/2026-12-25_samsara-v2/implementation-review.md) for scope.
+**Development preview** — [Samsara](skills/samsara/SKILL.md) is the only public skill. Both the native plugin and the standalone skill include the data tools and the optional formal verification interface. Instructions are written in English and responses use your language. Native subscription trials remain unverified. See the [implementation review](changes/2026-12-25_samsara-v2/implementation-review.md) for scope.
+
+## Install with `npx skills`
+
+Use Node.js 22.20 or later with `npx`. Choose one installation scope. The [skills CLI](https://github.com/vercel-labs/skills#quick-start) can fetch Samsara directly from GitHub.
+
+**One project.** From the root of the project where you want to use Samsara, install for Codex and check that `samsara` appears in the list.
+
+```sh
+npx skills add roymondliao/samsara --skill samsara --agent codex
+npx skills list
+```
+
+**All projects for your user account.** For example, install globally for Claude Code.
+
+```sh
+npx skills add roymondliao/samsara --skill samsara --agent claude-code -g
+npx skills list -g
+```
+
+Use either `--agent codex` or `--agent claude-code` with either scope. Omit `--agent` to choose interactively. Start a new session, select `samsara` and try the planning example below.
+
+**Testing a local branch.** The GitHub commands use the default branch. To try an unmerged change, run this from the target project and replace the path with the skill directory in your local Samsara checkout.
+
+```sh
+npx skills add /path/to/samsara/skills/samsara --skill samsara --agent codex
+```
+
+## Design and verification
 
 - [Acceptance results and gaps](changes/2026-12-25_samsara-v2/acceptance.md)
 - [Product requirements](changes/2026-12-25_samsara-v2/requirements.md)
 - [System design](changes/2026-12-25_samsara-v2/system-design.md)
 - [Design baseline](docs/v2/07-design-baseline.md) and [discussion site](docs/v2/html/README.md)
 
+## Plan and deliver a feature
+
+Try “We need a room booking API. Plan the first behavior a partner can try. No edits.” Samsara starts with a [demonstrable slice](skills/samsara/playbooks/delivery-planning.md), including what a caller should see and what must stay true when requests compete. For a new project, ask for a [minimal starting structure](skills/samsara/playbooks/project-kickoff.md). For an existing app, ask which [modules and writers](skills/samsara/playbooks/architecture-design.md) are affected.
+
+Try “The booking was saved but the reply timed out. Do we need a new queue?” Samsara [checks what the current design can guarantee](skills/samsara/principles/right-sized-engineering.md) and [traces the retry](skills/samsara/principles/idempotency.md). A useful check counts actual bookings after a retry and verifies that a separate request still works.
+
+Later, ask “Creation merged. Can we start cancellation, and what still needs checking?” The [handoff](skills/samsara/references/project-tracking.md) distinguishes a usable ID contract from evidence of concurrent safety. A status question leaves the tracker unchanged.
+
+## Check a shared understanding
+
+Use the same `samsara` entry for [knowledge transfer](skills/samsara/playbooks/knowledge-transfer.md). Try these requests separately or together.
+
+- “We call both steps ‘booked’. [Reframe the terms](skills/samsara/references/reframe.md) using our API and glossary.”
+- “In your own words, [restate the goal](skills/samsara/references/in-your-own-words.md). What if the request is accepted but the room is unavailable?”
+- “I lost track of the plan. [Draw the prerequisites](skills/samsara/references/visual-explanation.md#draw-a-backward-plan) for sending a confirmation. Mark alternatives and missing evidence.”
+
+An explanation leaves the project unchanged. A short answer can stand on its own.
+
+## Security and privacy
+
+Try “Only owners may download their exports. Trace the web and background paths. Plan only.” [Threat modeling](skills/samsara/playbooks/threat-modeling.md) follows the data to its recipients. When you authorize implementation, the agent uses the project's own controls and tests both permitted and denied outcomes, including downstream effects.
+
+For a read-only check, ask “Review the outgoing commits and release files for secrets and private data. Keep approved author details. Report locations without values.” The [review](skills/samsara/playbooks/security-review.md) separates observed findings from unchecked material. [Agent guidance](skills/samsara/references/agent-security.md) cannot enforce host isolation or replace access controls.
+
 ## Running tools
 
 Planning and discussion require no Python setup. On macOS and Linux the bundled launcher uses local CPython 3.12–3.14 for comparison and evidence checks, and 3.14 for the other data operations. No third-party Python packages are needed. If Python is missing, ask Samsara to prepare the environment and resume the comparison. Downloads require permission. The launcher never installs software. Storage and background work also need a trusted host integration. See the [runtime contract](skills/samsara/references/runtime.md).
 
+## Working with other agents
+
+Try “Have two workers propose approaches to cancellation. Compare their failure cases and combine the strongest parts.” Samsara provides [collaboration guidance](skills/samsara/playbooks/delegate.md). Your harness manages agents and permissions. Ordinary delegation needs no Python setup. The main conversation checks the combined result.
+
+## Samsara memory
+
+With trusted host support, the first authorized update creates [Samsara memory](skills/samsara/principles/memory.md) under `~/.samsara/memory/`. Samsara sessions using the same home share this store. Project records are scoped by project ID. Native harness memory stays separate. Installation alone creates no memory files.
+
 ## Improving Samsara
 
 Ask Samsara to “list pending RSI items for this project.” The default `suggest` mode only flags items. Choose `manual` to skip automatic checks. With explicit grants and host support, `delegate` can send one item to a read-only background worker on the first eligible task. Each item has one owner across sessions. See [requirements and recovery](skills/samsara/references/rsi.md).
+
+Try “Two reviews missed the same side effect. Do we need another rule?” Samsara [checks the cause](skills/samsara/references/improvement-strategies.md) before suggesting a change. It can recommend keeping or retiring guidance. A shorter prompt alone cannot establish that a safeguard still works.
 
 ## Verification
 

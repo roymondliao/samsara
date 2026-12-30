@@ -1,6 +1,6 @@
 # Propose reversible changes to personal preferences
 
-Memory access requires a [trusted host caller](runtime.md#host-only-operations) and an authorized isolated storage root. Without them, work from current evidence and leave proposed updates in the conversation. Do not access a live HOME store.
+Follow [Samsara memory isolation](../principles/memory.md). Without authorized storage, stop at a conversational proposal. A request for native harness memory stays with that harness.
 
 Use only authorized sources, such as named sessions or specified projects and a time window. Never start background history collection. Read the current records and revision from [memory](../scripts/memory/store.py) with collection `profile`, project ID `None`.
 

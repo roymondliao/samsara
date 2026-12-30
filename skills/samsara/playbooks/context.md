@@ -1,8 +1,10 @@
 # Select context and hand off memory
 
-Memory access requires a [trusted host caller](../references/runtime.md#host-only-operations) and an authorized isolated storage root. Without them, work from current evidence and leave proposed updates in the conversation. Do not access a live HOME store.
+For an existing backlog, project status or delivery handoff, use [project tracking](../references/project-tracking.md) with authorized project records. Listing ends with known items and gaps. It requires no persistent memory and grants no tracker updates.
 
-Use at session start, on task switch, when resuming after interruption or compaction, or when context approaches host capacity. Apply [memory.md](../principles/memory.md), [evidence.md](../principles/evidence.md), and [handoff.md](../principles/handoff.md). Do not enable unapproved background hooks or persistent preference updates.
+When the reader needs to understand a change or its rationale, use [knowledge transfer](knowledge-transfer.md) with the same baseline. On re-entry check which decisions and observations still apply. Never assume the next session inherits permission to act.
+
+Use when prior state matters or context approaches host capacity. Follow [Samsara memory isolation](../principles/memory.md), [evidence](../principles/evidence.md) and [handoff](../principles/handoff.md). Without authorized storage, resume from available task evidence only. Do not enable unapproved hooks or persistent updates.
 
 **Inputs:** current task route and grants from [SKILL.md](../SKILL.md), memory snapshot from [store.py](../scripts/memory/store.py), confirmed `project_id` (if any), host context limit, generation reserve, and token visibility.
 

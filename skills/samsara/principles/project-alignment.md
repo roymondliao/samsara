@@ -2,6 +2,8 @@
 
 Start with project principles, system invariants and existing terminology. Use global defaults only to fill gaps. Surface conflicts with personal preferences and public promises to the appropriate owner. Keep project-specific conclusions local.
 
+When the same word implies different behavior, [align the terms](../references/reframe.md) against one observable example. Keep proposed names separate from adopted project vocabulary.
+
 The human defines intent. Explore overlooked scenarios without assuming new product commitments. Distinguish explicit decisions, consequences of those decisions and open questions. Evidence determines how far a claim can go.
 
 Use one Base per goal, even across performance and refactoring work. Keep it in the conversation or handoff unless persistence was requested.

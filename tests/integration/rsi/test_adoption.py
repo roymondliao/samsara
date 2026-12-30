@@ -151,6 +151,53 @@ def test_adopt_then_recover_matches_source_host_behavior(m, env):
     assert (journal / f"decisions/{c['id']}/recovered.json").is_file()
 
 
+def test_removing_an_instruction_requires_exposure_and_preserved_behavior(m, tmp_path):
+    proposer = _load("rsi/candidates/propose.py", "propose")
+    diff = f"--- a/{REL}\n+++ b/{REL}\n@@ -6 +5,0 @@\n-{LINE}"
+    exposure = "The host loaded the intended instructions in both runs"
+    control = "Unrelated reviews still enforce their access limits"
+    claims = [*CHECKS, exposure, control]
+    proposal = proposer.propose(
+        {
+            "kind": "authorized_feedback",
+            "authorized": True,
+            "source_ref": "feedback-1",
+            "observation": "The same peak check appears in two guides.",
+            "cause_hypothesis": "A shared guard may already cover both routes.",
+            "evidence_refs": ["review-trace"],
+        },
+        BASE,
+        [],
+        {"attempts": 1},
+        change={
+            "snapshot": {**BASE, "diff": diff},
+            "diff": diff,
+            "falsifier": "An intermediate violation goes undetected.",
+            "cost_target": "Reduce duplicate guidance",
+            "checks": claims,
+        },
+        logs_root=tmp_path,
+    )
+    assert proposal["status"] == "candidate" and not proposal["adoptable"]
+    candidate = proposal["candidate"]
+    inputs = good_inputs(candidate, cost=0)
+    inputs["criteria"]["claims"] = claims
+    load = {"claim": exposure, "status": "unknown", "gaps": ["load trace"]}
+    access = {"claim": control, "status": "pass", "evidence": ["access-trace"]}
+    inputs["verdicts"].extend([load, access])
+    pending = m.decide(candidate, **inputs)
+    assert pending["decision"] == "pending"
+    assert f"evidence: {exposure}" in pending["gaps"]
+
+    load.update(status="pass", gaps=[], evidence=["load-trace"])
+    assert m.decide(candidate, **inputs)["decision"] == "trial"
+
+    access.update(status="fail", evidence=["unexpected-access"])
+    rejected = m.decide(candidate, **inputs)
+    assert rejected["decision"] == "reject"
+    assert f"counterexample: {control}" in rejected["reasons"]
+
+
 def test_false_positive_is_rejected_with_saved_reason(m, env):
     c, trial, journal = env
     verdicts = [
@@ -255,8 +302,18 @@ def test_interrupt_then_resume_writes_once(m, env, stage):
 
 def test_host_still_old_or_unknown_disables_candidate(m, env):
     c, trial, journal = env
-    out = run(m, c, trial, journal, host=lambda r: {"version": BASE, "behavior": {}})
-    assert out["status"] == "unconfirmed" and (trial / REL).read_text() == BEFORE
+    observed = []
+
+    def stale_host(root):
+        observed.append((root / REL).read_text())
+        return {"version": BASE, "behavior": dict.fromkeys(CHECKS, "pass")}
+
+    out = run(m, c, trial, journal, host=stale_host)
+    assert out["status"] == "unconfirmed"
+    assert observed[0] == AFTER
+    assert out["recovery"]["status"] == "recovered"
+    assert out["recovery"]["host_version"] == BASE
+    assert (trial / REL).read_text() == BEFORE
 
 
 def test_host_crash_counts_as_unknown(m, env):

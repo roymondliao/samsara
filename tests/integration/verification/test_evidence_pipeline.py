@@ -362,6 +362,16 @@ def test_isolated_checker_improvement_and_recovery(release, tmp_path):
             current=baseline,
         )
 
+    incomplete = check(rules, CRITERIA, evidence[:1], candidate, traces)
+    assert incomplete["overall"] == "unknown"
+    before_decision = snap(journal)
+    waiting = apply.decide(cand, **(inputs() | {"verdicts": incomplete}))
+    assert waiting["decision"] == "pending"
+    assert f"evidence: {checks[1]}" in waiting["gaps"]
+    assert inbox.inspect(item)["status"] == "claimed"
+    assert snap(journal) == before_decision
+    assert snap(trial) == baseline["head"]
+
     decision = apply.decide(cand, **inputs())
     assert decision["decision"] == "trial"
     outcome = apply.apply_candidate(

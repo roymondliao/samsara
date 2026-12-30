@@ -6,6 +6,13 @@
       "skillPath": "plugins/drydock-agents/skills/dry-worker/SKILL.md",
       "source": "roymondliao/drydock-agents",
       "sourceType": "github"
+    },
+    "samsara": {
+      "commit": "f9bb38233bccb2883456c9bbb6b392b0b0a1babf",
+      "computedHash": "8f4e38c690535b2b6064402474c3bd4c63a214ce446dd9785b5dd89f48f3479a",
+      "skillPath": "skills/samsara/SKILL.md",
+      "source": "roymondliao/samsara",
+      "sourceType": "github"
     }
   },
   "version": 2

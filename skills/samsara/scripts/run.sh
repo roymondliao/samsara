@@ -32,7 +32,7 @@ fi
 op=$1
 
 case "$0" in
-    /*/scripts/run) scripts=${0%/*} ;;
+    /*/scripts/run.sh) scripts=${0%/*} ;;
     *) fail 3 blocked installation ;;
 esac
 runner=$scripts/runtime.py

@@ -28,6 +28,10 @@ Start with a likely or costly failure. Change one condition while holding the re
 
 Keep a variation if it separates policies, reaches a distinct risk or tests an obligation. Merge equivalent cases. Use the existing [exploration budget](../principles/exploration-budget.md) across the task. Stop when a case settles the decision or further exploration adds no material distinction. Preserve uncovered requirements and their impact when a limit intervenes.
 
+### Example of bounded exploration
+
+A storage quota must hold under concurrent writes while normal writes still succeed. Suppose this task allows two alternatives per choice. Of four approaches explore at most two, keeping all three obligations. If only the goal fits, all three remain unknown. Use the actual task limits elsewhere.
+
 ## Give the human the smallest decision
 
 Lead with one concrete starting state and action, the competing observable outcomes and their consequences. Ask only about unresolved choices that affect the requested work. Continue independent branches. Never turn an open choice into a required assertion, implementation default or formal invariant.

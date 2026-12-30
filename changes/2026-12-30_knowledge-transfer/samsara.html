@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'">
+<title>Samsara｜從一個入口到一項可信的結論</title>
+<style>
+* { box-sizing:border-box }
+:root {
+  --ink:#162f31; --muted:#486264; --rule:#bbc9c5; --paper:#faf9f4;
+  --signal:#a63710; --tint:#ffede0; --panel:#edf1ec;
+}
+body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.65 system-ui,"PingFang TC","Noto Sans TC",sans-serif }
+main { max-width:1032px; margin:auto; padding:32px clamp(18px,5vw,60px) 52px }
+header, .row, .rail { display:flex; align-items:center; justify-content:space-between; gap:12px }
+header { border-bottom:2px solid; padding-bottom:12px }
+header b, .index { font:700 13px/1.4 ui-monospace,monospace; letter-spacing:.09em }
+header span, footer, .note, nav { font-size:14px; color:var(--muted) }
+h1, h2 { line-height:1.28; letter-spacing:-.025em; text-wrap:balance }
+h1 { font-size:clamp(29px,4.4vw,46px); margin:28px 0 10px }
+h2 { font-size:clamp(22px,3vw,29px); margin:6px 0 0 }
+p { margin:0; text-wrap:pretty }
+nav { display:flex; flex-wrap:wrap; gap:4px 22px; margin:22px 0 12px }
+a { color:inherit; text-underline-offset:5px }
+a:hover, .index, .answer b { color:var(--signal) }
+.rail { position:sticky; top:0; z-index:1; padding:14px 0; background:var(--paper); border-block:1px solid var(--rule) }
+fieldset { border:0; min-width:0; margin:0; padding:0 }
+legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.options { display:flex; flex-wrap:wrap; gap:8px }
+label { display:flex; align-items:center; gap:7px; font-size:16px; padding:7px 12px; border:1px solid var(--rule); border-radius:5px; cursor:pointer }
+input { margin:0; width:16px; height:16px; accent-color:var(--signal) }
+label:has(:checked) { border-color:var(--signal); background:var(--tint); color:var(--signal); font-weight:700 }
+label:focus-within, :focus-visible { outline:2px solid var(--ink); outline-offset:3px }
+input:focus-visible { outline:none }
+figure { margin:0; padding:28px 0; border-bottom:1px solid var(--rule); scroll-margin-top:84px; break-inside:avoid }
+.row a { font-size:14px; color:var(--muted); white-space:nowrap }
+.canvas { margin:18px 0 12px; overflow:auto }
+svg { display:block; width:100%; min-width:720px; font:17px system-ui,"PingFang TC","Noto Sans TC",sans-serif; color:var(--ink) }
+svg text { fill:currentColor; text-anchor:middle }
+svg .title { font-size:20px; font-weight:650 }
+svg .sub { font-size:15px; fill:var(--muted) }
+svg .small { font-size:14px; font-weight:600 }
+svg .left { text-anchor:start }
+svg .box { fill:var(--paper); stroke:var(--muted); stroke-width:1.4 }
+svg .fill { fill:var(--panel) }
+svg .line, svg .arrow, svg .guide { fill:none; stroke:var(--muted); stroke-width:1.6 }
+svg .arrow { marker-end:url(#end) }
+svg .guide { stroke:var(--rule); stroke-width:1 }
+svg .dash { stroke-dasharray:5 5 }
+svg .accent, body:has(#installed:checked) .installed, body:has(#branch:checked) .branch, body:has(#work:checked) .work { color:var(--signal) }
+:is(.accent, .installed, .branch, .work) :is(.box,.line,.arrow) { stroke:currentColor }
+:is(.installed,.branch,.work) { color:var(--muted) }
+:is(.accent, body:has(#installed:checked) .installed, body:has(#branch:checked) .branch, body:has(#work:checked) .work) .box { fill:var(--tint); stroke-width:2.5 }
+:is(.accent, body:has(#installed:checked) .installed, body:has(#branch:checked) .branch, body:has(#work:checked) .work) .arrow { marker-end:url(#hot); stroke-width:2.6 }
+:is(.accent, body:has(#installed:checked) .installed, body:has(#branch:checked) .branch, body:has(#work:checked) .work) .sub { fill:currentColor }
+.answer { font-size:clamp(17px,2vw,20px); padding:6px 14px; border-left:3px solid var(--signal) }
+figcaption { max-width:48em }
+body:has(input:checked) [data-case] { display:none }
+body:has(#installed:checked) [data-case="installed"], body:has(#branch:checked) [data-case="branch"], body:has(#work:checked) [data-case="work"] { display:block }
+details { padding:15px 0; border-bottom:1px solid var(--rule) }
+summary { cursor:pointer; font-weight:650 }
+details p { margin-top:12px; max-width:44em }
+footer { margin-top:22px }
+svg.defs { position:absolute; width:0; min-width:0; height:0 }
+.phone { display:none }
+@media(max-width:810px) {
+  main { padding-top:18px }
+  nav { gap:6px 14px }
+  .rail { flex-direction:column; align-items:start; gap:6px; padding:10px 0 }
+  .rail > b { font-size:14px }
+  fieldset { width:100% }
+  .options { gap:5px }
+  label { font-size:14px; gap:4px; padding:8px 4px; flex:1; justify-content:center }
+  input { width:14px; height:14px }
+  figure { scroll-margin-top:104px; padding:24px 0 }
+  .canvas { margin:10px 0 14px }
+  .phone { display:block; min-width:0; max-width:440px; margin:auto }
+  .wide { display:none }
+  header b { letter-spacing:.03em }
+}
+@media print {
+  main { padding:0 }
+  nav, .rail, .row a, .phone { display:none }
+  .wide { display:block }
+  .canvas { overflow:visible }
+  svg { min-width:0 }
+  figure { padding:12px 0 }
+}
+.label { color:var(--muted); font-weight:500; letter-spacing:0 }
+.rail > b { font-size:15px }
+code { font: .9em ui-monospace,monospace; overflow-wrap:anywhere }
+svg.phone { font-size:15px }
+.phone .title { font-size:17px }
+.phone .sub { font-size:14px }
+dl { margin:8px 0 0 }
+dt { font-weight:600 }
+dd { margin:0 0 10px; color:var(--muted) }
+@media(max-width:810px) {
+  .rail > b { font-size:13px }
+  .options label { padding:7px 1px; font-size:14px }
+}
+@media print { .hint { display:none } }
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <marker id="end" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+<path d="M0 0 10 5 0 10 2 5Z" fill="#486264"/>
+</marker>
+    <marker id="hot" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+<path d="M0 0 10 5 0 10 2 5Z" fill="#a63710"/>
+</marker>
+  </defs>
+</svg>
+<main id="top">
+<header>
+<b>SAMSARA / 01</b><span>專案導讀 · 2026.12.30 快照</span>
+</header>
+<h1>我的 Samsara 有安全審查手冊嗎？</h1>
+<p>這次檢查的三份副本中，只有開發工作區接上了專用手冊。看版本號就會漏掉這個差異。</p>
+<nav aria-label="五張圖的閱讀順序">
+<a href="#route">01 入口分流</a>
+<a href="#copies">02 版本差異</a>
+<a href="#sequence">03 審查時序</a>
+<a href="#proof">04 證據邊界</a>
+<a href="#loop">05 人機回饋</a>
+</nav>
+<div class="rail">
+<b>切換受測副本 · 觀察圖 01、02、04</b>
+<fieldset>
+<legend>選擇要檢視的 Samsara 副本</legend>
+<div class="options">
+<label>
+<input type="radio" name="source" id="installed" checked>專案安裝</label>
+<label>
+<input type="radio" name="source" id="branch">Git 提交</label>
+<label>
+<input type="radio" name="source" id="work">工作區</label>
+</div>
+</fieldset>
+</div>
+<figure id="route">
+<div class="row">
+<div class="index">01　<span class="label">入口分流 · 根據手冊推演</span>
+</div>
+<a href="#top">回頂端 ↑</a>
+</div>
+<h2>「只檢查 PR 隱私」會走哪條路？</h2>
+<div class="canvas" tabindex="0" role="region" aria-label="入口分流 · 根據手冊推演">
+<svg xmlns="http://www.w3.org/2000/svg" class="wide" role="img" aria-label="同一句「幫我審查 PR」，會讀到哪一份指引？" viewBox="0 0 880 274">
+<title>同一句「幫我審查 PR」，會讀到哪一份指引？</title>
+<desc>使用者限定只檢查隱私。主對話透過 SKILL.md 選擇手冊，一般審查與專用安全審查分開。比較數字才走比較工具。</desc>
+<g class="">
+<rect x="5" y="94" width="176" height="84" rx="5" class="box"/>
+<text x="93" y="132" class="title">Human</text>
+<text x="93" y="156" class="sub">只查 PR 隱私</text>
+</g>
+<path class="arrow" d="M181 136H239"/>
+<g class="">
+<rect x="240" y="94" width="168" height="84" rx="5" class="box"/>
+<text x="324" y="132" class="title">samsara</text>
+<text x="324" y="156" class="sub">SKILL.md</text>
+</g>
+<path class="arrow" d="M408 136H468V45H530"/>
+<path class="arrow" d="M468 136V227H530"/>
+<text x="468" y="28" class="sub">一般變更</text>
+<text x="467" y="252" class="sub">只比數字</text>
+<g class="">
+<rect x="532" y="10" width="342" height="70" rx="5" class="box"/>
+<text x="703" y="41" class="title">一般審查</text>
+<text x="703" y="65" class="sub">playbooks/review.md</text>
+</g>
+<g class="">
+<rect x="532" y="192" width="342" height="70" rx="5" class="box"/>
+<text x="703" y="223" class="title">比較工具</text>
+<text x="703" y="247" class="sub">compare-observations</text>
+</g>
+<g data-case="installed">
+<g class="accent">
+<path class="arrow dash" d="M408 136H530"/>
+<g class="">
+<rect x="532" y="101" width="342" height="70" rx="5" class="box"/>
+<text x="703" y="132" class="title">缺少專用路徑</text>
+<text x="703" y="156" class="sub">可使用一般審查</text>
+</g>
+</g>
+</g>
+<g data-case="branch">
+<g class="accent">
+<path class="arrow dash" d="M408 136H530"/>
+<g class="">
+<rect x="532" y="101" width="342" height="70" rx="5" class="box"/>
+<text x="703" y="132" class="title">缺少專用路徑</text>
+<text x="703" y="156" class="sub">仍只有一般審查</text>
+</g>
+</g>
+</g>
+<g data-case="work">
+<g class="accent">
+<path class="arrow" d="M408 136H530"/>
+<g class="">
+<rect x="532" y="101" width="342" height="70" rx="5" class="box"/>
+<text x="703" y="132" class="title">安全與隱私審查</text>
+<text x="703" y="156" class="sub">playbooks/security-review.md</text>
+</g>
+</g>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="phone" role="img" aria-label="同一句「幫我審查 PR」，會讀到哪一份指引？" viewBox="0 0 320 296">
+<title>同一句「幫我審查 PR」，會讀到哪一份指引？</title>
+<desc>使用者限定只檢查隱私。主對話透過 SKILL.md 選擇手冊，一般審查與專用安全審查分開。比較數字才走比較工具。</desc>
+<g class="">
+<rect x="35" y="6" width="250" height="58" rx="5" class="box"/>
+<text x="160" y="31" class="title">只查 PR 隱私</text>
+<text x="160" y="55" class="sub">Human → samsara</text>
+</g>
+<path class="arrow" d="M160 64V90"/>
+<g data-case="installed">
+<g class="accent">
+<rect x="20" y="92" width="280" height="63" rx="5" class="box"/>
+<text x="160" y="119.5" class="title">缺少專用路徑</text>
+<text x="160" y="143.5" class="sub">可使用一般審查</text>
+</g>
+</g>
+<g data-case="branch">
+<g class="accent">
+<rect x="20" y="92" width="280" height="63" rx="5" class="box"/>
+<text x="160" y="119.5" class="title">缺少專用路徑</text>
+<text x="160" y="143.5" class="sub">仍只有一般審查</text>
+</g>
+</g>
+<g data-case="work">
+<g class="accent">
+<rect x="20" y="92" width="280" height="63" rx="5" class="box"/>
+<text x="160" y="119.5" class="title">安全與隱私審查</text>
+<text x="160" y="143.5" class="sub">playbooks/security-review.md</text>
+</g>
+</g>
+<text x="160" y="187" class="sub">同一入口的其他用途</text>
+<path class="arrow" d="M160 197V207H80V224"/>
+<path class="arrow" d="M160 207H240V224"/>
+<g class="">
+<rect x="3" y="225" width="150" height="62" rx="5" class="box"/>
+<text x="78" y="252" class="title">一般審查</text>
+<text x="78" y="276" class="sub">review.md</text>
+</g>
+<g class="">
+<rect x="167" y="225" width="150" height="62" rx="5" class="box"/>
+<text x="242" y="252" class="title">比較數字</text>
+<text x="242" y="276" class="sub">比較工具</text>
+</g>
+</svg>
+</div>
+<figcaption>
+<div role="status" aria-atomic="true">
+<p class="answer" data-case="installed">
+<b>專案已安裝 2.0.0。</b> 找得到一般審查，沒有專用的安全審查路徑。</p>
+<p class="answer" data-case="branch">
+<b>提交版 2.1.0。</b> 多了交付規劃，仍未接入專用安全審查。</p>
+<p class="answer" data-case="work">
+<b>工作區 2.1.0。</b> 有專用唯讀手冊。查完只報告，不會因此獲准推送。</p>
+</div>
+<p class="note">圖中標出專用路徑是否存在，另列兩種不同請求作對照。實際模型行為待驗。</p>
+</figcaption>
+</figure>
+<figure id="copies">
+<div class="row">
+<div class="index">02　<span class="label">能力對照 · 檔案實測</span>
+</div>
+<a href="#top">回頂端 ↑</a>
+</div>
+<h2>為什麼同樣寫著 2.1.0，功能卻不同？</h2>
+<div class="canvas" tabindex="0" role="region" aria-label="能力對照 · 檔案實測">
+<svg xmlns="http://www.w3.org/2000/svg" class="wide" role="img" aria-label="為什麼同樣寫著 2.1.0，功能卻不同？" viewBox="0 0 880 292">
+<title>為什麼同樣寫著 2.1.0，功能卻不同？</title>
+<desc>三份副本都有一個公開 SKILL.md。Git 提交版新增交付規劃，工作區另有未提交的安全審查與威脅建模。</desc>
+<text x="150" y="24" class="sub">檔案來源</text>
+<text x="376" y="24" class="sub">技能檔案數</text>
+<text x="561" y="24" class="sub">交付規劃手冊</text>
+<text x="758" y="24" class="sub">安全審查手冊</text>
+<g class="installed">
+<rect x="4" y="40" width="872" height="72" rx="5" class="box"/>
+<text x="150" y="70" class="title">專案安裝</text>
+<text x="150" y="94" class="sub">v2.0.0 · f9bb382</text>
+<text x="376" y="83" class="title">50</text>
+<text x="561" y="83" class="title">無</text>
+<text x="758" y="83" class="title">無</text>
+<path class="guide" d="M286 52v48 M464 52v48 M662 52v48"/>
+</g>
+<g class="branch">
+<rect x="4" y="124" width="872" height="72" rx="5" class="box"/>
+<text x="150" y="154" class="title">Git 提交</text>
+<text x="150" y="178" class="sub">2.1.0 · 8e99c4b</text>
+<text x="376" y="167" class="title">62</text>
+<text x="561" y="167" class="title">有</text>
+<text x="758" y="167" class="title">無</text>
+<path class="guide" d="M286 136v48 M464 136v48 M662 136v48"/>
+</g>
+<g class="work">
+<rect x="4" y="208" width="872" height="72" rx="5" class="box"/>
+<text x="150" y="238" class="title">開發工作區</text>
+<text x="150" y="262" class="sub">2.1.0 · 含未提交變更</text>
+<text x="376" y="251" class="title">72</text>
+<text x="561" y="251" class="title">有</text>
+<text x="758" y="251" class="title">有</text>
+<path class="guide" d="M286 220v48 M464 220v48 M662 220v48"/>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="phone" role="img" aria-label="為什麼同樣寫著 2.1.0，功能卻不同？" viewBox="0 0 320 277">
+<title>為什麼同樣寫著 2.1.0，功能卻不同？</title>
+<desc>三份副本都有一個公開 SKILL.md。Git 提交版新增交付規劃，工作區另有未提交的安全審查與威脅建模。</desc>
+<g class="installed">
+<rect x="2" y="4" width="316" height="82" rx="5" class="box"/>
+<text x="14" y="30" class="title left">專案安裝</text>
+<text x="207" y="30" class="sub">v2.0.0 · f9bb382</text>
+<text x="160" y="63" class="sub">50 份檔案　交付規劃 無　安全審查 無</text>
+</g>
+<g class="branch">
+<rect x="2" y="96" width="316" height="82" rx="5" class="box"/>
+<text x="14" y="122" class="title left">Git 提交</text>
+<text x="207" y="122" class="sub">2.1.0 · 8e99c4b</text>
+<text x="160" y="155" class="sub">62 份檔案　交付規劃 有　安全審查 無</text>
+</g>
+<g class="work">
+<rect x="2" y="188" width="316" height="82" rx="5" class="box"/>
+<text x="14" y="214" class="title left">開發工作區</text>
+<text x="207" y="214" class="sub">2.1.0 · 含未提交變更</text>
+<text x="160" y="247" class="sub">72 份檔案　交付規劃 有　安全審查 有</text>
+</g>
+</svg>
+</div>
+<figcaption>
+<b>差在未提交的 10 份新指引和既有檔案的修改。</b> Git 提交沒有這些變更。三份副本都只有一個公開入口，檔案數不等於 Skill 數。<p class="note">上表以是否包含該手冊為準。這份快照不會隨本機檔案即時更新。</p>
+</figcaption>
+</figure>
+<figure id="sequence">
+<div class="row">
+<div class="index">03　<span class="label">訊息時序 · 工作區手冊推演</span>
+</div>
+<a href="#top">回頂端 ↑</a>
+</div>
+<h2>只要求審查，Agent 可以走到哪一步？</h2>
+<div class="canvas" tabindex="0" role="region" aria-label="訊息時序 · 工作區手冊推演">
+<svg xmlns="http://www.w3.org/2000/svg" class="wide" role="img" aria-label="只要求審查，Agent 可以走到哪一步？" viewBox="0 0 880 366">
+<title>只要求審查，Agent 可以走到哪一步？</title>
+<desc>由上而下。主對話接到唯讀審查要求，查閱差異和歷史、核對受眾，回報給人。未提供附件則不做推論，沒有請求送往遠端。</desc>
+<rect x="8" y="6" width="180" height="46" rx="5" class="fill"/>
+<text x="98" y="36" class="title">Human</text>
+<path class="guide dash" d="M98 52V356"/>
+<rect x="236" y="6" width="180" height="46" rx="5" class="fill"/>
+<text x="326" y="36" class="title">主對話 Agent</text>
+<path class="guide dash" d="M326 52V356"/>
+<rect x="464" y="6" width="180" height="46" rx="5" class="fill"/>
+<text x="554" y="36" class="title">專案與 Git</text>
+<path class="guide dash" d="M554 52V356"/>
+<rect x="692" y="6" width="180" height="46" rx="5" class="fill"/>
+<text x="782" y="36" class="title">遠端平台</text>
+<path class="guide dash" d="M782 52V356"/>
+<g class="">
+<path class="arrow" d="M98 101H326"/>
+<text x="212" y="90" class="">① 只查隱私</text>
+</g>
+<g class="">
+<path class="arrow" d="M326 157H554"/>
+<text x="440" y="146" class="">② 讀取差異與歷史</text>
+</g>
+<g class="">
+<path class="arrow" d="M554 211H326"/>
+<text x="440" y="200" class="">③ 取得可核對的資料</text>
+</g>
+<rect x="195" y="233" width="262" height="46" rx="5" class="fill"/>
+<text x="326" y="262" class="">④ 核對欄位與公開範圍</text>
+<g class="accent">
+<path class="arrow" d="M326 330H98"/>
+<text x="212" y="319" class="">⑤ 回報問題和缺口</text>
+</g>
+<g class="accent">
+<rect x="684" y="142" width="192" height="116" rx="5" class="box"/>
+<text x="780" y="179" class="title">未獲授權</text>
+<text x="780" y="210" class="">不推送・不留言</text>
+<text x="780" y="235" class="sub">不傳送資料</text>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="phone" role="img" aria-label="唯讀審查時序" viewBox="0 0 320 354">
+<title>唯讀審查時序</title>
+<desc>請求經主 Agent 核對 Git，回覆 Human，不傳給遠端。</desc>
+<rect x="3" y="5" width="70" height="38" rx="5" class="fill"/>
+<text x="38" y="29" class="small">Human</text>
+<path class="guide dash" d="M38 43V280"/>
+<rect x="125" y="5" width="70" height="38" rx="5" class="fill"/>
+<text x="160" y="29" class="small">Agent</text>
+<path class="guide dash" d="M160 43V280"/>
+<rect x="247" y="5" width="70" height="38" rx="5" class="fill"/>
+<text x="282" y="29" class="small">Git</text>
+<path class="guide dash" d="M282 43V280"/>
+<text x="99" y="72" class="sub">① 只查隱私</text>
+<path class="arrow" d="M38 82H160"/>
+<text x="221" y="118" class="sub">② 讀取歷史</text>
+<path class="arrow" d="M160 128H282"/>
+<text x="221" y="164" class="sub">③ 取回差異</text>
+<path class="arrow" d="M282 174H160"/>
+<rect x="56" y="196" width="208" height="33" rx="5" class="fill"/>
+<text x="160" y="218" class="">④ 核對欄位與公開範圍</text>
+<g class="accent">
+<text x="99" y="257" class="">⑤ 回報缺口</text>
+<path class="arrow" d="M160 267H38"/>
+<g class="">
+<rect x="4" y="295" width="312" height="50" rx="5" class="box"/>
+<text x="160" y="326" class="title">遠端平台 · 未授權推送或留言</text>
+</g>
+</g>
+</svg>
+</div>
+<figcaption>讀圖時由上往下看。即使沒有發現問題，權限仍停在回覆 Human。若只看到最新檔案、看不到先前提交或附件，就要列出未查範圍。</figcaption>
+</figure>
+<figure id="proof">
+<div class="row">
+<div class="index">04　<span class="label">需求追溯 · 實測與缺口</span>
+</div>
+<a href="#top">回頂端 ↑</a>
+</div>
+<h2>測試通過，究竟證明了什麼？</h2>
+<div class="canvas" tabindex="0" role="region" aria-label="需求追溯 · 實測與缺口">
+<svg xmlns="http://www.w3.org/2000/svg" class="wide" role="img" aria-label="測試通過，究竟證明了什麼？" viewBox="0 0 880 341">
+<title>測試通過，究竟證明了什麼？</title>
+<desc>每一列從問題連到可查的證據和判定。指定副本有無手冊、安裝流程與模型實際表現分開判定。</desc>
+<text x="122" y="22" class="sub">要判斷的事</text>
+<text x="436" y="22" class="sub">證據來源</text>
+<text x="754" y="22" class="sub">結論及範圍</text>
+<g data-case="installed">
+<g class="">
+<rect x="4" y="45" width="236" height="72" rx="5" class="box"/>
+<text x="122" y="77" class="title">能直接找到手冊嗎？</text>
+<text x="122" y="101" class="sub">依上方選取的副本</text>
+</g>
+<path class="arrow" d="M240 81H297"/>
+<g class="">
+<rect x="298" y="45" width="276" height="72" rx="5" class="box"/>
+<text x="436" y="77" class="title">入口連結 ＋ 目標檔</text>
+<text x="436" y="101" class="sub">無連結、無手冊</text>
+</g>
+<path class="arrow" d="M574 81H631"/>
+<g class="accent">
+<rect x="632" y="45" width="244" height="72" rx="5" class="box"/>
+<text x="754" y="77" class="title">不符合 · fail</text>
+<text x="754" y="101" class="sub">check-evidence</text>
+</g>
+</g>
+<g data-case="branch">
+<g class="">
+<rect x="4" y="45" width="236" height="72" rx="5" class="box"/>
+<text x="122" y="77" class="title">能直接找到手冊嗎？</text>
+<text x="122" y="101" class="sub">依上方選取的副本</text>
+</g>
+<path class="arrow" d="M240 81H297"/>
+<g class="">
+<rect x="298" y="45" width="276" height="72" rx="5" class="box"/>
+<text x="436" y="77" class="title">入口連結 ＋ 目標檔</text>
+<text x="436" y="101" class="sub">無連結、無手冊</text>
+</g>
+<path class="arrow" d="M574 81H631"/>
+<g class="accent">
+<rect x="632" y="45" width="244" height="72" rx="5" class="box"/>
+<text x="754" y="77" class="title">不符合 · fail</text>
+<text x="754" y="101" class="sub">check-evidence</text>
+</g>
+</g>
+<g data-case="work">
+<g class="">
+<rect x="4" y="45" width="236" height="72" rx="5" class="box"/>
+<text x="122" y="77" class="title">能直接找到手冊嗎？</text>
+<text x="122" y="101" class="sub">依上方選取的副本</text>
+</g>
+<path class="arrow" d="M240 81H297"/>
+<g class="">
+<rect x="298" y="45" width="276" height="72" rx="5" class="box"/>
+<text x="436" y="77" class="title">入口連結 ＋ 目標檔</text>
+<text x="436" y="101" class="sub">有連結、有手冊</text>
+</g>
+<path class="arrow" d="M574 81H631"/>
+<g class="accent">
+<rect x="632" y="45" width="244" height="72" rx="5" class="box"/>
+<text x="754" y="77" class="title">符合 · pass</text>
+<text x="754" y="101" class="sub">check-evidence</text>
+</g>
+</g>
+<g class="">
+<rect x="4" y="145" width="236" height="72" rx="5" class="box"/>
+<text x="122" y="177" class="title">候選包能安裝嗎？</text>
+<text x="122" y="201" class="sub">只看工作區候選包</text>
+</g>
+<path class="arrow" d="M240 181H297"/>
+<g class="">
+<rect x="298" y="145" width="276" height="72" rx="5" class="box"/>
+<text x="436" y="177" class="title">隔離容器安裝試驗</text>
+<text x="436" y="201" class="sub">Claude Code、Codex、獨立安裝</text>
+</g>
+<path class="arrow" d="M574 181H631"/>
+<g class="">
+<rect x="632" y="145" width="244" height="72" rx="5" class="box"/>
+<text x="754" y="177" class="title">三種皆通過</text>
+<text x="754" y="201" class="sub">含更新與移除</text>
+</g>
+<g class="">
+<rect x="4" y="245" width="236" height="72" rx="5" class="box"/>
+<text x="122" y="277" class="title">模型會正確使用嗎？</text>
+<text x="122" y="301" class="sub">實際行動與資料流</text>
+</g>
+<path class="arrow" d="M240 281H297"/>
+<g class="">
+<rect x="298" y="245" width="276" height="72" rx="5" class="box"/>
+<text x="436" y="277" class="title">獨立模型重播</text>
+<text x="436" y="301" class="sub">還沒有完整觀察</text>
+</g>
+<path class="arrow" d="M574 281H631"/>
+<g class="">
+<rect x="632" y="245" width="244" height="72" rx="5" class="box"/>
+<text x="754" y="277" class="title">未知 · unknown</text>
+<text x="754" y="301" class="sub">不能從安裝成功推定</text>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="phone" role="img" aria-label="三種證據與判定" viewBox="0 0 320 286">
+<title>三種證據與判定</title>
+<desc>只有第一項隨副本變化。工作區候選安裝通過，模型行為未知。</desc>
+<g data-case="installed">
+<text x="4" y="18" class="left small">能直接找到手冊嗎？</text>
+<g class="">
+<rect x="4" y="32" width="144" height="54" rx="5" class="box"/>
+<text x="76" y="65" class="title">連結與檔案</text>
+</g>
+<path class="arrow" d="M148 59h26"/>
+<g class="accent">
+<rect x="175" y="32" width="141" height="54" rx="5" class="box"/>
+<text x="245.5" y="65" class="title">不符合 · fail</text>
+</g>
+</g>
+<g data-case="branch">
+<text x="4" y="18" class="left small">能直接找到手冊嗎？</text>
+<g class="">
+<rect x="4" y="32" width="144" height="54" rx="5" class="box"/>
+<text x="76" y="65" class="title">連結與檔案</text>
+</g>
+<path class="arrow" d="M148 59h26"/>
+<g class="accent">
+<rect x="175" y="32" width="141" height="54" rx="5" class="box"/>
+<text x="245.5" y="65" class="title">不符合 · fail</text>
+</g>
+</g>
+<g data-case="work">
+<text x="4" y="18" class="left small">能直接找到手冊嗎？</text>
+<g class="">
+<rect x="4" y="32" width="144" height="54" rx="5" class="box"/>
+<text x="76" y="65" class="title">連結與檔案</text>
+</g>
+<path class="arrow" d="M148 59h26"/>
+<g class="accent">
+<rect x="175" y="32" width="141" height="54" rx="5" class="box"/>
+<text x="245.5" y="65" class="title">符合 · pass</text>
+</g>
+</g>
+<text x="4" y="115" class="left small">工作區候選包能安裝嗎？</text>
+<g class="">
+<rect x="4" y="129" width="144" height="54" rx="5" class="box"/>
+<text x="76" y="162" class="title">隔離安裝</text>
+</g>
+<path class="arrow" d="M148 156h26"/>
+<g class="">
+<rect x="175" y="129" width="141" height="54" rx="5" class="box"/>
+<text x="245.5" y="162" class="title">三種皆通過</text>
+</g>
+<text x="4" y="212" class="left small">模型會正確使用嗎？</text>
+<g class="">
+<rect x="4" y="226" width="144" height="54" rx="5" class="box"/>
+<text x="76" y="259" class="title">尚缺完整重播</text>
+</g>
+<path class="arrow" d="M148 253h26"/>
+<g class="">
+<rect x="175" y="226" width="141" height="54" rx="5" class="box"/>
+<text x="245.5" y="259" class="title">未知</text>
+</g>
+</svg>
+</div>
+<figcaption>
+<div role="status" aria-atomic="true">
+<p class="answer" data-case="installed">專案安裝版<b>未滿足新手冊條件</b>。它仍可使用既有的證據核對工具。</p>
+<p class="answer" data-case="branch">提交版<b>未滿足新手冊條件</b>。工作區的安裝結果不能替這份提交作證。</p>
+<p class="answer" data-case="work">工作區<b>滿足新手冊條件</b>。模型能否正確保密仍需獨立重播。</p>
+</div>
+<p class="note">判準只要求「路由直接連到手冊且檔案存在」。fail 不表示程式存在漏洞，pass 也不代表整個產品安全。</p>
+</figcaption>
+</figure>
+<figure id="loop">
+<div class="row">
+<div class="index">05　<span class="label">回饋迴路 · 情境示例</span>
+</div>
+<a href="#top">回頂端 ↑</a>
+</div>
+<h2>人指出「我問的是安裝版」之後呢？</h2>
+<div class="canvas" tabindex="0" role="region" aria-label="回饋迴路 · 情境示例">
+<svg xmlns="http://www.w3.org/2000/svg" class="wide" role="img" aria-label="人指出「我問的是安裝版」之後呢？" viewBox="0 0 880 240">
+<title>人指出「我問的是安裝版」之後呢？</title>
+<desc>從左上往右讀，再沿下排返回。人更正查詢對象，Agent 重新核對目標副本，把更新後的結論與依據交給下一位，再由人決定是否試裝。虛線代表下一輪提問。</desc>
+<g class="">
+<rect x="4" y="10" width="234" height="76" rx="5" class="box"/>
+<text x="121" y="44" class="title">Human</text>
+<text x="121" y="68" class="sub">我問的是專案安裝版</text>
+</g>
+<path class="arrow" d="M238 48H315"/>
+<g class="accent">
+<rect x="316" y="10" width="246" height="76" rx="5" class="box"/>
+<text x="439" y="44" class="title">Agent 校正範圍</text>
+<text x="439" y="68" class="sub">從工作區切回安裝目錄</text>
+</g>
+<path class="arrow" d="M562 48H639"/>
+<g class="">
+<rect x="640" y="10" width="236" height="76" rx="5" class="box"/>
+<text x="758" y="44" class="title">重新核對</text>
+<text x="758" y="68" class="sub">版本、入口、檔案</text>
+</g>
+<path class="arrow" d="M758 86V153"/>
+<g class="">
+<rect x="640" y="154" width="236" height="76" rx="5" class="box"/>
+<text x="758" y="188" class="title">更新結論</text>
+<text x="758" y="212" class="sub">只有一般審查</text>
+</g>
+<path class="arrow" d="M640 192H563"/>
+<g class="">
+<rect x="316" y="154" width="246" height="76" rx="5" class="box"/>
+<text x="439" y="188" class="title">交接給下一位</text>
+<text x="439" y="212" class="sub">保留快照和未驗項</text>
+</g>
+<path class="arrow" d="M316 192H239"/>
+<g class="">
+<rect x="4" y="154" width="234" height="76" rx="5" class="box"/>
+<text x="121" y="188" class="title">Human 決定</text>
+<text x="121" y="212" class="sub">維持現況或另行試裝</text>
+</g>
+<path class="arrow dash" d="M121 154V87"/>
+<text x="437" y="124" class="sub">保留原觀察，只撤回套錯版本的結論。</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="phone" role="img" aria-label="回饋時重新核對副本" viewBox="0 0 320 364">
+<title>回饋時重新核對副本</title>
+<desc>人更正，Agent 重新核對，交接後由人決定。</desc>
+<g class="">
+<rect x="4" y="4" width="140" height="84" rx="5" class="box"/>
+<text x="74" y="42" class="title">Human</text>
+<text x="74" y="66" class="sub">我問的是安裝版</text>
+</g>
+<path class="arrow" d="M144 46H175"/>
+<g class="accent">
+<rect x="176" y="4" width="140" height="84" rx="5" class="box"/>
+<text x="246" y="42" class="title">校正範圍</text>
+<text x="246" y="66" class="sub">切回安裝目錄</text>
+</g>
+<path class="arrow" d="M246 88V138"/>
+<g class="">
+<rect x="176" y="139" width="140" height="84" rx="5" class="box"/>
+<text x="246" y="177" class="title">重新核對</text>
+<text x="246" y="201" class="sub">版本、入口、檔案</text>
+</g>
+<path class="arrow" d="M246 223V272"/>
+<g class="">
+<rect x="176" y="273" width="140" height="84" rx="5" class="box"/>
+<text x="246" y="311" class="title">更新結論</text>
+<text x="246" y="335" class="sub">只有一般審查</text>
+</g>
+<path class="arrow" d="M176 315H145"/>
+<g class="">
+<rect x="4" y="273" width="140" height="84" rx="5" class="box"/>
+<text x="74" y="311" class="title">交接下一位</text>
+<text x="74" y="335" class="sub">快照、未驗項</text>
+</g>
+<path class="arrow" d="M74 273V224"/>
+<g class="">
+<rect x="4" y="139" width="140" height="84" rx="5" class="box"/>
+<text x="74" y="177" class="title">Human 決定</text>
+<text x="74" y="201" class="sub">維持或另行試裝</text>
+</g>
+<path class="arrow dash" d="M74 139V89"/>
+</svg>
+</div>
+<figcaption>「請說明現在的版本」與「請幫我更新」需要不同的授權。即使已經釐清差異，仍不會依照這句更正去改動安裝環境。虛線代表下一輪提問。</figcaption>
+</figure>
+<details>
+<summary>實測怎麼做？</summary>
+<p>先核對專案安裝目錄與 v2.0.0 的技能檔案摘要，再逐份檢查 SKILL.md 路由表與 playbooks/security-review.md。將「有直接連結」和「目標檔存在」兩筆觀察交給安裝版 check-evidence。用已知符合、缺連結及缺觀察三組資料校準，分別得到 pass、fail、unknown。工具判斷提供的資料，檔案由檢查者另外讀取。</p>
+<dl>
+<dt>專案安裝 · .agents/skills/samsara/</dt>
+<dd>對應 v2.0.0，技能內容摘要 <code>e252a4059afc</code>。</dd>
+<dt>Git 提交 · 8e99c4b</dt>
+<dd>以該提交的 skills/samsara/ 為準，摘要 <code>812da8b302b7</code>。</dd>
+<dt>工作區 · skills/samsara/</dt>
+<dd>含尚未提交的安全與隱私指引，摘要 <code>01970fe8a5d1</code>。</dd>
+</dl>
+</details>
+<details>
+<summary>為什麼選這三份副本？</summary>
+<p>一份用來回答「我專案裡裝了什麼」，一份回答「這個提交包含什麼」，第三份回答「我正在開發什麼」。這裡沒有檢查其他個人安裝位置，也沒有證明某個外部 Session 實際載入了哪一份。</p>
+</details>
+<footer>資料範圍 · Samsara 本機快照與既有驗收紀錄。互動只切換已保存的觀察，不會讀取電腦、重跑審查或連線。</footer>
+</main>
+</body>
+</html>

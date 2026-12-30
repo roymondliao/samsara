@@ -10,6 +10,8 @@ Use for explanations, proposals, findings and handoffs. Respect the requested la
 
 ## Choose the smallest useful view
 
+When a reader asks for a diagram, signals confusion or could miss a consequential dependency, [make the relationship visible](../references/visual-explanation.md). For a broader explanation or a disputed prediction, use [knowledge transfer](../playbooks/knowledge-transfer.md).
+
 | Reader's question | Show |
 |---|---|
 | Where do the paths diverge? | A short sequence or branching diagram with the deciding condition |

@@ -4,7 +4,7 @@ read(root, collection, project_id=None) -> (records, revision)
 update(root, collection, project_id, expected_revision, change, source_ref=None) -> result
 export_snapshot(root, selection) -> {"collections": [...]}
 
-`root` is always passed in (tests use a temp dir; never defaults to home).
+Trusted hosts pass memory_root() for user memory, isolated trials supply a temp root.
 Storage: UTF-8 JSONL, NFC, fixed key order, non-ASCII unescaped, one LF per
 record. Sizes are Unicode code points of the full serialized line incl. LF.
 Writes: per-scope flock -> reread -> revision check -> dedupe -> quota ->
@@ -51,14 +51,19 @@ def project_id_for(identity: str) -> str:
     return "p-" + hashlib.sha256(norm.encode()).hexdigest()[:16]
 
 
+def memory_root() -> Path:
+    """Return the host's Samsara memory location without creating it."""
+    home = Path.home()
+    if not home.is_absolute() or not home.is_dir() or home.resolve() == Path("/"):
+        raise MemoryStoreError("valid host home required")
+    return home.resolve() / ".samsara" / "memory"
+
+
 def _path(root: Path, collection: str, project_id: str | None) -> Path:
-    if (
-        not root.is_absolute()
-        or root.resolve() != root
-        or root == Path("/")
-        or root.is_relative_to(Path.home().resolve())
-    ):
-        raise MemoryStoreError("isolated absolute root required")
+    if not root.is_absolute() or root.resolve() != root or root == Path("/"):
+        raise MemoryStoreError("unlinked absolute root required")
+    if root.is_relative_to(Path.home().resolve()) and root != memory_root():
+        raise MemoryStoreError("only ~/.samsara/memory is allowed within HOME")
     path = _collection_path(root, collection, project_id)
     for suffix in ("", ".lock", ".sources.json"):
         resource = path.with_name(path.name + suffix)
@@ -129,8 +134,10 @@ def limits_of(collection: str, records: list[dict]) -> dict:
 
 
 @contextmanager
-def _locked(path: Path):
-    path.parent.mkdir(parents=True, exist_ok=True)
+def _locked(root: Path, path: Path):
+    root.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if path.parent != root:
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     with open(path.with_name(path.name + ".lock"), "a") as fh:
         fcntl.flock(fh, fcntl.LOCK_EX)
         try:
@@ -261,7 +268,7 @@ def update(
         source_ref = None
     else:
         source_ref = _norm(source_ref)
-    with _locked(path):
+    with _locked(Path(root), path):
         records, revision = _load(path)
 
         def result(status, recs=records, rev=revision):
