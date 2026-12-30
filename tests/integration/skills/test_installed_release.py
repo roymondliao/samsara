@@ -17,6 +17,8 @@ LINK = re.compile(r"\]\(([^)#\s]+\.md)(?:#[^)]*)?\)")
 ANY_LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 ROW = re.compile(r"^\|([^|]+)\|([^|]+)\|([^|]+)\|\s*$", re.M)
 ROUTES = {
+    "samsara/playbooks/threat-modeling.md",
+    "samsara/playbooks/security-review.md",
     "samsara/playbooks/verification.md",
     "samsara/tools/formal-verification/TOOL.md",
     "samsara/tools/compare-observations/TOOL.md",
@@ -178,6 +180,54 @@ def test_project_delivery_is_reachable_on_demand_in_the_release(tmp_path):
         assert targets <= links(reader), reader
         assert all(target.is_file() for target in targets), targets
         assert targets.isdisjoint(links(entry)), reader
+
+
+def test_security_and_privacy_guides_are_available_on_demand(tmp_path):
+    from tools.verification.release import stage
+
+    stage(ROOT / "skills", "local", {}, tmp_path)
+    root = tmp_path / "release/samsara"
+    entry = root / "SKILL.md"
+    books = root / "playbooks"
+    principles = root / "principles"
+    refs = root / "references"
+    modeling = books / "threat-modeling.md"
+    review = books / "security-review.md"
+    operations = refs / "agent-security.md"
+    privacy = principles / "sensitive-data.md"
+    checks = refs / "security-verification.md"
+    entry_links = links(entry)
+    assert {modeling, review} <= routes(entry)
+    assert operations in entry_links
+    assert operations in links(books / "delegate.md")
+    assert review in links(operations)
+    assert review in links(books / "review.md")
+    for name in ("change", "architecture-design", "delivery-planning"):
+        assert modeling in links(books / f"{name}.md")
+    supporting_guides = {
+        operations: {
+            principles / "least-privilege.md",
+            principles / "trust-boundaries.md",
+            privacy,
+        },
+        books / "understand-project.md": {privacy},
+        books / "repair.md": {privacy},
+        principles / "handoff.md": {privacy},
+        refs / "session-end.md": {privacy},
+        modeling: {
+            principles / "security-by-design.md",
+            refs / "secure-coding.md",
+            refs / "dependency-security.md",
+        },
+        review: {checks, privacy},
+        books / "verification.md": {checks},
+    }
+    for reader, targets in supporting_guides.items():
+        assert targets <= links(reader), reader
+        assert all(target.is_file() for target in targets), targets
+        assert targets.isdisjoint(entry_links), reader
+    for tool in (root / "tools").glob("*/TOOL.md"):
+        assert links(tool).isdisjoint({modeling, review})
 
 
 def test_verification_composes_installed_tools_and_native_workflows(tmp_path):

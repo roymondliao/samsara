@@ -2,6 +2,8 @@
 
 Use when the main agent wants a host-provided agent to do part of an authorized task. Follow the [delegation principle](../principles/delegation.md).
 
+Before preparing the brief, check [agent security](../references/agent-security.md). Where isolation is required, confirm it with the host before dispatch. Withhold sensitive work if credentials or external actions cannot be restricted. A worker's assurances cannot establish the boundary.
+
 ## Needs
 
 - **request**: `operation_id`, input `snapshot`, `action`, `role`, `model`, `effort`, `tools`, `writes` (relative paths), `budget`, completion `evidence`; optional ordered `fallbacks`.

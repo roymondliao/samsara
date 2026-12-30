@@ -51,6 +51,12 @@ Try “We need a room booking API. Plan the first behavior a partner can try. No
 
 Later, ask “Creation merged. Can we start cancellation, and what still needs checking?” The [handoff](skills/samsara/references/project-tracking.md) distinguishes a usable ID contract from evidence of concurrent safety. A status question leaves the tracker unchanged.
 
+## Security and privacy
+
+Try “Only owners may download their exports. Trace the web and background paths. Plan only.” [Threat modeling](skills/samsara/playbooks/threat-modeling.md) follows the data to its recipients. When you authorize implementation, the agent uses the project's own controls and tests both permitted and denied outcomes, including downstream effects.
+
+For a read-only check, ask “Review the outgoing commits and release files for secrets and private data. Keep approved author details. Report locations without values.” The [review](skills/samsara/playbooks/security-review.md) separates observed findings from unchecked material. [Agent guidance](skills/samsara/references/agent-security.md) cannot enforce host isolation or replace access controls.
+
 ## Running tools
 
 Planning and discussion require no Python setup. On macOS and Linux the bundled launcher uses local CPython 3.12–3.14 for comparison and evidence checks, and 3.14 for the other data operations. No third-party Python packages are needed. If Python is missing, ask Samsara to prepare the environment and resume the comparison. Downloads require permission. The launcher never installs software. Storage and background work also need a trusted host integration. See the [runtime contract](skills/samsara/references/runtime.md).

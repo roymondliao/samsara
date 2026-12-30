@@ -51,6 +51,12 @@ npx skills add /path/to/samsara/skills/samsara --skill samsara --agent codex
 
 接手時可以問「建立預約的 PR 已合併。能開始做取消嗎？還缺哪些驗證？」[交接指引](skills/samsara/references/project-tracking.md)會分開核對識別碼契約與並發安全的證據。只問進度不會改動看板。
 
+## 安全與隱私
+
+可以先說「只有本人能下載匯出檔。請追查網頁與背景工作兩條路徑，只做規劃」。[威脅建模](skills/samsara/playbooks/threat-modeling.md)會追到資料實際交給誰。授權實作後，Agent 依照專案的機制落實保護，核對合法操作、拒絕結果及後續副作用。
+
+公開前可以說「只審查準備推送的提交與發行檔案有沒有機密或私人資料。保留已核准的作者資訊，只報位置，不貼原值」。[安全與隱私審查](skills/samsara/playbooks/security-review.md)會分開列出已觀察的問題和未檢查範圍。[Agent 操作指引](skills/samsara/references/agent-security.md)無法替代宿主隔離或實際存取控制。
+
 ## 工具執行環境
 
 規劃與討論無須先安裝 Python。在 macOS 與 Linux 上，比較與證據核對使用本機 CPython 3.12–3.14，其餘資料操作與形式化驗證入口使用 3.14。無須第三方 Python 套件。缺少 Python 時可以說「請幫我準備環境，然後繼續比較」。啟動檔只做離線查找，Agent 取得授權後才會協助下載。儲存與背景工作另需可信宿主整合。詳見[使用條件](skills/samsara/references/runtime.md)。

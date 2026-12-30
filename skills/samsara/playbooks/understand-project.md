@@ -4,6 +4,8 @@ Use for unclear intent, conflicting requirements or missing project context. Ski
 
 **Clarify.** Identify the user, reason, goal, limits and acceptance examples. Resolve upstream questions first. When two interpretations fit, [contrast them](../principles/presentation.md) on the same input and check the original source.
 
+For protected actions or [sensitive data](../principles/sensitive-data.md), distinguish the permitted actor, purpose, fields, audience and lifetime. Mark missing policy as an open decision. A working example cannot grant new access.
+
 **Investigate.** Reuse the glossary, feature map, requirements, architecture and decisions. Inspect code, README, behavior and history. Missing docs alone do not imply a blank project. Mark origin as existing when evidence survives, none only when absence is confirmed, otherwise unknown. Record candidate assumptions with tests. Preserve conflicts and their effect on the decision.
 
 When the user supplies a rule or an example, [expand scenarios](../references/scenario-expansion.md) if it leaves a material choice open or the user asks for missed cases. Show a distinguishing example and keep confirmed behavior separate from proposed policy.

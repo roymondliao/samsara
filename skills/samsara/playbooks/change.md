@@ -31,6 +31,8 @@ When boundaries change, use [architecture design](architecture-design.md) to map
 
 ## Design and unit rules
 
+For changes to access, data flows, external inputs or executable dependencies, reuse or build a focused [threat model](threat-modeling.md). With implementation authority, trace each required control to an actual enforcement point, reuse or implement it in the project's stack, and add or run the relevant checks. If enforcement depends on a missing grant or deployment, keep the affected path unexposed and report the gap.
+
 1. Question requirements, delete unnecessary work, simplify what remains, then accelerate and automate. For repeated changes, establish a known-good state, change one unit and verify it before proceeding.
 2. For shared or stateful resources, name who creates, holds, releases, and recovers each resource before editing.
 3. When comparing candidates, record benefit, comprehension and maintenance cost, rejection reason, and what evidence would reverse the choice.

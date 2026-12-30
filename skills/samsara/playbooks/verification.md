@@ -16,6 +16,7 @@ For executable tests, choose where to observe the effect. A unit can expose a lo
 
 | What could go wrong? | How to check it |
 |---|---|
+| Unauthorized effect, excess collection or disclosure | Use [security verification](../references/security-verification.md). Observe the permitted and denied cases, state, recipients and downstream copies with synthetic data. |
 | Invalid call or incompatible type | Check the public contract and run the project's type checker or static analysis. Exercise runtime behavior separately if the type cannot express it. |
 | Off-by-one or unexpected input combination | Try values on both sides and at the boundary. For a large domain, generate inputs against an independent property. Keep the seed and smallest failing case. |
 | Wrong route, missing side effect or partial commit | Send real requests across the affected boundary. Check the caller's reply and resulting state, including a rejected request. |

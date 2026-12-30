@@ -7,4 +7,6 @@ Use when a responsibility, state owner, interface or dependency may change. Star
 3. For a consequential choice, compare feasible shapes with the same input and one failure. Explain what each protects, what it costs to understand and maintain, why the alternative was set aside and what would reverse the choice. Propose an ADR only for a consequential decision actually settled.
 4. Hand back the chosen path, shared resources, compatibility obligations, unresolved assumptions and checks. If an entry point can bypass a safeguard, include it in the scope or report the uncovered risk. Do not declare a design verified by inspection alone.
 
+When trust or data access changes, reuse the [threat model](threat-modeling.md) or trace the affected boundary. Name the enforcement owner and any alternate reader, writer or downstream copy outside its control.
+
 See [project structure examples](../references/project-structure.md) for a blank start and a layered codebase. Stop with the design when that is the requested outcome.

@@ -4,6 +4,8 @@ Use the parent's goal, permissions, snapshot, [shared Base](../principles/projec
 
 ## Choose the first demonstration
 
+Carry relevant [threat model](threat-modeling.md) decisions into the first slice exposing the behavior. Include a permitted action, a prohibited effect and any data the recipient must never receive. A separate prerequisite must be effective before exposure.
+
 1. Apply [vertical slicing](../principles/vertical-slicing.md) to features. Start with a consumer, starting state, action through the promised interface, visible result and required side effects. Point to the decision or contract for each expectation. Label examples as predictions until observed.
 2. Include one legal control and a violation that could fool a shallow check. Ask about an unresolved policy only when it changes an outcome. Show the competing results for the same input. Keep independent work moving within scope.
 3. Trace the demonstration back to the smallest work units. For each, identify the baseline, permitted edits, preserved behavior, proposed change, assumption, check and falsifier. Reuse existing coverage. A unit that already works may need only confirmation.

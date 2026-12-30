@@ -73,7 +73,12 @@ check_install() {
         principles/incremental-delivery playbooks/project-kickoff \
         playbooks/architecture-design playbooks/delivery-planning \
         references/project-structure references/vertical-slice-examples \
-        references/dependency-planning references/project-tracking; do
+        references/dependency-planning references/project-tracking \
+        principles/security-by-design principles/least-privilege \
+        principles/trust-boundaries principles/sensitive-data \
+        playbooks/threat-modeling playbooks/security-review \
+        references/agent-security references/secure-coding \
+        references/dependency-security references/security-verification; do
         test -s "$root/samsara/$guide.md" || { echo "Missing guide: $guide.md" >&2; exit 1; }
     done
     test -s "$root/samsara/scripts/observations.py"
