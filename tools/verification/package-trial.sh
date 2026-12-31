@@ -73,9 +73,12 @@ check_install() {
         principles/right-sized-engineering principles/idempotency \
         principles/incremental-delivery playbooks/project-kickoff \
         playbooks/architecture-design playbooks/delivery-planning \
+        playbooks/opening-a-pr playbooks/babysit playbooks/shipping \
+        references/github references/pull-request-template references/review-triage \
+        references/evidence-validity references/independent-verification \
         references/project-structure references/vertical-slice-examples \
         playbooks/knowledge-transfer references/reframe \
-        references/in-your-own-words references/visual-explanation \
+        references/in-your-own-words references/visual-explanation references/interactive-html \
         references/dependency-planning references/project-tracking \
         references/getting-started references/improvement-strategies \
         principles/delegation playbooks/delegate playbooks/resume \

@@ -3,8 +3,8 @@
 Before declaring success, identify what would disprove the claim and how another person could check the same artifact. Use native evidence directly when sufficient. Run a bundled checker when requested, required by the contract or useful for an unresolved structured comparison. Reformatting a result adds no independent evidence.
 
 1. Fix the expected behavior from requirements or an independent contract. If a check changes with the implementation, explain the change and demonstrate that the known defect still fails and normal behavior passes. Require authority to relax a criterion.
-2. Match the actual loaded version, local changes, inputs, environment and scope. Recheck affected claims when these change. A shared HEAD is insufficient.
-3. Use observable results. A skipped test, successful command, reviewer agreement, self-assessment or improvement alone cannot establish compliance. When the author controls the check and a false pass is costly, require independent verification beyond the author's control.
+2. Match the actual loaded version, local changes, inputs, environment and scope. Before reusing an observation, [check what still holds](../references/evidence-validity.md) for each claim. A shared HEAD is insufficient.
+3. Use observable results. A skipped test, successful command, reviewer agreement, self-assessment or improvement alone cannot establish compliance. Require [independent verification](../references/independent-verification.md) when policy calls for it or a false pass could cause material harm.
 4. Report valid counterexamples first. Keep missing evidence visible even when another condition fails. Never generalize local results to unseen tasks or treat passing as permission to act.
 
 Trace each implementation verdict to the affected code and reproducible evidence. Choose a [verification strategy](../playbooks/verification.md) that can expose the relevant failure. Separate design guarantees from observed program behavior. Keep required checks distinct from unused options.

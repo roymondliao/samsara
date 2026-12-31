@@ -20,6 +20,17 @@ Cancellation and listing can proceed independently at the handler level. If both
 
 Use local plan names until real PRs exist. If reverting the guard leaves an unsafe endpoint, disable exposure before recovery. Recheck the dependent claims after integration.
 
+## Land dependent pull requests
+
+Trace the actual base of each PR to the intended destination. Separate the branch used for review from the branch that must receive the final change. Check which prerequisite each child consumes. A passing child cannot supply a missing parent.
+
+1. Evaluate each PR against its own base and [merge conditions](../playbooks/shipping.md). Identify the uninterrupted sequence of ready, authorized changes starting at the destination. A later PR may be ready relative to its parent while still waiting to land.
+2. Land one change at a time. A queued parent still blocks its children. Confirm the merge commit reached the intended destination before advancing. If it landed elsewhere, report that result and stop dependent actions.
+3. Refresh the child's actual base and head. After a squash or rebase, inspect the remaining diff for duplicated or lost changes and check the prerequisite on the integrated result. If the base is wrong, stop and identify the needed correction. Retargeting, rewriting history or pushing needs its own authority.
+4. [Reassess prior evidence](evidence-validity.md), approvals and required checks on the new candidate. Recheck each affected descendant, preserving the original scope. Never extend the authorized set because another PR turned green.
+
+For example, if the guard lands but the creation PR still targets the old guard branch, merging creation could leave the public API absent from trunk. Verify the destination and exercise competing requests against the integrated guard before declaring creation ready for trunk.
+
 ## When the order is impossible
 
 If cancellation requires listing and listing requires cancellation, show both edges. Ask which operation actually consumes the other's result. A shared read contract may break the cycle once confirmed. Until then preserve the block. For a missing prerequisite, request its source and expected result. Continue an unrelated change only after checking its own dependencies and shared writes.

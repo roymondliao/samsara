@@ -63,6 +63,21 @@ Try “The booking was saved but the reply timed out. Do we need a new queue?”
 
 Later, ask “Creation merged. Can we start cancellation, and what still needs checking?” The [handoff](skills/samsara/references/project-tracking.md) distinguishes a usable ID contract from evidence of concurrent safety. A status question leaves the tracker unchanged.
 
+## Work with pull requests
+
+Use the same `samsara` entry. Name the repository and PR when the target could be ambiguous.
+
+| Request | Where the agent stops |
+|---|---|
+| “Write the PR description. Don't publish it.” | Return text using the project's template or the [bundled template](skills/samsara/references/pull-request-template.md). |
+| “Use gh to open a PR against main.” | [Check the outgoing changes and open the PR](skills/samsara/playbooks/opening-a-pr.md). Confirm the link and head revision. |
+| “Check PR #42 once.” | [Report status](skills/samsara/playbooks/babysit.md) without starting a watch. |
+| “Watch PR #42 until CI finishes. Report only.” | Monitor within the host's capabilities. Leave code and threads untouched. |
+| “Which review comments are valid?” | [Check each claim](skills/samsara/references/review-triage.md) against the current change and report the evidence privately. |
+| “Can we merge PR #42?” | [Assess readiness](skills/samsara/playbooks/shipping.md). A merge needs a separate instruction. |
+
+For [stacked PRs](skills/samsara/references/dependency-planning.md#land-dependent-pull-requests), a queued parent still blocks its children. Once it lands, check each child's actual destination and remaining changes before relying on earlier results.
+
 ## Check a shared understanding
 
 Use the same `samsara` entry for [knowledge transfer](skills/samsara/playbooks/knowledge-transfer.md). Try these requests separately or together.
@@ -71,7 +86,9 @@ Use the same `samsara` entry for [knowledge transfer](skills/samsara/playbooks/k
 - “In your own words, [restate the goal](skills/samsara/references/in-your-own-words.md). What if the request is accepted but the room is unavailable?”
 - “I lost track of the plan. [Draw the prerequisites](skills/samsara/references/visual-explanation.md#draw-a-backward-plan) for sending a confirmation. Mark alternatives and missing evidence.”
 
-An explanation leaves the project unchanged. A short answer can stand on its own.
+A single fact can stand on its own. For a dependency, ask for an inline diagram. When the reader needs to vary conditions and the task allows a file, Samsara favors [offline interactive HTML](skills/samsara/references/interactive-html.md). Asking for a diagram alone keeps the answer in the conversation.
+
+Try “Make a standalone HTML file showing how CI, approval and a rebase affect PR readiness.” Open the [repository example](changes/2026-12-31_visual-explanation/pr-readiness.html) locally to explore simulated outcomes.
 
 ## Security and privacy
 
@@ -98,6 +115,8 @@ Ask Samsara to “list pending RSI items for this project.” The default `sugge
 Try “Two reviews missed the same side effect. Do we need another rule?” Samsara [checks the cause](skills/samsara/references/improvement-strategies.md) before suggesting a change. It can recommend keeping or retiring guidance. A shorter prompt alone cannot establish that a safeguard still works.
 
 ## Verification
+
+Try “The PR was rebased. Which results still apply, and who checked them?” Samsara checks [each claim against the current candidate](skills/samsara/references/evidence-validity.md). For a payment retry, an [independent check](skills/samsara/references/independent-verification.md) can use settled charges to catch a duplicate that two successful responses would hide.
 
 Try “A user can change an order from one item to two. What cases did I miss? Plan only.” Samsara can [expand the example](skills/samsara/references/scenario-expansion.md), identify decisions the project already covers and show where different policies would affect the user. Confirmed behavior guides tests and, when useful, formal checks.
 
