@@ -14,6 +14,8 @@ Keep goals, constraints, authority and the answer in the main conversation. Use 
 
 ## Work backward from the outcome
 
+For a bare invocation or a question about using Samsara, follow [getting started](references/getting-started.md). For a task, go straight to the relevant guidance below, even if some details are missing.
+
 Trace the result back to its prerequisites, invariants and current evidence. Load only what the gap requires.
 
 - **Simple fact or advice.** Use the relevant principle (e.g. idempotency for product retries). Give the supported answer and decisive caveat. Stop before acting.

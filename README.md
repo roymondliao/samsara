@@ -30,13 +30,23 @@ npx skills add roymondliao/samsara --skill samsara --agent claude-code -g
 npx skills list -g
 ```
 
-Use either `--agent codex` or `--agent claude-code` with either scope. Omit `--agent` to choose interactively. Start a new session, select `samsara` and try the planning example below.
+Use either `--agent codex` or `--agent claude-code` with either scope. Omit `--agent` to choose interactively.
 
 **Testing a local branch.** The GitHub commands use the default branch. To try an unmerged change, run this from the target project and replace the path with the skill directory in your local Samsara checkout.
 
 ```sh
 npx skills add /path/to/samsara/skills/samsara --skill samsara --agent codex
 ```
+
+## Start a conversation
+
+In a new session, select `samsara`. Use the same entry for [guidance](skills/samsara/references/getting-started.md) and for work.
+
+| Try | What to expect |
+|---|---|
+| Invoke `samsara` on its own | One question with suggested starting points. You can answer in your own words. |
+| “How do I ask Samsara to verify a fix?” | A short explanation and a prompt you can reuse. Verification waits for your request. |
+| “Plan a booking API. No edits.” | Go straight to planning and leave files untouched. |
 
 ## Design and verification
 

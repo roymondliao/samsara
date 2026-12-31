@@ -31,6 +31,7 @@ ROUTES = {
 }
 # capability -> files the entry must reach for it
 SESSION = {
+    "getting-started": "samsara/references/getting-started.md",
     "runtime": "samsara/references/runtime.md",
     "rsi": "samsara/references/rsi.md",
     "context": "samsara/playbooks/context.md",
