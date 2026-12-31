@@ -17,6 +17,9 @@ LINK = re.compile(r"\]\(([^)#\s]+\.md)(?:#[^)]*)?\)")
 ANY_LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 ROW = re.compile(r"^\|([^|]+)\|([^|]+)\|([^|]+)\|\s*$", re.M)
 ROUTES = {
+    "samsara/playbooks/opening-a-pr.md",
+    "samsara/playbooks/babysit.md",
+    "samsara/playbooks/shipping.md",
     "samsara/playbooks/knowledge-transfer.md",
     "samsara/playbooks/threat-modeling.md",
     "samsara/playbooks/security-review.md",
@@ -148,6 +151,38 @@ def test_scenario_expansion_is_available_on_demand_in_the_release(tmp_path):
         root / "playbooks/verification.md",
         root / "references/session-end.md",
     } <= links(guide)
+
+
+def test_pull_request_guides_ship_with_the_template_and_one_entry(tmp_path):
+    from tools.verification.release import stage
+
+    stage(ROOT / "skills", "local", {}, tmp_path)
+    root = tmp_path / "release/samsara"
+    entry = root / "SKILL.md"
+    github = root / "references/github.md"
+    triage = root / "references/review-triage.md"
+    template = root / "references/pull-request-template.md"
+    assert {github, triage, template}.isdisjoint(links(entry))
+    for name in ("opening-a-pr", "babysit", "shipping"):
+        book = root / f"playbooks/{name}.md"
+        assert book in routes(entry)
+        assert github in links(book)
+    assert template in links(root / "playbooks/opening-a-pr.md")
+    assert triage in links(root / "playbooks/babysit.md")
+    assert root / "references/dependency-planning.md" in links(
+        root / "playbooks/shipping.md"
+    )
+    assert github.is_file() and triage.is_file()
+
+    def fields(path):
+        return [
+            line
+            for line in path.read_text().splitlines()
+            if line.startswith(("### ", "- [ ] "))
+        ]
+
+    expected = fields(ROOT / ".github/pull_request_template.md")
+    assert expected and fields(template) == expected
 
 
 def test_knowledge_transfer_composes_only_the_requested_guides(tmp_path):
@@ -329,6 +364,18 @@ def test_verification_composes_installed_tools_and_native_workflows(tmp_path):
     playbook = root / "playbooks/verification.md"
     verifier = root / "tools/formal-verification/TOOL.md"
     assert {playbook, verifier} <= routes(root / "SKILL.md")
+    guides = {
+        root / "references/evidence-validity.md",
+        root / "references/independent-verification.md",
+    }
+    assert all(guide.is_file() for guide in guides)
+    assert guides.isdisjoint(links(root / "SKILL.md"))
+    for reader in (
+        root / "principles/evidence.md",
+        playbook,
+        root / "playbooks/shipping.md",
+    ):
+        assert guides <= links(reader)
     assert {
         verifier,
         root / "references/oracle-testing.md",

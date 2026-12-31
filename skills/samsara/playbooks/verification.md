@@ -6,7 +6,7 @@ Start with the decision the evidence must support. Keep the scope of the parent 
 
 1. Take the expected behavior from a requirement, invariant or independent acceptance example. For existing code, separate inferred behavior from confirmed requirements.
 2. Name a plausible failure, the observable difference that would expose it and a normal case that must still work. Pin the version including local changes, conditions and acceptance threshold before running anything.
-3. Reuse applicable evidence and honor checks required by the user or project. Choose the smallest check that distinguishes correct from broken behavior. Add another method only for a remaining risk or explicit requirement. A simple boundary case may be enough.
+3. For prior observations, [check validity](../references/evidence-validity.md). For high stakes or an explicit requirement, establish [independence](../references/independent-verification.md). Honor mandatory checks. Choose the smallest check that distinguishes correct from broken behavior. A simple boundary case may be enough.
 
 When coverage starts from a few examples, [expand the scenarios](../references/scenario-expansion.md) or reuse an existing set. Keep the original control. Test consequences of confirmed rules and flag unresolved product choices separately.
 
@@ -37,7 +37,7 @@ Use a project-native check when it already answers the question. For a required 
 
 Use the project's native runner and conventions. Place tests beside the affected module or integration boundary. When adding a regression test, reproduce the defect first if possible. After an authorized fix, rerun the same trigger, normal case and affected suite. Preserve commands, evidence locations and any conditions needed for replay.
 
-Apply the [evidence principle](../principles/evidence.md). Report each required claim with its source, snapshot, expected and observed effects, scope and gaps. Lead with material failures.
+Apply the [evidence principle](../principles/evidence.md). Lead with material failures. For each required claim give the expected and observed effects, method, verifier or evidence source, snapshot and gaps. When reusing a result, explain why it still applies.
 
 - A valid counterexample fails the affected claim. Keep remaining gaps visible.
 - Missing required evidence leaves the claim unknown. Continue independent checks. Do not silently substitute another method for a required one.

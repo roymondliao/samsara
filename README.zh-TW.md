@@ -63,6 +63,21 @@ npx skills add /path/to/samsara/skills/samsara --skill samsara --agent codex
 
 接手時可以問「建立預約的 PR 已合併。能開始做取消嗎？還缺哪些驗證？」[交接指引](skills/samsara/references/project-tracking.md)會分開核對識別碼契約與並發安全的證據。只問進度不會改動看板。
 
+## 處理 Pull Request
+
+沿用 `samsara` 入口。若有多個可能的目標，請指明 repo 和 PR 編號。
+
+| 使用者的說法 | Agent 做到哪裡 |
+|---|---|
+| 「幫我寫 PR 說明，先不要發。」 | 依照專案範本撰寫，沒有適用範本才用[內建範本](skills/samsara/references/pull-request-template.md)。只回傳文字。 |
+| 「用 gh 向 main 發 PR。」 | [檢查待發佈內容並建立 PR](skills/samsara/playbooks/opening-a-pr.md)，回查連結與提交版本。 |
+| 「查一次 PR #42 的狀態。」 | [回報目前狀態](skills/samsara/playbooks/babysit.md)，查完就停。 |
+| 「追蹤 PR #42 到 CI 結束，只回報。」 | 在宿主能力內追蹤，不改程式、不回覆留言。 |
+| 「哪些 review comments 有道理？」 | [逐項查證](skills/samsara/references/review-triage.md)，在對話中提供證據。 |
+| 「PR #42 可以合併了嗎？」 | [判斷是否符合合併條件](skills/samsara/playbooks/shipping.md)，實際合併需要明確指示。 |
+
+遇到[相依的 PR](skills/samsara/references/dependency-planning.md#land-dependent-pull-requests)，前一筆仍在佇列中，後一筆就得等。合併後先確認後續 PR 實際指向的分支和剩餘變更，再判斷先前的驗證是否適用。
+
 ## 確認彼此的理解
 
 從同一個 `samsara` 入口提出[知識傳遞](skills/samsara/playbooks/knowledge-transfer.md)需求。以下三種問法可單獨使用或組合。
@@ -98,6 +113,8 @@ npx skills add /path/to/samsara/skills/samsara --skill samsara --agent codex
 也可以問「兩次審查都漏看同一種副作用，需要再加一條規則嗎？」Samsara 會先[查明原因](skills/samsara/references/improvement-strategies.md)，也可能建議保留現況或退役指引。只憑提示詞變短，無法證明原有保護仍然有效。
 
 ## 驗證策略
+
+可以問「PR 已經 rebase，哪些結果還能沿用？由誰驗證？」Samsara 會[逐項核對舊證據與目前版本](skills/samsara/references/evidence-validity.md)。例如付款重送兩次都收到成功回應，仍可能重複扣款。透過[獨立驗證](skills/samsara/references/independent-verification.md)核對實際入帳紀錄，才能分辨這兩種結果。
 
 可以先說「使用者能把商品數量從一件改成兩件。還有哪些情境沒想到？先規劃就好」。Samsara 會[拓展情境](skills/samsara/references/scenario-expansion.md)，查核專案已有的決策，列出不同選擇對使用者的影響。確認後再據此規劃測試，必要時結合形式化驗證。
 

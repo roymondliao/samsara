@@ -1,6 +1,6 @@
 ---
 name: samsara
-description: Coordinate software work in the main conversation. Align terminology, restate goals, explain changes and visualize plans. Plan projects, architecture and vertical slices. Model threats and review security or privacy. Investigate, implement, review, resume or evaluate changes. Expand scenarios, plan tests, verify behavior, compare measurements, check evidence or audit TLA+ models and Lean proofs.
+description: Coordinate software work in the main conversation. Align terminology, restate goals, explain changes and visualize plans. Plan projects, architecture and vertical slices. Model threats and review security or privacy. Investigate, implement, review, resume or evaluate changes. Open and track pull requests, assess readiness or merge. Expand scenarios, plan tests, verify behavior, compare measurements, check evidence or audit TLA+ models and Lean proofs.
 ---
 
 # Samsara
@@ -28,7 +28,7 @@ For [setup](references/runtime.md), probe the requested operation first. Setup a
 
 For Samsara itself, list the [RSI inbox](references/rsi.md) or [assess and improve its methods](playbooks/improvement.md) as requested. Listing grants no work or adoption rights.
 
-For existing project backlog, handoffs, status or authorized tracker updates, use [context](playbooks/context.md). For new findings, review the relevant artifact. Clarify an ambiguous target before accessing any inbox. Status alone ends with progress, gaps and next action.
+For project backlog, handoffs, project progress or authorized tracker updates, use [context](playbooks/context.md). For new findings, review the relevant artifact. Clarify an ambiguous target before accessing any inbox. Status alone ends with progress, gaps and next action.
 
 | Requested outcome | Use | Stop at |
 |---|---|---|
@@ -38,7 +38,10 @@ For existing project backlog, handoffs, status or authorized tracker updates, us
 | Explain how or why, catch up on changes, reframe terms, restate intent or illustrate a plan | [Knowledge transfer](playbooks/knowledge-transfer.md) | Read-only explanation, key distinction and gaps |
 | Plan tests, add checks or verify a feature | [Verification](playbooks/verification.md) | Plan or scoped findings and gaps |
 | Review existing behavior, a diff or outgoing material for security or privacy | [Security review](playbooks/security-review.md) | Scoped findings, safe evidence and unchecked surfaces, read only |
-| Review a change | [Review](playbooks/review.md) | Regressions, existing problems and unknowns, read only |
+| Write a PR description or open a pull request | [Opening a PR](playbooks/opening-a-pr.md) | Text or confirmed PR link |
+| Check PR status, monitor CI or handle review threads | [Babysit](playbooks/babysit.md) | One report or requested follow-up, never merge |
+| Assess merge readiness or merge a PR | [Shipping](playbooks/shipping.md) | Read-only verdict unless merge is authorized |
+| Review a change or PR diff | [Review](playbooks/review.md) | Regressions, existing problems and unknowns, read only |
 | Repair a defect | [Repair](playbooks/repair.md) | Reproduction, authorized fix and retest |
 | Assess risks of a proposed design, model threats or plan controls | [Threat modeling](playbooks/threat-modeling.md) | Affected paths, proposed controls, checks and open decisions |
 | Clarify intent, expand examples, resolve conflicts or establish a missing baseline | [Understand project](playbooks/understand-project.md) | Shared Base, scenarios and open decisions |

@@ -5,7 +5,7 @@ Start from the required outcome and check the current state. If the [local edit 
 ## Gate authority first
 
 - Narrow allowed actions before designing or editing. For design only, deliver options, impact and the affected design without editing product code.
-- Mentioning a PR or release grants no commit, push, merge, or publish authority.
+- Mentioning a PR or release grants no commit, push, merge, or publish authority. If asked to [open a PR](opening-a-pr.md), carry forward the verified revision and gaps.
 - Keep defects in [Repair](repair.md) and read-only audits in [Review](review.md); compose them when a change uncovers a bug or needs a separate check.
 - Before a hard-to-reverse choice with uncertain intent, [walk through a counterexample](../references/in-your-own-words.md). If predictions differ, [identify what changed](knowledge-transfer.md#when-predictions-differ) before revising the affected plan.
 

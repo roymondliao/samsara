@@ -10,4 +10,4 @@ Use the agreed policy and the [evidence principle](../principles/evidence.md). P
 
 Example: a denied export must leave the queue unchanged. A denial without a queue observation leaves that guarantee unknown. A new queued job disproves it. A confirmed unchanged queue supports only that effect when reach and detection hold. A forbidden field in an error event independently fails privacy even if the queue stayed unchanged.
 
-When independent verification is required, use an authorized reviewer or control outside the author's reach. If unavailable, report that limitation. A successful scan cannot establish authorization, purpose limitation or the absence of all defects.
+For material exposure or access risks, establish [independent verification](independent-verification.md). A successful scan cannot establish authorization, purpose limitation or the absence of all defects.
