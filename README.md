@@ -86,7 +86,9 @@ Use the same `samsara` entry for [knowledge transfer](skills/samsara/playbooks/k
 - “In your own words, [restate the goal](skills/samsara/references/in-your-own-words.md). What if the request is accepted but the room is unavailable?”
 - “I lost track of the plan. [Draw the prerequisites](skills/samsara/references/visual-explanation.md#draw-a-backward-plan) for sending a confirmation. Mark alternatives and missing evidence.”
 
-An explanation leaves the project unchanged. A short answer can stand on its own.
+A single fact can stand on its own. For a dependency, ask for an inline diagram. When the reader needs to vary conditions and the task allows a file, Samsara favors [offline interactive HTML](skills/samsara/references/interactive-html.md). Asking for a diagram alone keeps the answer in the conversation.
+
+Try “Make a standalone HTML file showing how CI, approval and a rebase affect PR readiness.” Open the [repository example](changes/2026-12-31_visual-explanation/pr-readiness.html) locally to explore simulated outcomes.
 
 ## Security and privacy
 

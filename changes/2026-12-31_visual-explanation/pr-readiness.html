@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CI 通過了，這個 PR 能合併嗎？｜Samsara</title>
+<style>
+:root{--ink:#182e3f;--muted:#4c6471;--line:#cdd9da;--ok:#006952;--okbg:#def3ea;--paper:#f5f6f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 36px 40px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:750;font-size:19px}
+.eyebrow,small,code{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.045em}
+.eyebrow{color:var(--muted)}
+h1{font-size:clamp(26px,4.3vw,43px);line-height:1.28;letter-spacing:-.035em;margin:30px 0 8px;text-wrap:balance}
+p{margin:0}
+.intro,footer{color:var(--muted)}
+section,form{margin-top:22px}
+form{border:1px solid var(--line);border-radius:14px;background:white;padding:20px 24px}
+h2{font-size:19px;margin:0}
+button,select{font:inherit;color:var(--ink);cursor:pointer}
+button{border:1px solid var(--line);border-radius:7px;background:#fff;font-size:14px;padding:5px 14px}
+button:hover,summary:hover{color:var(--ok);background:#edf7f3}
+:focus-visible{outline:3px solid #185fc0;outline-offset:3px}
+.inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+label{font-size:14px;font-weight:650;color:var(--muted)}
+select{display:block;margin-top:6px;background:#f7f9f8;border:1px solid #b7c9cb;padding:9px 6px;border-radius:6px;width:100%;font-size:16px}
+[data-state="ok"]{--tone:var(--ok);--wash:var(--okbg)}
+[data-state="gap"]{--tone:#875000;--wash:#fff0ce}
+[data-state="stop"]{--tone:#a43025;--wash:#ffe6e0}
+#result{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:20px 24px;border-radius:12px;background:var(--wash);border-left:5px solid var(--tone)}
+#result h2{font-size:26px;color:var(--tone);line-height:1.35}
+#result p{line-height:1.55}
+#result p+p{margin-top:6px}
+#map{margin-top:27px}
+.note{font-size:14px;color:var(--muted)}
+ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin:12px 0;padding:0}
+li{position:relative;min-width:0}
+li+li:before{content:"";position:absolute;right:100%;top:35px;width:34px;height:2px;background:#82989d}
+li+li:after{content:"";position:absolute;right:calc(100% + 4px);top:31px;width:8px;height:8px;border:solid #58727a;border-width:2px 2px 0 0;transform:rotate(45deg)}
+details{border:1px solid var(--line);border-radius:11px;background:white}
+summary{cursor:pointer;list-style:none;padding:16px 18px;border-radius:11px}
+summary::-webkit-details-marker{display:none}
+summary strong{font-size:18px}
+summary strong:after{content:"＋";float:right;color:var(--muted)}
+details[open] summary strong:after{content:"−"}
+small{display:block;color:var(--muted);margin-bottom:4px}
+.tag{display:block;width:fit-content;color:var(--tone);background:var(--wash);padding:3px 10px;font-size:14px;margin-top:12px;border-radius:5px;font-weight:700}
+.body{margin:0 18px 16px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+code{display:block;overflow-wrap:anywhere;color:var(--muted);margin-top:8px;letter-spacing:0}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:15px;font-size:14px}
+[hidden]{display:none}
+@media(max-width:850px){
+ .inputs{grid-template-columns:1fr 1fr}
+ ol{grid-template-columns:1fr;gap:25px}
+ li+li:before{right:auto;left:28px;top:-25px;width:2px;height:25px}
+ li+li:after{right:auto;left:24px;top:-14px;transform:rotate(135deg)}
+}
+@media(max-width:540px){
+ main{padding:16px}
+ form,#result{padding:14px}
+ #result{grid-template-columns:1fr;gap:6px}
+ .inputs{gap:12px}
+ h1{margin-top:20px}
+ select{font-size:15px}
+}
+@media(max-width:380px){.inputs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" width="29" height="29" viewBox="0 0 32 32" fill="none" stroke-width="4">
+      <circle cx="16" cy="16" r="13" stroke="#007961" stroke-dasharray="70 12" transform="rotate(-55 16 16)"/>
+      <circle cx="16" cy="16" r="6.5" stroke="#183348" stroke-dasharray="33 8" transform="rotate(130 16 16)"/>
+    </svg>
+    Samsara
+  </div>
+  <span class="eyebrow">PR LIFECYCLE　/　離線模擬</span>
+</header>
+<h1>CI 通過了，這個 PR 能合併嗎？</h1>
+<p class="intro">這個付款修復需要獨立核對扣款紀錄。<span id="hint" hidden>試著只改動一項條件，看哪些證據仍然有效。</span></p>
+<form id="scenario" hidden>
+  <div class="row"><h2>模擬條件</h2><button type="button" id="resetScenario">重設情境</button></div>
+  <div class="inputs">
+    <label>目前版本的 CI
+      <select id="ci"><option value="pass">通過</option><option value="pending">執行中</option><option value="fail">失敗</option></select>
+    </label>
+    <label>必要審查
+      <select id="review"><option value="yes">已核准</option><option value="no">待核准</option></select>
+    </label>
+    <label>版本與證據
+      <select id="revision"><option value="same">版本相符</option><option value="moved">已 rebase</option></select>
+    </label>
+    <label>扣款驗證
+      <select id="evidence"><option value="author">僅作者自測</option><option value="verified">獨立核對通過</option><option value="duplicate">發現重複扣款</option></select>
+    </label>
+  </div>
+</form>
+<section id="result" data-state="gap" role="status" aria-live="polite" aria-atomic="true">
+  <h2 id="verdict">證據不足</h2>
+  <div id="reasons"><p>作者只確認了成功回應，扣款次數仍未知。需要獨立核對帳務紀錄。</p></div>
+</section>
+<p id="fallback">目前顯示初始情境。若獨立核對確認只扣款一次，其餘條件不變，就符合合併條件。若扣款兩次，則須先修復。</p>
+<section id="map" aria-labelledby="path">
+  <div class="row"><h2 id="path">從發 PR 到判斷是否就緒</h2><span class="note">箭頭表示檢查順序，展開各階段查看依據。</span></div>
+  <ol>
+    <li><details><summary>
+      <small>01　OPENING A PR</small><strong>確認提交</strong>
+      <span class="tag" data-state="ok" id="head">版本 A → main</span>
+    </summary><div class="body">假設 PR 已開啟、可以審查，目標為 main，沒有衝突。驗證結果取自版本 A。切到版本 B 代表 rebase 後，尚未核對新基準的影響。
+      <code>playbooks/opening-a-pr.md</code>
+    </div></details></li>
+    <li><details><summary>
+      <small>02　BABYSIT</small><strong>追蹤必要檢查</strong>
+      <span class="tag" data-state="ok" id="checks">CI 通過 · 已核准</span>
+    </summary><div class="body">這兩個條件描述目前版本。必要審查和 CI 都通過，仍須確認付款重送沒有造成額外扣款。
+      <code>playbooks/babysit.md</code>
+    </div></details></li>
+    <li><details><summary>
+      <small>03　SHIPPING</small><strong>核對扣款證據</strong>
+      <span class="tag" data-state="gap" id="proof">缺少獨立查核</span>
+    </summary><div class="body">模擬獨立查核會以帳務紀錄確認同一筆付款重送只扣款一次，另一筆合法付款仍能完成。版本改變後，必須確認舊紀錄是否適用。
+      <code>playbooks/shipping.md</code>
+      <code>principles/evidence.md</code>
+      <code>references/evidence-validity.md</code>
+      <code>references/independent-verification.md</code>
+    </div></details></li>
+  </ol>
+</section>
+<footer>規則取自 Samsara <b>b4a84cf</b> 的 skills/samsara。情境與資料均為模擬。此頁只判斷就緒條件，沒有連線至 GitHub，也不會執行合併。</footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const form = byId('scenario');
+function show(id, state, text) {
+  const item = byId(id);
+  item.dataset.state = state;
+  item.textContent = text;
+}
+function update() {
+  const blockers = [], gaps = [];
+  const ci = byId('ci'), review = byId('review');
+  const moved = byId('revision').value === 'moved';
+  const evidence = byId('evidence').value;
+  show('head', moved ? 'gap' : 'ok', moved ? '版本 B → main' : '版本 A → main');
+  if (ci.value === 'fail') blockers.push('必要的 CI 失敗，請先查明失敗原因。');
+  if (ci.value === 'pending') blockers.push('必要的 CI 尚在執行，請等候結果。');
+  if (review.value === 'no') blockers.push('必要審查尚未核准。');
+  show('checks', blockers.length ? 'stop' : 'ok',
+       'CI ' + ci.selectedOptions[0].text + ' · ' + review.selectedOptions[0].text);
+  if (moved) {
+    gaps.push('驗證結果來自版本 A。版本 B 已 rebase，請比對基準變更，在新版重驗受影響的付款流程。');
+    if (evidence === 'duplicate') gaps.push('版本 A 曾重複扣款，請在版本 B 重播該反例。');
+  }
+  if (evidence === 'author') gaps.push('作者只確認了成功回應，扣款次數仍未知。需要獨立核對帳務紀錄。');
+  const violation = !moved && evidence === 'duplicate';
+  if (violation) blockers.push('獨立帳務紀錄顯示同一筆付款扣了兩次。請修復並重驗。');
+  if (violation) show('proof', 'stop', '已確認重複扣款');
+  else if (moved) show('proof', 'gap', '版本 A 的證據待核對');
+  else if (gaps.length) show('proof', 'gap', '缺少獨立查核');
+  else show('proof', 'ok', '獨立核對通過');
+  const state = blockers.length ? 'stop' : gaps.length ? 'gap' : 'ok';
+  byId('result').dataset.state = state;
+  byId('verdict').textContent = {stop:'暫緩合併', gap:'證據不足', ok:'符合合併條件'}[state];
+  const reasons = [...blockers, ...gaps];
+  if (!reasons.length) reasons.push('目前版本已通過必要檢查及獨立扣款驗證。實際合併仍需要明確授權。');
+  byId('reasons').replaceChildren(...reasons.map(text => {
+    const p = document.createElement('p');
+    p.textContent = text;
+    return p;
+  }));
+}
+form.addEventListener('change', update);
+byId('resetScenario').addEventListener('click', () => {
+  form.reset();
+  for (const panel of document.querySelectorAll('details')) panel.open = false;
+  update();
+});
+update();
+byId('fallback').hidden = true;
+form.hidden = false;
+byId('hint').hidden = false;
+</script>
+</body>
+</html>

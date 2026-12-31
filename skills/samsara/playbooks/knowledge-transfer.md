@@ -1,6 +1,6 @@
 # Explain what changes the reader's decision
 
-Use for explanation, teaching or catching up. Answer one clear fact directly. Keep explanations in the conversation unless a separate deliverable is authorized. A request to explain a plan grants no implementation, tracking or memory updates.
+Use for explanation, teaching or catching up. Answer one clear fact directly. Stay in the conversation unless the scope includes a separate deliverable. Permission to produce a diagram grants no implementation, tracking or memory updates.
 
 ## Start with the question
 
@@ -16,7 +16,7 @@ Lead with who is affected and what they can safely do. Point to the decisive evi
 
 - For unfamiliar or overloaded language, [reframe the terms](../references/reframe.md).
 - To check the intended outcome, [restate it in your own words](../references/in-your-own-words.md).
-- When order, dependencies or alternatives could hide a decisive difference, [show the distinction](../references/visual-explanation.md). Preserve an existing plan's decisions and gaps. If the goal is a new plan, use [backward planning](backward-planning.md) first.
+- When order, dependencies or alternatives could hide a decisive difference, [choose a visual explanation](../references/visual-explanation.md) before the reader has to ask. Preserve an existing plan's decisions and gaps. For a new plan, use [backward planning](backward-planning.md) first.
 
 ## When predictions differ
 

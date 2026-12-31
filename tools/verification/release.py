@@ -90,6 +90,7 @@ INTERNAL_FILES = {
     "references/improvement-strategies.md",
     "references/in-your-own-words.md",
     "references/independent-verification.md",
+    "references/interactive-html.md",
     "references/judge.md",
     "references/profile.md",
     "references/project-structure.md",

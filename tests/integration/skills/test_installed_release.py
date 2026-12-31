@@ -197,6 +197,7 @@ def test_knowledge_transfer_composes_only_the_requested_guides(tmp_path):
     vocabulary = root / "references/reframe.md"
     restatement = root / "references/in-your-own-words.md"
     visual = root / "references/visual-explanation.md"
+    interactive = root / "references/interactive-html.md"
     guides = {vocabulary, restatement, visual}
     assert transfer in routes(entry)
     assert all(path.is_file() for path in guides | {transfer})
@@ -206,6 +207,9 @@ def test_knowledge_transfer_composes_only_the_requested_guides(tmp_path):
     assert {vocabulary, restatement} <= links(books / "understand-project.md")
     assert visual in links(principles / "presentation.md")
     assert visual in links(books / "backward-planning.md")
+    assert interactive.is_file() and interactive in links(visual)
+    for reader in (entry, transfer, principles / "presentation.md"):
+        assert interactive not in links(reader)
     for name in ("change", "context"):
         assert transfer in links(books / f"{name}.md")
     assert principles / "handoff.md" in links(transfer)

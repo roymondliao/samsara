@@ -78,7 +78,7 @@ check_install() {
         references/evidence-validity references/independent-verification \
         references/project-structure references/vertical-slice-examples \
         playbooks/knowledge-transfer references/reframe \
-        references/in-your-own-words references/visual-explanation \
+        references/in-your-own-words references/visual-explanation references/interactive-html \
         references/dependency-planning references/project-tracking \
         references/getting-started references/improvement-strategies \
         principles/delegation playbooks/delegate playbooks/resume \

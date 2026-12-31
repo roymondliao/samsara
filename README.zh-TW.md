@@ -86,7 +86,9 @@ npx skills add /path/to/samsara/skills/samsara --skill samsara --agent codex
 - 「請[用自己的話重述目標](skills/samsara/references/in-your-own-words.md)。如果申請已受理，最後卻沒訂到房間呢？」
 - 「我跟不上這個計畫了。請從寄出確認信[往回畫出必要條件](skills/samsara/references/visual-explanation.md#draw-a-backward-plan)，標出替代方案和還缺的證據。」
 
-只要求說明時不改動專案。能用一句話回答時就直接回答。
+單一事實用一句話回答，流程和相依關係可以直接在對話中畫圖。當讀者需要切換條件比較結果，且任務允許建立檔案時，Samsara 優先採用[離線互動 HTML](skills/samsara/references/interactive-html.md)。只說「畫給我看」時會留在對話中。
+
+可以說「做一份獨立 HTML，讓我切換 CI、審查和 rebase，看看什麼時候能合併 PR。」下載[本 repo 的互動範例](changes/2026-12-31_visual-explanation/pr-readiness.html)，直接用瀏覽器開啟即可模擬。
 
 ## 安全與隱私
 
